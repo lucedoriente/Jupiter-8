@@ -1,0 +1,17 @@
+ERC report (2026-12-03T03:13:50+0100, Encoding UTF8)
+
+***** Sheet /
+
+***** Sheet /01_Digital_DAC_Control/
+
+***** Sheet /04_VCF_AS3109_12_24dB/
+
+***** Sheet /02_Dual_VCO_Core/
+
+***** Sheet /05_VCA_Audio_BA662/
+
+***** Sheet /03_Mix_XMod_HPF_BA662/
+
+***** Sheet /06_Dual_ENV_AS3310/
+
+ ** ERC messages: 0  Errors 0  Warnings 0

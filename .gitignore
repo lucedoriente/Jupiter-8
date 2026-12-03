@@ -1,0 +1,53 @@
+# =============================================================================
+# Jupiter-8 Analog Polyphonic Synthesizer Expander - .gitignore
+# =============================================================================
+
+# --- 1. Copyrighted Third-Party Datasheets & Service Manuals ---
+datasheets/*.pdf
+datasheets/JP-8_SERVICE_NOTES_2nd.pdf
+
+# --- 2. Temporary Root Files & Logs ---
+tmp.kicad_*
+logs/
+*.log
+
+# --- 3. KiCad Temporary, Backup, Lock & Intermediate Routing Files ---
+*~
+_autosave-*
+*.bak
+*-bak
+*-bak-*
+*.bck
+*.kicad_pcb-bak
+*.kicad_sch-bak
+*.kicad_prl
+*-backups/
+fp-info-cache
+sym-lib-table.lock
+fp-lib-table.lock
+*.lck
+*.dsn
+*.ses
+*.net
+*.rpt
+*.erc
+*.drc
+
+# --- 4. Python Cache & Build Outputs ---
+__pycache__/
+*.py[cod]
+*$py.class
+build/
+*.o
+*.obj
+*.elf
+*.bin
+*.hex
+*.map
+
+# --- 5. OS & Editor Files ---
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vscode/
+.idea/

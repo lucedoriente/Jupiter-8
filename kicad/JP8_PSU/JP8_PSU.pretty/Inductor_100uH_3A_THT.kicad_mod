@@ -1,0 +1,13 @@
+(footprint "Inductor_100uH_3A_THT"
+  (version 20241229) (generator "pcbnew") (generator_version "9.0") (layer "F.Cu")
+  (descr "100uH 3A Low-DCR Power Inductor THT (14x14mm)")
+  (property "Reference" "REF**" (at 0 -8.5 0) (layer "F.SilkS") (effects (font (size 1 1) (thickness 0.15))))
+  (property "Value" "100uH_3A" (at 0 8.5 0) (layer "F.Fab") (effects (font (size 1 1) (thickness 0.15))))
+  (attr through_hole)
+  (fp_rect (start -7.0 -7.0) (end 7.0 7.0) (stroke (width 0.12) (type solid)) (fill none) (layer "F.SilkS"))
+  (fp_rect (start -7.5 -7.5) (end 7.5 7.5) (stroke (width 0.05) (type solid)) (fill none) (layer "F.CrtYd"))
+  (pad "1" thru_hole oval (at -4.0 0.0) (size 2.2 2.2) (drill 1.2) (layers "*.Cu" "*.Mask"))
+  (pad "2" thru_hole oval (at  4.0 0.0) (size 2.2 2.2) (drill 1.2) (layers "*.Cu" "*.Mask"))
+  (model "${KIPRJMOD}/3dmodels/Inductor_100uH_3A.wrl" (offset (xyz 0 0 0)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 0)))
+  (model "${KIPRJMOD}/3dmodels/Inductor_100uH_3A.step" (offset (xyz 0 0 0)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 0)))
+)
