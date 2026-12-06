@@ -229,38 +229,6 @@ def write_sot457_fp():
 write_sot457_fp()
 
 
-def write_cardedge_2x32_fp():
-    # 64-pin (2x32) Card-Edge Gold Fingers P2.54mm (32 Top F.Cu + 32 Bottom B.Cu, NO paste, NO Edge.Cuts)
-    pads = []
-    for i in range(32):
-        x = -39.37 + i * 2.54
-        p_top = i * 2 + 1
-        p_bot = i * 2 + 2
-        pads.append(f'  (pad "{p_top}" smd rect (at {x:.2f} 0.00) (size 1.80 6.00) (layers "F.Cu" "F.Mask"))')
-        pads.append(f'  (pad "{p_bot}" smd rect (at {x:.2f} 0.00) (size 1.80 6.00) (layers "B.Cu" "B.Mask"))')
-
-    content = f"""(footprint "CardEdge_2x32_P2.54mm"
-  (version 20241229)
-  (generator "pcbnew")
-  (generator_version "9.0")
-  (layer "F.Cu")
-  (descr "64-pin (2x32) Card-Edge Gold Fingers P2.54mm (32 Top + 32 Bottom) for JP-8 Voice Card")
-  (property "Reference" "REF**" (at 0 -4.8 0) (layer "F.SilkS") (effects (font (size 1 1) (thickness 0.15))))
-  (property "Value" "CardEdge_2x32" (at 0 4.8 0) (layer "F.Fab") (effects (font (size 1 1) (thickness 0.15))))
-  (attr smd)
-  (fp_rect (start -41.0 -3.3) (end 41.0 3.3) (stroke (width 0.05) (type solid)) (fill none) (layer "F.CrtYd"))
-  (fp_rect (start -41.0 -3.3) (end 41.0 3.3) (stroke (width 0.05) (type solid)) (fill none) (layer "B.CrtYd"))
-  (fp_line (start -40.8 -3.4) (end 40.8 -3.4) (stroke (width 0.12) (type solid)) (layer "F.SilkS"))
-{chr(10).join(pads)}
-)
-"""
-    with open(os.path.join(FP_DIR, "CardEdge_2x32_P2.54mm.kicad_mod"), "w", encoding="utf-8") as f:
-        f.write(content)
-
-
-write_cardedge_2x32_fp()
-
-
 def write_conn_2x32_fp():
     # 2x32 vertical pin header, pitch 2.54mm, centered around (0,0) along Y axis (length 81.28mm)
     pads = []
@@ -398,22 +366,22 @@ sym_as3310 = make_ic_symbol(
     left_pins=[
         ("4", "GATE", "input"),
         ("5", "TRIG", "input"),
-        ("13", "VC_A", "input"),
-        ("14", "VC_D", "input"),
-        ("9", "VC_S", "input"),
-        ("15", "VC_R", "input"),
+        ("15", "VCA", "input"),
+        ("12", "VCD", "input"),
+        ("9", "VCS", "input"),
+        ("13", "VCR", "input"),
         ("1", "CAP", "passive"),
-        ("10", "I_IN", "passive"),
+        ("10", "I_IN", "input"),
     ],
     right_pins=[
         ("11", "VCC", "power_in"),
         ("2", "ENV_OUT", "output"),
-        ("3", "V_PEAK", "input"),
+        ("3", "VP", "input"),
         ("16", "ATK_OUT", "output"),
         ("8", "CCOMP", "passive"),
-        ("12", "NC", "no_connect"),
-        ("7", "GND", "power_in"),
-        ("6", "VEE_R", "power_in"),
+        ("14", "GND", "power_in"),
+        ("7", "PGND", "power_in"),
+        ("6", "VEE", "passive"),
     ],
     box_w=20.32,
 )

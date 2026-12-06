@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "JP8_Voice")(type "KiCad")(uri "${KIPRJMOD}/JP8_Voice.pretty")(options "")(descr "Custom footprints for Jupiter-8 Expander Voice Card"))
+)

@@ -1,1 +1,1 @@
-(sym_lib_table (version 7) (lib (name "JP8_Motherboard")(type "KiCad")(uri "${KIPRJMOD}/JP8_Motherboard.kicad_sym")(options "")(descr "JP8_Motherboard Symbols")))
+(sym_lib_table (version 7) (lib (name "JP8_Motherboard")(type "KiCad")(uri "${KIPRJMOD}/JP8_Motherboard.kicad_sym")(options "")(descr "JP8 Motherboard Rev 2.0")))

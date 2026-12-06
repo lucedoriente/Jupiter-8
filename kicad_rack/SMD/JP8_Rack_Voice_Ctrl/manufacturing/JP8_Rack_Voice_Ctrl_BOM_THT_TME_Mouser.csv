@@ -1,0 +1,11 @@
+Category,Value,Designators,Qty_Per_Board,Footprint,TME_Mouser_Search_Spec,Notes
+Connector_Header,FROM_VOICE_REG_J6,J_PWR,1,IDC-Header_2x05_P2.54mm_Vertical,FROM_VOICE_REG_J6 (IDC-Header_2x05_P2.54mm_Vertical),Manual hand-solder
+Connector_Header,MEZZ_TO_VOICE_CV_LOWER,J_MEZZ,1,PinHeader_2x15_P2.54mm_Vertical,MEZZ_TO_VOICE_CV_LOWER (PinHeader_2x15_P2.54mm_Vertical),Manual hand-solder
+Connector_Header,RS485_120R_TERM,JP_TERM,1,PinHeader_1x02_P2.54mm_Vertical,RS485_120R_TERM (PinHeader_1x02_P2.54mm_Vertical),Manual hand-solder
+Connector_Header,SWD_DEBUG,J7,1,PinHeader_2x05_P1.27mm_Vertical,SWD_DEBUG (PinHeader_2x05_P1.27mm_Vertical),Manual hand-solder
+Connector_Header,TO_BANK_A_GATES,J2A,1,IDC-Header_2x08_P2.54mm_Vertical,TO_BANK_A_GATES (IDC-Header_2x08_P2.54mm_Vertical),Manual hand-solder
+Connector_Header,TO_BANK_B_GATES,J2B,1,IDC-Header_2x08_P2.54mm_Vertical,TO_BANK_B_GATES (IDC-Header_2x08_P2.54mm_Vertical),Manual hand-solder
+Connector_Header,TO_BP_A_UPPER_40P,J1,1,IDC-Header_2x20_P2.54mm_Vertical,TO_BP_A_UPPER_40P (IDC-Header_2x20_P2.54mm_Vertical),Manual hand-solder
+Connector_Header,TO_VOICE_SUM_CTRL,J_SUM_CTRL,1,IDC-Header_2x05_P2.54mm_Vertical,TO_VOICE_SUM_CTRL (IDC-Header_2x05_P2.54mm_Vertical),Manual hand-solder
+Connector_Header,VOICE_LINK_IN,J_LINK_IN,1,RJ45_Amphenol_RJHSE5380,VOICE_LINK_IN (RJ45_Amphenol_RJHSE5380),Manual hand-solder
+Connector_Header,VOICE_LINK_THRU,J_LINK_THRU,1,RJ45_Amphenol_RJHSE5380,VOICE_LINK_THRU (RJ45_Amphenol_RJHSE5380),Manual hand-solder

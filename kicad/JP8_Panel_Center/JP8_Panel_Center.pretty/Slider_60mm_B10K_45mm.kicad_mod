@@ -6,7 +6,7 @@
   (attr through_hole)
   (fp_rect (start -4.50 -30.00) (end 4.50 30.00) (stroke (width 0.12) (type solid)) (fill none) (layer "F.SilkS"))
   (fp_rect (start -4.90 -30.40) (end 4.90 30.40) (stroke (width 0.05) (type solid)) (fill none) (layer "F.CrtYd"))
-  (pad "1" thru_hole oval (at 0.00 -27.50) (size 1.80 1.80) (drill 1.00) (layers "*.Cu" "*.Mask"))
+  (pad "1" thru_hole rect (at 0.00 -27.50) (size 1.80 1.80) (drill 1.00) (layers "*.Cu" "*.Mask"))
   (pad "2" thru_hole oval (at 0.00 27.50) (size 1.80 1.80) (drill 1.00) (layers "*.Cu" "*.Mask"))
   (pad "3" thru_hole oval (at 2.50 27.50) (size 1.80 1.80) (drill 1.00) (layers "*.Cu" "*.Mask"))
   (model "${KIPRJMOD}/3dmodels/Slider_60mm_B10K_45mm.wrl" (offset (xyz 0 0 0)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 0)))

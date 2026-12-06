@@ -1,0 +1,22 @@
+Category,Value,Designators,Qty_Per_Board,Footprint,TME_Mouser_Search_Spec,Notes
+Capacitor_Elec_THT,2200uF_35V,"C3, C6",2,CP_Radial_D12.5mm_P5.00mm,2200uF_35V Radial Electrolytic Cap,Manual hand-solder
+Capacitor_Elec_THT,470uF_35V,"C1, C2, C4, C5",4,CP_Radial_D10.0mm_P5.00mm,470uF_35V Radial Electrolytic Cap,Manual hand-solder
+Connector_Header,FROM_2x_LRS150_18,J_IN_18V,1,TerminalBlock_Phoenix_MKDS-3-3-5.08_1x03_P5.08mm_Horizontal,FROM_2x_LRS150_18 (TerminalBlock_Phoenix_MKDS-3-3-5.08_1x03_P5.08mm_Horizontal),Manual hand-solder
+Connector_Header,FROM_LRS50_5,J_IN_5V,1,TerminalBlock_Phoenix_MKDS-3-2-5.08_1x02_P5.08mm_Horizontal,FROM_LRS50_5 (TerminalBlock_Phoenix_MKDS-3-2-5.08_1x02_P5.08mm_Horizontal),Manual hand-solder
+Connector_Header,TO_LOGIC_1U,J_OUT_LOGIC,1,"TerminalBlock_Phoenix_MKDS-1,5-5-5.08_1x05_P5.08mm_Horizontal","TO_LOGIC_1U (TerminalBlock_Phoenix_MKDS-1,5-5-5.08_1x05_P5.08mm_Horizontal)",Manual hand-solder
+Connector_Header,TO_VOICE_1,J_OUT_V1,1,"TerminalBlock_Phoenix_MKDS-1,5-5-5.08_1x05_P5.08mm_Horizontal","TO_VOICE_1 (TerminalBlock_Phoenix_MKDS-1,5-5-5.08_1x05_P5.08mm_Horizontal)",Manual hand-solder
+Connector_Header,TO_VOICE_2,J_OUT_V2,1,"TerminalBlock_Phoenix_MKDS-1,5-5-5.08_1x05_P5.08mm_Horizontal","TO_VOICE_2 (TerminalBlock_Phoenix_MKDS-1,5-5-5.08_1x05_P5.08mm_Horizontal)",Manual hand-solder
+Connector_Header,TO_VOICE_3,J_OUT_V3,1,"TerminalBlock_Phoenix_MKDS-1,5-5-5.08_1x05_P5.08mm_Horizontal","TO_VOICE_3 (TerminalBlock_Phoenix_MKDS-1,5-5-5.08_1x05_P5.08mm_Horizontal)",Manual hand-solder
+Connector_Header,TO_VOICE_4,J_OUT_V4,1,"TerminalBlock_Phoenix_MKDS-1,5-5-5.08_1x05_P5.08mm_Horizontal","TO_VOICE_4 (TerminalBlock_Phoenix_MKDS-1,5-5-5.08_1x05_P5.08mm_Horizontal)",Manual hand-solder
+Jumper_Resistor,0R_STAR_LINK_5A,R1,1,R_Axial_DIN0411_L9.9mm_D3.6mm_P12.70mm_Horizontal,0R Wire Bridge / 0R 1W Axial Jumper P12.70mm (5A Rated),Manual hand-solder
+LED_THT,LED_+18V_RAW,D1,1,LED_D3.0mm,LED_+18V_RAW 3mm THT LED,Manual hand-solder
+LED_THT,LED_+5V_DIG,D3,1,LED_D3.0mm,LED_+5V_DIG 3mm THT LED,Manual hand-solder
+LED_THT,LED_-18V_RAW,D2,1,LED_D3.0mm,LED_-18V_RAW 3mm THT LED,Manual hand-solder
+Other_THT,T1A_+18V,F1,1,Fuseholder_Clip-5x20mm_Littelfuse_111_Inline_P20.00x5.00mm_D1.05mm_Horizontal,T1A_+18V (Fuseholder_Clip-5x20mm_Littelfuse_111_Inline_P20.00x5.00mm_D1.05mm_Horizontal),Manual hand-solder
+Other_THT,T1A_-18V,F2,1,Fuseholder_Clip-5x20mm_Littelfuse_111_Inline_P20.00x5.00mm_D1.05mm_Horizontal,T1A_-18V (Fuseholder_Clip-5x20mm_Littelfuse_111_Inline_P20.00x5.00mm_D1.05mm_Horizontal),Manual hand-solder
+Other_THT,T2A_+5V,"F12, F15, F3, F6, F9",5,Fuseholder_Clip-5x20mm_Littelfuse_111_Inline_P20.00x5.00mm_D1.05mm_Horizontal,T2A_+5V (Fuseholder_Clip-5x20mm_Littelfuse_111_Inline_P20.00x5.00mm_D1.05mm_Horizontal),Manual hand-solder
+Other_THT,T4A_+18V,"F10, F13, F4, F7",4,Fuseholder_Clip-5x20mm_Littelfuse_111_Inline_P20.00x5.00mm_D1.05mm_Horizontal,T4A_+18V (Fuseholder_Clip-5x20mm_Littelfuse_111_Inline_P20.00x5.00mm_D1.05mm_Horizontal),Manual hand-solder
+Other_THT,T4A_-18V,"F11, F14, F5, F8",4,Fuseholder_Clip-5x20mm_Littelfuse_111_Inline_P20.00x5.00mm_D1.05mm_Horizontal,T4A_-18V (Fuseholder_Clip-5x20mm_Littelfuse_111_Inline_P20.00x5.00mm_D1.05mm_Horizontal),Manual hand-solder
+Resistor_THT,1R_1W,"R2, R3",2,R_Axial_DIN0411_L9.9mm_D3.6mm_P12.70mm_Horizontal,1R_1W 1W Metal Oxide,Manual hand-solder
+Resistor_THT,3k9_1%,"R4, R5",2,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,3k9_1% 0.25W 1% Metal Film (DIN0207),Manual hand-solder
+Resistor_THT,470R_1%,R6,1,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,470R_1% 0.25W 1% Metal Film (DIN0207),Manual hand-solder

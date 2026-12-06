@@ -1,0 +1,26 @@
+Category,Value,Designators,Qty_Per_Board,Footprint,TME_Mouser_Search_Spec,Notes
+Capacitor_Ceramic_THT,100nF,"C10, C11, C12, C13, C14, C3, C4, C5, C6, C7, C8, C9",12,C_Disc_D5.0mm_W2.5mm_P5.00mm,100nF 50V Ceramic/Film Radial P5.00mm,Manual hand-solder
+Capacitor_Elec_THT,47uF_25V,"C1, C2",2,CP_Radial_D6.3mm_P2.50mm,47uF_25V Radial Electrolytic Cap,Manual hand-solder
+Connector_Audio,AUDIO_LINK_IN_L,J2,1,Jack_6.35mm_Neutrik_NRJ6HF_Horizontal,"Neutrik NRJ6HF (6.35mm Stereo TRS Horizontal Jack, Plastic Insulated Nose)",Manual hand-solder
+Connector_Audio,AUDIO_LINK_IN_U,J1,1,Jack_6.35mm_Neutrik_NRJ6HF_Horizontal,"Neutrik NRJ6HF (6.35mm Stereo TRS Horizontal Jack, Plastic Insulated Nose)",Manual hand-solder
+Connector_Audio,AUDIO_LINK_OUT_L,J4,1,Jack_6.35mm_Neutrik_NRJ6HF_Horizontal,"Neutrik NRJ6HF (6.35mm Stereo TRS Horizontal Jack, Plastic Insulated Nose)",Manual hand-solder
+Connector_Audio,AUDIO_LINK_OUT_U,J3,1,Jack_6.35mm_Neutrik_NRJ6HF_Horizontal,"Neutrik NRJ6HF (6.35mm Stereo TRS Horizontal Jack, Plastic Insulated Nose)",Manual hand-solder
+Connector_Header,FROM_BP_A_J21,J14A,1,IDC-Header_2x08_P2.54mm_Vertical,FROM_BP_A_J21 (IDC-Header_2x08_P2.54mm_Vertical),Manual hand-solder
+Connector_Header,FROM_BP_B_J21,J14B,1,IDC-Header_2x08_P2.54mm_Vertical,FROM_BP_B_J21 (IDC-Header_2x08_P2.54mm_Vertical),Manual hand-solder
+Connector_Header,FROM_VOICE_CTRL,J_CTRL,1,IDC-Header_2x05_P2.54mm_Vertical,FROM_VOICE_CTRL (IDC-Header_2x05_P2.54mm_Vertical),Manual hand-solder
+Connector_Header,FROM_VOICE_REG_J9,J_PWR,1,JST_VH_B3P-VH_1x03_P3.96mm_Vertical,FROM_VOICE_REG_J9 (JST_VH_B3P-VH_1x03_P3.96mm_Vertical),Manual hand-solder
+IC_THT_DIP,DG409_ROUTE_MUX,U2,1,DIP-16_W7.62mm_Socket,DG409_ROUTE_MUX (DIP-16 Thru-Hole),Manual hand-solder
+IC_THT_DIP,NE5532_BANK_SUM,U1,1,DIP-8_W7.62mm_Socket,NE5532_BANK_SUM (DIP-8 Thru-Hole),Manual hand-solder
+IC_THT_DIP,NE5532_LINK_RX,U3,1,DIP-8_W7.62mm_Socket,NE5532_LINK_RX (DIP-8 Thru-Hole),Manual hand-solder
+IC_THT_DIP,NE5532_OUT_LOWER,U5,1,DIP-8_W7.62mm_Socket,NE5532_OUT_LOWER (DIP-8 Thru-Hole),Manual hand-solder
+IC_THT_DIP,NE5532_OUT_UPPER,U4,1,DIP-8_W7.62mm_Socket,NE5532_OUT_UPPER (DIP-8 Thru-Hole),Manual hand-solder
+Resistor_THT,100R_1%,"R34, R35, R41, R42",4,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,100R_1% 0.25W 1% Metal Film (DIN0207),Manual hand-solder
+Resistor_THT,10R_1%,"R46, R47",2,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,10R_1% 0.25W 1% Metal Film (DIN0207),Manual hand-solder
+Resistor_THT,10k_1%,"R21, R22, R23, R24, R25, R26, R27, R28, R29, R30, R31, R32, R33, R36, R37, R38, R39, R40, R43, R44, R45",21,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,10k_1% 0.25W 1% Metal Film (DIN0207),Manual hand-solder
+Resistor_THT,1k_1%,"R19, R20",2,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,1k_1% 0.25W 1% Metal Film (DIN0207),Manual hand-solder
+Resistor_THT,20k_1%,"R1, R10, R11, R12, R13, R14, R15, R16, R17, R18, R2, R3, R4, R5, R6, R7, R8, R9",18,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,20k_1% 0.25W 1% Metal Film (DIN0207),Manual hand-solder
+IC_Socket_THT,DIP-16_Machined_Socket_7.62mm,SKT_U2,1,DIP-16_W7.62mm_Socket,16-pin DIP IC Socket 7.62mm (turned/precision preferred),Turned-pin DIP socket
+IC_Socket_THT,DIP-8_Machined_Socket_7.62mm,SKT_U1,1,DIP-8_W7.62mm_Socket,8-pin DIP IC Socket 7.62mm (turned/precision preferred),Turned-pin DIP socket
+IC_Socket_THT,DIP-8_Machined_Socket_7.62mm,SKT_U3,1,DIP-8_W7.62mm_Socket,8-pin DIP IC Socket 7.62mm (turned/precision preferred),Turned-pin DIP socket
+IC_Socket_THT,DIP-8_Machined_Socket_7.62mm,SKT_U4,1,DIP-8_W7.62mm_Socket,8-pin DIP IC Socket 7.62mm (turned/precision preferred),Turned-pin DIP socket
+IC_Socket_THT,DIP-8_Machined_Socket_7.62mm,SKT_U5,1,DIP-8_W7.62mm_Socket,8-pin DIP IC Socket 7.62mm (turned/precision preferred),Turned-pin DIP socket

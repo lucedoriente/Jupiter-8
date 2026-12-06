@@ -1,0 +1,10 @@
+Category,Value,Designators,Qty_Per_Board,Footprint,TME_Mouser_Search_Spec,Notes
+Connector_Audio,ARP_CLK_IN,J5,1,Jack_6.35mm_Neutrik_NRJ6HF_Horizontal,"Neutrik NRJ6HF (6.35mm Stereo TRS Horizontal Jack, Plastic Insulated Nose)",Manual hand-solder
+Connector_Audio,HOLD_SW,J4,1,Jack_6.35mm_Neutrik_NRJ6HF_Horizontal,"Neutrik NRJ6HF (6.35mm Stereo TRS Horizontal Jack, Plastic Insulated Nose)",Manual hand-solder
+Connector_Audio,PORTAMENTO_SW,J3,1,Jack_6.35mm_Neutrik_NRJ6HF_Horizontal,"Neutrik NRJ6HF (6.35mm Stereo TRS Horizontal Jack, Plastic Insulated Nose)",Manual hand-solder
+Connector_Audio,VCA_PEDAL,J2,1,Jack_6.35mm_Neutrik_NRJ6HF_Horizontal,"Neutrik NRJ6HF (6.35mm Stereo TRS Horizontal Jack, Plastic Insulated Nose)",Manual hand-solder
+Connector_Audio,VCF_PEDAL,J1,1,Jack_6.35mm_Neutrik_NRJ6HF_Horizontal,"Neutrik NRJ6HF (6.35mm Stereo TRS Horizontal Jack, Plastic Insulated Nose)",Manual hand-solder
+Connector_Header,TO_LOGIC_CPU_J_IO,J_CPU,1,IDC-Header_2x08_P2.54mm_Vertical,TO_LOGIC_CPU_J_IO (IDC-Header_2x08_P2.54mm_Vertical),Manual hand-solder
+Connector_MIDI,MIDI_IN,J6,1,MIDI_DIN5_SDS50J,Same Sky SDS-50J (DIN-5 Right-Angle PCB MIDI Receptacle),Manual hand-solder
+Connector_MIDI,MIDI_OUT,J7,1,MIDI_DIN5_SDS50J,Same Sky SDS-50J (DIN-5 Right-Angle PCB MIDI Receptacle),Manual hand-solder
+Connector_MIDI,MIDI_THRU,J8,1,MIDI_DIN5_SDS50J,Same Sky SDS-50J (DIN-5 Right-Angle PCB MIDI Receptacle),Manual hand-solder

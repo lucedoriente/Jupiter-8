@@ -1,0 +1,10 @@
+Category,Value,Designators,Qty_Per_Board,Footprint,TME_Mouser_Search_Spec,Notes
+Capacitor_Elec_THT,47uF_25V,"C1, C2",2,CP_Radial_D6.3mm_P2.50mm,47uF_25V Radial Electrolytic Cap,Manual hand-solder
+Connector_Audio,AUDIO_LINK_IN_L,J2,1,Jack_6.35mm_Neutrik_NRJ6HF_Horizontal,"Neutrik NRJ6HF (6.35mm Stereo TRS Horizontal Jack, Plastic Insulated Nose)",Manual hand-solder
+Connector_Audio,AUDIO_LINK_IN_U,J1,1,Jack_6.35mm_Neutrik_NRJ6HF_Horizontal,"Neutrik NRJ6HF (6.35mm Stereo TRS Horizontal Jack, Plastic Insulated Nose)",Manual hand-solder
+Connector_Audio,AUDIO_LINK_OUT_L,J4,1,Jack_6.35mm_Neutrik_NRJ6HF_Horizontal,"Neutrik NRJ6HF (6.35mm Stereo TRS Horizontal Jack, Plastic Insulated Nose)",Manual hand-solder
+Connector_Audio,AUDIO_LINK_OUT_U,J3,1,Jack_6.35mm_Neutrik_NRJ6HF_Horizontal,"Neutrik NRJ6HF (6.35mm Stereo TRS Horizontal Jack, Plastic Insulated Nose)",Manual hand-solder
+Connector_Header,FROM_BP_A_J21,J14A,1,IDC-Header_2x08_P2.54mm_Vertical,FROM_BP_A_J21 (IDC-Header_2x08_P2.54mm_Vertical),Manual hand-solder
+Connector_Header,FROM_BP_B_J21,J14B,1,IDC-Header_2x08_P2.54mm_Vertical,FROM_BP_B_J21 (IDC-Header_2x08_P2.54mm_Vertical),Manual hand-solder
+Connector_Header,FROM_VOICE_CTRL,J_CTRL,1,IDC-Header_2x05_P2.54mm_Vertical,FROM_VOICE_CTRL (IDC-Header_2x05_P2.54mm_Vertical),Manual hand-solder
+Connector_Header,FROM_VOICE_REG_J9,J_PWR,1,JST_VH_B3P-VH_1x03_P3.96mm_Vertical,FROM_VOICE_REG_J9 (JST_VH_B3P-VH_1x03_P3.96mm_Vertical),Manual hand-solder

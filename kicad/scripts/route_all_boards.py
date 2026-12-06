@@ -95,6 +95,9 @@ def strip_top_level_zones(pcb_text):
                         elif zc == ")":
                             z_depth -= 1
                     j += 1
+                zone_blk = pcb_text[i:j]
+                if "(keepout" in zone_blk:
+                    out.append(zone_blk)
                 i = j
                 continue
             depth += 1
@@ -109,27 +112,27 @@ def strip_top_level_zones(pcb_text):
 
 
 def lock_dsn_plane_layers(dsn_path, plane_layers):
-    """Restrict routing layers in DSN via (use_layer ...) and mark inner planes (type power)."""
-    if not plane_layers:
-        return
+    """Harden default DSN width/clearance and restrict routing layers via (use_layer ...)."""
     with open(dsn_path, "r", encoding="utf-8") as f:
         txt = f.read()
-    all_layers = re.findall(r"\(layer\s+([^\s\)]+)", txt)
-    allowed = [l for l in all_layers if l not in set(plane_layers)]
-    for lname in plane_layers:
-        txt = re.sub(
-            rf"(\(layer\s+{re.escape(lname)}\s*\r?\n\s*)\(type\s+signal\)",
-            r"\1(type power)",
-            txt,
-        )
-    if allowed:
-        use_layers_str = " ".join(allowed)
-        txt = re.sub(
-            r"(\(circuit\s*\r?\n\s*)(\(use_via)",
-            rf"\1(use_layer {use_layers_str})\n        \2",
-            txt,
-            count=1,
-        )
+    txt = re.sub(r"\(width\s+200\)", "(width 160)", txt)
+    txt = re.sub(r"\(clearance\s+150\)", "(clearance 165)", txt)
+    if plane_layers:
+        all_layers = re.findall(r"\(layer\s+([^\s\)]+)", txt)
+        allowed = [l for l in all_layers if l not in set(plane_layers)]
+        for lname in plane_layers:
+            txt = re.sub(
+                rf"(\(layer\s+{re.escape(lname)}\s*\r?\n\s*)\(type\s+signal\)",
+                r"\1(type power)",
+                txt,
+            )
+        if allowed:
+            use_layers_str = " ".join(allowed)
+            txt = re.sub(
+                r"(\(circuit\s*\r?\n\s*)(\(use_via)",
+                rf"\1(use_layer {use_layers_str})\n        \2",
+                txt,
+            )
     with open(dsn_path, "w", encoding="utf-8") as f:
         f.write(txt)
 
@@ -182,18 +185,24 @@ def worker_export_dsn(proj, plane_layers):
 
     bdir = os.path.join(ROOT_KICAD, proj)
     pcb_path = os.path.join(bdir, f"{proj}.kicad_pcb")
+    pro_path = os.path.join(bdir, f"{proj}.kicad_pro")
     tmp_nozone = os.path.join(bdir, f"_tmp_nozone_{proj}.kicad_pcb")
+    tmp_pro = os.path.join(bdir, f"_tmp_nozone_{proj}.kicad_pro")
     dsn_path = os.path.join(bdir, f"{proj}.dsn")
 
     board = pcbnew.LoadBoard(pcb_path)
-    for tr in list(board.GetTracks()):
-        board.Remove(tr)
-    pcbnew.SaveBoard(pcb_path, board)
+    if len(board.GetTracks()) > 0:
+        for tr in list(board.GetTracks()):
+            board.Delete(tr)
+        pcbnew.SaveBoard(pcb_path, board)
 
     with open(pcb_path, "r", encoding="utf-8") as f:
         pcb_txt = f.read()
     with open(tmp_nozone, "w", encoding="utf-8") as f:
         f.write(strip_top_level_zones(pcb_txt))
+    if os.path.exists(pro_path):
+        import shutil
+        shutil.copy2(pro_path, tmp_pro)
 
     try:
         zboard = pcbnew.LoadBoard(tmp_nozone)
@@ -202,6 +211,8 @@ def worker_export_dsn(proj, plane_layers):
     finally:
         if os.path.exists(tmp_nozone):
             os.remove(tmp_nozone)
+        if os.path.exists(tmp_pro):
+            os.remove(tmp_pro)
 
     lock_dsn_plane_layers(dsn_path, plane_layers)
 
@@ -273,7 +284,7 @@ def worker_remove_dangling(proj):
         if isinstance(tr, pcbnew.PCB_VIA):
             vx, vy = pcbnew.ToMM(tr.GetPosition().x), pcbnew.ToMM(tr.GetPosition().y)
             if any(abs(vx - cx) < 0.02 and abs(vy - cy) < 0.02 for cx, cy in coords):
-                board.Remove(tr)
+                board.Delete(tr)
                 removed += 1
     if removed:
         apply_zone_settings_and_fill(board)
@@ -365,13 +376,13 @@ def route_board(proj, w_mm, h_mm, max_passes=15, min_track_mm=0.15, plane_layers
 
 
 BOARDS = [
-    ("JP8_PSU", 125.0, 82.0, 12, 0.25, ()),
-    ("JP8_AudioIO", 97.0, 140.0, 15, 0.15, ("In1.Cu", "In2.Cu")),
+    ("JP8_PSU", 170.0, 112.0, 15, 0.25, ()),
+    ("JP8_AudioIO", 97.0, 140.0, 25, 0.15, ("In1.Cu", "In2.Cu")),
     ("JP8_Panel_Left", 190.0, 200.0, 15, 0.15, ()),
     ("JP8_Panel_Center", 220.0, 200.0, 15, 0.15, ()),
     ("JP8_Panel_Right", 190.0, 200.0, 15, 0.15, ()),
-    ("JP8_Motherboard", 445.0, 97.0, 15, 0.15, ("In1.Cu", "In2.Cu")),
-    ("JP8_Backplane", 340.0, 140.0, 12, 0.15, ("In1.Cu",)),
+    ("JP8_Motherboard", 200.0, 97.0, 15, 0.15, ("In1.Cu", "In2.Cu")),
+    ("JP8_Backplane", 185.0, 135.0, 25, 0.15, ("In1.Cu", "In2.Cu")),
     ("JP8_VoiceCard", 135.0, 85.0, 20, 0.15, ("In1.Cu",)),
 ]
 

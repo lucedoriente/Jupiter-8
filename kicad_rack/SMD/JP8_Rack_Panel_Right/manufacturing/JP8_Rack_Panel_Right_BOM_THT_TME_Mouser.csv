@@ -1,0 +1,43 @@
+Category,Value,Designators,Qty_Per_Board,Footprint,TME_Mouser_Search_Spec,Notes
+Connector_Header,TO_PANEL_MCU_R,J1,1,IDC-Header_2x08_P2.54mm_Vertical,TO_PANEL_MCU_R (IDC-Header_2x08_P2.54mm_Vertical),Manual hand-solder
+Panel_Control,DC04_11SURKWA_LOWER,DS2,1,DA04-11SURKWA,"Kingbright DC04-11SURKWA (Dual 7-Seg Common Cathode 0.4in Hyper Red, 16-pin)",Manual hand-solder
+Panel_Control,DC04_11SURKWA_UPPER,DS1,1,DA04-11SURKWA,"Kingbright DC04-11SURKWA (Dual 7-Seg Common Cathode 0.4in Hyper Red, 16-pin)",Manual hand-solder
+Panel_Control,PB86_A,SW18,1,Button_PB86_A1,"Honyone PB86-A1 (Illuminated Tactile SPDT: 1A/1B=COM, 2=NO, 3=NC, A=LED+, K=LED-)",Manual hand-solder
+Panel_Control,PB86_B,SW19,1,Button_PB86_A1,"Honyone PB86-A1 (Illuminated Tactile SPDT: 1A/1B=COM, 2=NO, 3=NC, A=LED+, K=LED-)",Manual hand-solder
+Panel_Control,PB86_C,SW20,1,Button_PB86_A1,"Honyone PB86-A1 (Illuminated Tactile SPDT: 1A/1B=COM, 2=NO, 3=NC, A=LED+, K=LED-)",Manual hand-solder
+Panel_Control,PB86_D,SW21,1,Button_PB86_A1,"Honyone PB86-A1 (Illuminated Tactile SPDT: 1A/1B=COM, 2=NO, 3=NC, A=LED+, K=LED-)",Manual hand-solder
+Panel_Control,PB86_E,SW22,1,Button_PB86_A1,"Honyone PB86-A1 (Illuminated Tactile SPDT: 1A/1B=COM, 2=NO, 3=NC, A=LED+, K=LED-)",Manual hand-solder
+Panel_Control,PB86_F,SW23,1,Button_PB86_A1,"Honyone PB86-A1 (Illuminated Tactile SPDT: 1A/1B=COM, 2=NO, 3=NC, A=LED+, K=LED-)",Manual hand-solder
+Panel_Control,PB86_G,SW24,1,Button_PB86_A1,"Honyone PB86-A1 (Illuminated Tactile SPDT: 1A/1B=COM, 2=NO, 3=NC, A=LED+, K=LED-)",Manual hand-solder
+Panel_Control,PB86_H,SW25,1,Button_PB86_A1,"Honyone PB86-A1 (Illuminated Tactile SPDT: 1A/1B=COM, 2=NO, 3=NC, A=LED+, K=LED-)",Manual hand-solder
+Panel_Control,PB86_MAN,SW17,1,Button_PB86_A1,"Honyone PB86-A1 (Illuminated Tactile SPDT: 1A/1B=COM, 2=NO, 3=NC, A=LED+, K=LED-)",Manual hand-solder
+Panel_Control,PB86_MIDI,SW27,1,Button_PB86_A1,"Honyone PB86-A1 (Illuminated Tactile SPDT: 1A/1B=COM, 2=NO, 3=NC, A=LED+, K=LED-)",Manual hand-solder
+Panel_Control,PB86_P1,SW9,1,Button_PB86_A1,"Honyone PB86-A1 (Illuminated Tactile SPDT: 1A/1B=COM, 2=NO, 3=NC, A=LED+, K=LED-)",Manual hand-solder
+Panel_Control,PB86_P2,SW10,1,Button_PB86_A1,"Honyone PB86-A1 (Illuminated Tactile SPDT: 1A/1B=COM, 2=NO, 3=NC, A=LED+, K=LED-)",Manual hand-solder
+Panel_Control,PB86_P3,SW11,1,Button_PB86_A1,"Honyone PB86-A1 (Illuminated Tactile SPDT: 1A/1B=COM, 2=NO, 3=NC, A=LED+, K=LED-)",Manual hand-solder
+Panel_Control,PB86_P4,SW12,1,Button_PB86_A1,"Honyone PB86-A1 (Illuminated Tactile SPDT: 1A/1B=COM, 2=NO, 3=NC, A=LED+, K=LED-)",Manual hand-solder
+Panel_Control,PB86_P5,SW13,1,Button_PB86_A1,"Honyone PB86-A1 (Illuminated Tactile SPDT: 1A/1B=COM, 2=NO, 3=NC, A=LED+, K=LED-)",Manual hand-solder
+Panel_Control,PB86_P6,SW14,1,Button_PB86_A1,"Honyone PB86-A1 (Illuminated Tactile SPDT: 1A/1B=COM, 2=NO, 3=NC, A=LED+, K=LED-)",Manual hand-solder
+Panel_Control,PB86_P7,SW15,1,Button_PB86_A1,"Honyone PB86-A1 (Illuminated Tactile SPDT: 1A/1B=COM, 2=NO, 3=NC, A=LED+, K=LED-)",Manual hand-solder
+Panel_Control,PB86_P8,SW16,1,Button_PB86_A1,"Honyone PB86-A1 (Illuminated Tactile SPDT: 1A/1B=COM, 2=NO, 3=NC, A=LED+, K=LED-)",Manual hand-solder
+Panel_Control,PB86_WRT,SW26,1,Button_PB86_A1,"Honyone PB86-A1 (Illuminated Tactile SPDT: 1A/1B=COM, 2=NO, 3=NC, A=LED+, K=LED-)",Manual hand-solder
+Panel_Control,POT_VCO2_FINE,RV12,1,Pot_Bourns_PTV09A_4020F_Vertical,"Bourns PTV09A-4020F-B103 (9mm Horizontal/Rear-Mount used +Z Vertical, 7.0x10.6mm MP)",Manual hand-solder
+Panel_Control,ROT_VCO1_RNG,SW1,1,Rotary_Lorlin_CK1049,"Lorlin CK1049 (1-Pole 12-Way Make/Break Rotary Switch, adjustable end-stop at 4)",Manual hand-solder
+Panel_Control,ROT_VCO1_WAV,SW2,1,Rotary_Lorlin_CK1049,"Lorlin CK1049 (1-Pole 12-Way Make/Break Rotary Switch, adjustable end-stop at 4)",Manual hand-solder
+Panel_Control,ROT_VCO2_RNG,SW3,1,Rotary_Lorlin_CK1049,"Lorlin CK1049 (1-Pole 12-Way Make/Break Rotary Switch, adjustable end-stop at 4)",Manual hand-solder
+Panel_Control,ROT_VCO2_WAV,SW4,1,Rotary_Lorlin_CK1049,"Lorlin CK1049 (1-Pole 12-Way Make/Break Rotary Switch, adjustable end-stop at 4)",Manual hand-solder
+Panel_Control,SLIDER_ENV1_A,RV4,1,Potentiometer_Bourns_PTA6043_Single_Slide,"Bourns PTA6043-2015CPB103 (60mm Linear 10k Slide Potentiometer, 75mm body, 4xMP)",Manual hand-solder
+Panel_Control,SLIDER_ENV1_D,RV5,1,Potentiometer_Bourns_PTA6043_Single_Slide,"Bourns PTA6043-2015CPB103 (60mm Linear 10k Slide Potentiometer, 75mm body, 4xMP)",Manual hand-solder
+Panel_Control,SLIDER_ENV1_R,RV7,1,Potentiometer_Bourns_PTA6043_Single_Slide,"Bourns PTA6043-2015CPB103 (60mm Linear 10k Slide Potentiometer, 75mm body, 4xMP)",Manual hand-solder
+Panel_Control,SLIDER_ENV1_S,RV6,1,Potentiometer_Bourns_PTA6043_Single_Slide,"Bourns PTA6043-2015CPB103 (60mm Linear 10k Slide Potentiometer, 75mm body, 4xMP)",Manual hand-solder
+Panel_Control,SLIDER_ENV2_A,RV8,1,Potentiometer_Bourns_PTA6043_Single_Slide,"Bourns PTA6043-2015CPB103 (60mm Linear 10k Slide Potentiometer, 75mm body, 4xMP)",Manual hand-solder
+Panel_Control,SLIDER_ENV2_D,RV9,1,Potentiometer_Bourns_PTA6043_Single_Slide,"Bourns PTA6043-2015CPB103 (60mm Linear 10k Slide Potentiometer, 75mm body, 4xMP)",Manual hand-solder
+Panel_Control,SLIDER_ENV2_R,RV11,1,Potentiometer_Bourns_PTA6043_Single_Slide,"Bourns PTA6043-2015CPB103 (60mm Linear 10k Slide Potentiometer, 75mm body, 4xMP)",Manual hand-solder
+Panel_Control,SLIDER_ENV2_S,RV10,1,Potentiometer_Bourns_PTA6043_Single_Slide,"Bourns PTA6043-2015CPB103 (60mm Linear 10k Slide Potentiometer, 75mm body, 4xMP)",Manual hand-solder
+Panel_Control,SLIDER_HPF_FREQ,RV3,1,Potentiometer_Bourns_PTA6043_Single_Slide,"Bourns PTA6043-2015CPB103 (60mm Linear 10k Slide Potentiometer, 75mm body, 4xMP)",Manual hand-solder
+Panel_Control,SLIDER_SRC_MIX,RV2,1,Potentiometer_Bourns_PTA6043_Single_Slide,"Bourns PTA6043-2015CPB103 (60mm Linear 10k Slide Potentiometer, 75mm body, 4xMP)",Manual hand-solder
+Panel_Control,SLIDER_VCO1_XMOD,RV1,1,Potentiometer_Bourns_PTA6043_Single_Slide,"Bourns PTA6043-2015CPB103 (60mm Linear 10k Slide Potentiometer, 75mm body, 4xMP)",Manual hand-solder
+Panel_Control,TOG_ENV1_KF,SW7,1,Switch_MTS_Toggle,"C&K 7101SHCBE / Dailywell 1MS1T1B1M2QE (SPDT On-None-On Toggle, 4.70mm pitch, D1.25mm)",Manual hand-solder
+Panel_Control,TOG_ENV1_POL,SW6,1,Switch_MTS_Toggle,"C&K 7101SHCBE / Dailywell 1MS1T1B1M2QE (SPDT On-None-On Toggle, 4.70mm pitch, D1.25mm)",Manual hand-solder
+Panel_Control,TOG_ENV2_KF,SW8,1,Switch_MTS_Toggle,"C&K 7101SHCBE / Dailywell 1MS1T1B1M2QE (SPDT On-None-On Toggle, 4.70mm pitch, D1.25mm)",Manual hand-solder
+Panel_Control,TOG_VCO2_SYNC,SW5,1,Switch_MTS_Toggle,"C&K 7101SHCBE / Dailywell 1MS1T1B1M2QE (SPDT On-None-On Toggle, 4.70mm pitch, D1.25mm)",Manual hand-solder

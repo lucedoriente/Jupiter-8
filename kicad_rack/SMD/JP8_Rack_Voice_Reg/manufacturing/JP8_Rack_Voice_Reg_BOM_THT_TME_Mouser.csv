@@ -1,0 +1,38 @@
+Category,Value,Designators,Qty_Per_Board,Footprint,TME_Mouser_Search_Spec,Notes
+Capacitor_Elec_THT,100uF_25V,"C25, C27",2,CP_Radial_D6.3mm_P2.50mm,100uF_25V Radial Electrolytic Cap,Manual hand-solder
+Capacitor_Elec_THT,10uF_25V,"C10, C13, C16, C19, C22, C7",6,CP_Radial_D5.0mm_P2.00mm,10uF_25V Radial Electrolytic Cap,Manual hand-solder
+Capacitor_Elec_THT,2200uF_35V,"C3, C6",2,CP_Radial_D12.5mm_P5.00mm,2200uF_35V Radial Electrolytic Cap,Manual hand-solder
+Capacitor_Elec_THT,22uF_25V,"C12, C15, C18, C21, C24, C9",6,CP_Radial_D5.0mm_P2.00mm,22uF_25V Radial Electrolytic Cap,Manual hand-solder
+Capacitor_Elec_THT,470uF_35V,"C1, C2, C4, C5",4,CP_Radial_D10.0mm_P5.00mm,470uF_35V Radial Electrolytic Cap,Manual hand-solder
+Connector_Header,DC_IN_+-19V_+5V,J1,1,"TerminalBlock_Phoenix_MKDS-1,5-5-5.08_1x05_P5.08mm_Horizontal","DC_IN_+-19V_+5V (TerminalBlock_Phoenix_MKDS-1,5-5-5.08_1x05_P5.08mm_Horizontal)",Manual hand-solder
+Connector_Header,FAN_1_5V,J7,1,JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical,FAN_1_5V (JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical),Manual hand-solder
+Connector_Header,FAN_2_5V,J8,1,JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical,FAN_2_5V (JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical),Manual hand-solder
+Connector_Header,TO_BP_A_+-15V,J2,1,"TerminalBlock_Phoenix_MKDS-1,5-3-5.08_1x03_P5.08mm_Horizontal","TO_BP_A_+-15V (TerminalBlock_Phoenix_MKDS-1,5-3-5.08_1x03_P5.08mm_Horizontal)",Manual hand-solder
+Connector_Header,TO_BP_A_+5V,J4,1,"TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal","TO_BP_A_+5V (TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal)",Manual hand-solder
+Connector_Header,TO_BP_B_+-15V,J3,1,"TerminalBlock_Phoenix_MKDS-1,5-3-5.08_1x03_P5.08mm_Horizontal","TO_BP_B_+-15V (TerminalBlock_Phoenix_MKDS-1,5-3-5.08_1x03_P5.08mm_Horizontal)",Manual hand-solder
+Connector_Header,TO_BP_B_+5V,J5,1,"TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal","TO_BP_B_+5V (TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal)",Manual hand-solder
+Connector_Header,TO_VOICE_CTRL_PWR,J6,1,IDC-Header_2x05_P2.54mm_Vertical,TO_VOICE_CTRL_PWR (IDC-Header_2x05_P2.54mm_Vertical),Manual hand-solder
+Connector_Header,TO_VOICE_SUM_PWR,J9,1,JST_VH_B3P-VH_1x03_P3.96mm_Vertical,TO_VOICE_SUM_PWR (JST_VH_B3P-VH_1x03_P3.96mm_Vertical),Manual hand-solder
+Inductor_THT,100uH_5A,"L1, L2",2,L_Toroid_Vertical_L28.6mm_W14.3mm_P11.43mm_Bourns_5700,Bourns 2200LL-101-V-RC (100uH 6.8A) / 2212-V-RC (4.4A) Vertical Toroid Choke,Manual hand-solder
+Other_THT,1N4004,"D1, D10, D11, D12, D2, D3, D4, D5, D6, D7, D8, D9",12,D_DO-41_SOD81_P10.16mm_Horizontal,1N4004 (D_DO-41_SOD81_P10.16mm_Horizontal),Manual hand-solder
+Regulator_THT,LM317T_AUX_CTRL_SUM,U5,1,TO-220-3_Vertical,LM317T_AUX_CTRL_SUM TO-220-3 Voltage Regulator,Manual hand-solder
+Regulator_THT,LM337T_BANK_A,U2,1,TO-220-3_Vertical,LM337T_BANK_A TO-220-3 Voltage Regulator,Manual hand-solder
+Regulator_THT,LM337T_BANK_AUX,U6,1,TO-220-3_Vertical,LM337T_BANK_AUX TO-220-3 Voltage Regulator,Manual hand-solder
+Regulator_THT,LM337T_BANK_B,U4,1,TO-220-3_Vertical,LM337T_BANK_B TO-220-3 Voltage Regulator,Manual hand-solder
+Regulator_THT,LM350T_BANK_A,U1,1,TO-220-3_Vertical,LM350T_BANK_A TO-220-3 Voltage Regulator,Manual hand-solder
+Regulator_THT,LM350T_BANK_B,U3,1,TO-220-3_Vertical,LM350T_BANK_B TO-220-3 Voltage Regulator,Manual hand-solder
+Resistor_THT,1R_1W,"R2, R3",2,R_Axial_DIN0411_L9.9mm_D3.6mm_P12.70mm_Horizontal,1R_1W 1W Metal Oxide,Manual hand-solder
+TestPoint_Optional,TP_+15V_A,TP3,1,TestPoint_Loop_D2.50mm_Drill1.0mm,TP_+15V_A Test Loop / Optional Wire Loop (PTH D1.0mm),Optional test loop or wire jumper
+TestPoint_Optional,TP_+15V_B,TP5,1,TestPoint_Loop_D2.50mm_Drill1.0mm,TP_+15V_B Test Loop / Optional Wire Loop (PTH D1.0mm),Optional test loop or wire jumper
+TestPoint_Optional,TP_+18V_RAW,TP1,1,TestPoint_Loop_D2.50mm_Drill1.0mm,TP_+18V_RAW Test Loop / Optional Wire Loop (PTH D1.0mm),Optional test loop or wire jumper
+TestPoint_Optional,TP_+5V_DIG,TP7,1,TestPoint_Loop_D2.50mm_Drill1.0mm,TP_+5V_DIG Test Loop / Optional Wire Loop (PTH D1.0mm),Optional test loop or wire jumper
+TestPoint_Optional,TP_-15V_A,TP4,1,TestPoint_Loop_D2.50mm_Drill1.0mm,TP_-15V_A Test Loop / Optional Wire Loop (PTH D1.0mm),Optional test loop or wire jumper
+TestPoint_Optional,TP_-15V_B,TP6,1,TestPoint_Loop_D2.50mm_Drill1.0mm,TP_-15V_B Test Loop / Optional Wire Loop (PTH D1.0mm),Optional test loop or wire jumper
+TestPoint_Optional,TP_-18V_RAW,TP2,1,TestPoint_Loop_D2.50mm_Drill1.0mm,TP_-18V_RAW Test Loop / Optional Wire Loop (PTH D1.0mm),Optional test loop or wire jumper
+TestPoint_Optional,TP_AGND,TP8,1,TestPoint_Loop_D2.50mm_Drill1.0mm,TP_AGND Test Loop / Optional Wire Loop (PTH D1.0mm),Optional test loop or wire jumper
+Thermal_Hardware,FK224_SILPAD_U5,HS5,1,Heatsink_Fischer_FK224xx2201_25x8.3mm,FK224_SILPAD_U5 (max 25mm tall) + TO-220 Sil-Pad Insulator + M3 Nylon Bushing & Screw,Manual hand-solder
+Thermal_Hardware,FK224_SILPAD_U6,HS6,1,Heatsink_Fischer_FK224xx2201_25x8.3mm,FK224_SILPAD_U6 (max 25mm tall) + TO-220 Sil-Pad Insulator + M3 Nylon Bushing & Screw,Manual hand-solder
+Thermal_Hardware,SK104_SILPAD_U1,HS1,1,Heatsink_Fischer_SK104-STC-STIC_35x13mm_2xDrill2.5mm,"Fischer Elektronik SK 104 38,1 STC (38.1mm tall TO-220 Heatsink, 2U verified) + Sil-Pad Insulator + M3 Nylon Bushing",Manual hand-solder
+Thermal_Hardware,SK104_SILPAD_U2,HS2,1,Heatsink_Fischer_SK104-STC-STIC_35x13mm_2xDrill2.5mm,"Fischer Elektronik SK 104 38,1 STC (38.1mm tall TO-220 Heatsink, 2U verified) + Sil-Pad Insulator + M3 Nylon Bushing",Manual hand-solder
+Thermal_Hardware,SK104_SILPAD_U3,HS3,1,Heatsink_Fischer_SK104-STC-STIC_35x13mm_2xDrill2.5mm,"Fischer Elektronik SK 104 38,1 STC (38.1mm tall TO-220 Heatsink, 2U verified) + Sil-Pad Insulator + M3 Nylon Bushing",Manual hand-solder
+Thermal_Hardware,SK104_SILPAD_U4,HS4,1,Heatsink_Fischer_SK104-STC-STIC_35x13mm_2xDrill2.5mm,"Fischer Elektronik SK 104 38,1 STC (38.1mm tall TO-220 Heatsink, 2U verified) + Sil-Pad Insulator + M3 Nylon Bushing",Manual hand-solder

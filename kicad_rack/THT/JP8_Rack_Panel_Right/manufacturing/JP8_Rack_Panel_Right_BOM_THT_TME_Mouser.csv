@@ -1,0 +1,74 @@
+Category,Value,Designators,Qty_Per_Board,Footprint,TME_Mouser_Search_Spec,Notes
+Capacitor_Ceramic_THT,100nF,"C1, C10, C11, C13, C2, C3, C4, C5, C6, C7, C8, C9",12,C_Disc_D5.0mm_W2.5mm_P5.00mm,100nF 50V Ceramic/Film Radial P5.00mm,Manual hand-solder
+Capacitor_Elec_THT,10uF,C12,1,CP_Radial_D5.0mm_P2.00mm,10uF Radial Electrolytic Cap,Manual hand-solder
+Connector_Header,TO_PANEL_MCU_R,J1,1,IDC-Header_2x08_P2.54mm_Vertical,TO_PANEL_MCU_R (IDC-Header_2x08_P2.54mm_Vertical),Manual hand-solder
+IC_THT_DIP,74HC00_CS_GATE,U8,1,DIP-14_W7.62mm_Socket,74HC00_CS_GATE (DIP-14 Thru-Hole),Manual hand-solder
+IC_THT_DIP,74HC165_1,U2,1,DIP-16_W7.62mm_Socket,74HC165_1 (DIP-16 Thru-Hole),Manual hand-solder
+IC_THT_DIP,74HC165_2,U3,1,DIP-16_W7.62mm_Socket,74HC165_2 (DIP-16 Thru-Hole),Manual hand-solder
+IC_THT_DIP,74HC165_3,U4,1,DIP-16_W7.62mm_Socket,74HC165_3 (DIP-16 Thru-Hole),Manual hand-solder
+IC_THT_DIP,74HC165_4,U5,1,DIP-16_W7.62mm_Socket,74HC165_4 (DIP-16 Thru-Hole),Manual hand-solder
+IC_THT_DIP,74HC165_5,U6,1,DIP-16_W7.62mm_Socket,74HC165_5 (DIP-16 Thru-Hole),Manual hand-solder
+IC_THT_DIP,74HC165_6,U7,1,DIP-16_W7.62mm_Socket,74HC165_6 (DIP-16 Thru-Hole),Manual hand-solder
+IC_THT_DIP,74HCT08_LVL_SHIFT,U12,1,DIP-14_W7.62mm_Socket,74HCT08_LVL_SHIFT (DIP-14 Thru-Hole),Manual hand-solder
+IC_THT_DIP,CD74HC4067_ANALOG,U1,1,DIP-24_W15.24mm_Socket,CD74HC4067_ANALOG (DIP-24 600-mil NRND/Scarce — prefer SMD Panel or SSOP-24-to-DIP adapter),Manual hand-solder
+IC_THT_DIP,MAX7219CNG,U13,1,DIP-24_W7.62mm_Socket,MAX7219CNG (DIP-24 Thru-Hole),Manual hand-solder
+IC_THT_DIP,TLC5916_1,U9,1,DIP-16_W7.62mm_Socket,TLC5916_1 (DIP-16 Thru-Hole),Manual hand-solder
+IC_THT_DIP,TLC5916_2,U10,1,DIP-16_W7.62mm_Socket,TLC5916_2 (DIP-16 Thru-Hole),Manual hand-solder
+IC_THT_DIP,TLC5916_3,U11,1,DIP-16_W7.62mm_Socket,TLC5916_3 (DIP-16 Thru-Hole),Manual hand-solder
+Panel_Control,DC04_11SURKWA_LOWER,DS2,1,DA04-11SURKWA,"Kingbright DC04-11SURKWA (Dual 7-Seg Common Cathode 0.4in Hyper Red, 16-pin)",Manual hand-solder
+Panel_Control,DC04_11SURKWA_UPPER,DS1,1,DA04-11SURKWA,"Kingbright DC04-11SURKWA (Dual 7-Seg Common Cathode 0.4in Hyper Red, 16-pin)",Manual hand-solder
+Panel_Control,PB86_A,SW18,1,Button_PB86_A1,"Honyone PB86-A1 (Illuminated Tactile SPDT: 1A/1B=COM, 2=NO, 3=NC, A=LED+, K=LED-)",Manual hand-solder
+Panel_Control,PB86_B,SW19,1,Button_PB86_A1,"Honyone PB86-A1 (Illuminated Tactile SPDT: 1A/1B=COM, 2=NO, 3=NC, A=LED+, K=LED-)",Manual hand-solder
+Panel_Control,PB86_C,SW20,1,Button_PB86_A1,"Honyone PB86-A1 (Illuminated Tactile SPDT: 1A/1B=COM, 2=NO, 3=NC, A=LED+, K=LED-)",Manual hand-solder
+Panel_Control,PB86_D,SW21,1,Button_PB86_A1,"Honyone PB86-A1 (Illuminated Tactile SPDT: 1A/1B=COM, 2=NO, 3=NC, A=LED+, K=LED-)",Manual hand-solder
+Panel_Control,PB86_E,SW22,1,Button_PB86_A1,"Honyone PB86-A1 (Illuminated Tactile SPDT: 1A/1B=COM, 2=NO, 3=NC, A=LED+, K=LED-)",Manual hand-solder
+Panel_Control,PB86_F,SW23,1,Button_PB86_A1,"Honyone PB86-A1 (Illuminated Tactile SPDT: 1A/1B=COM, 2=NO, 3=NC, A=LED+, K=LED-)",Manual hand-solder
+Panel_Control,PB86_G,SW24,1,Button_PB86_A1,"Honyone PB86-A1 (Illuminated Tactile SPDT: 1A/1B=COM, 2=NO, 3=NC, A=LED+, K=LED-)",Manual hand-solder
+Panel_Control,PB86_H,SW25,1,Button_PB86_A1,"Honyone PB86-A1 (Illuminated Tactile SPDT: 1A/1B=COM, 2=NO, 3=NC, A=LED+, K=LED-)",Manual hand-solder
+Panel_Control,PB86_MAN,SW17,1,Button_PB86_A1,"Honyone PB86-A1 (Illuminated Tactile SPDT: 1A/1B=COM, 2=NO, 3=NC, A=LED+, K=LED-)",Manual hand-solder
+Panel_Control,PB86_MIDI,SW27,1,Button_PB86_A1,"Honyone PB86-A1 (Illuminated Tactile SPDT: 1A/1B=COM, 2=NO, 3=NC, A=LED+, K=LED-)",Manual hand-solder
+Panel_Control,PB86_P1,SW9,1,Button_PB86_A1,"Honyone PB86-A1 (Illuminated Tactile SPDT: 1A/1B=COM, 2=NO, 3=NC, A=LED+, K=LED-)",Manual hand-solder
+Panel_Control,PB86_P2,SW10,1,Button_PB86_A1,"Honyone PB86-A1 (Illuminated Tactile SPDT: 1A/1B=COM, 2=NO, 3=NC, A=LED+, K=LED-)",Manual hand-solder
+Panel_Control,PB86_P3,SW11,1,Button_PB86_A1,"Honyone PB86-A1 (Illuminated Tactile SPDT: 1A/1B=COM, 2=NO, 3=NC, A=LED+, K=LED-)",Manual hand-solder
+Panel_Control,PB86_P4,SW12,1,Button_PB86_A1,"Honyone PB86-A1 (Illuminated Tactile SPDT: 1A/1B=COM, 2=NO, 3=NC, A=LED+, K=LED-)",Manual hand-solder
+Panel_Control,PB86_P5,SW13,1,Button_PB86_A1,"Honyone PB86-A1 (Illuminated Tactile SPDT: 1A/1B=COM, 2=NO, 3=NC, A=LED+, K=LED-)",Manual hand-solder
+Panel_Control,PB86_P6,SW14,1,Button_PB86_A1,"Honyone PB86-A1 (Illuminated Tactile SPDT: 1A/1B=COM, 2=NO, 3=NC, A=LED+, K=LED-)",Manual hand-solder
+Panel_Control,PB86_P7,SW15,1,Button_PB86_A1,"Honyone PB86-A1 (Illuminated Tactile SPDT: 1A/1B=COM, 2=NO, 3=NC, A=LED+, K=LED-)",Manual hand-solder
+Panel_Control,PB86_P8,SW16,1,Button_PB86_A1,"Honyone PB86-A1 (Illuminated Tactile SPDT: 1A/1B=COM, 2=NO, 3=NC, A=LED+, K=LED-)",Manual hand-solder
+Panel_Control,PB86_WRT,SW26,1,Button_PB86_A1,"Honyone PB86-A1 (Illuminated Tactile SPDT: 1A/1B=COM, 2=NO, 3=NC, A=LED+, K=LED-)",Manual hand-solder
+Panel_Control,POT_VCO2_FINE,RV12,1,Pot_Bourns_PTV09A_4020F_Vertical,"Bourns PTV09A-4020F-B103 (9mm Horizontal/Rear-Mount used +Z Vertical, 7.0x10.6mm MP)",Manual hand-solder
+Panel_Control,ROT_VCO1_RNG,SW1,1,Rotary_Lorlin_CK1049,"Lorlin CK1049 (1-Pole 12-Way Make/Break Rotary Switch, adjustable end-stop at 4)",Manual hand-solder
+Panel_Control,ROT_VCO1_WAV,SW2,1,Rotary_Lorlin_CK1049,"Lorlin CK1049 (1-Pole 12-Way Make/Break Rotary Switch, adjustable end-stop at 4)",Manual hand-solder
+Panel_Control,ROT_VCO2_RNG,SW3,1,Rotary_Lorlin_CK1049,"Lorlin CK1049 (1-Pole 12-Way Make/Break Rotary Switch, adjustable end-stop at 4)",Manual hand-solder
+Panel_Control,ROT_VCO2_WAV,SW4,1,Rotary_Lorlin_CK1049,"Lorlin CK1049 (1-Pole 12-Way Make/Break Rotary Switch, adjustable end-stop at 4)",Manual hand-solder
+Panel_Control,SLIDER_ENV1_A,RV4,1,Potentiometer_Bourns_PTA6043_Single_Slide,"Bourns PTA6043-2015CPB103 (60mm Linear 10k Slide Potentiometer, 75mm body, 4xMP)",Manual hand-solder
+Panel_Control,SLIDER_ENV1_D,RV5,1,Potentiometer_Bourns_PTA6043_Single_Slide,"Bourns PTA6043-2015CPB103 (60mm Linear 10k Slide Potentiometer, 75mm body, 4xMP)",Manual hand-solder
+Panel_Control,SLIDER_ENV1_R,RV7,1,Potentiometer_Bourns_PTA6043_Single_Slide,"Bourns PTA6043-2015CPB103 (60mm Linear 10k Slide Potentiometer, 75mm body, 4xMP)",Manual hand-solder
+Panel_Control,SLIDER_ENV1_S,RV6,1,Potentiometer_Bourns_PTA6043_Single_Slide,"Bourns PTA6043-2015CPB103 (60mm Linear 10k Slide Potentiometer, 75mm body, 4xMP)",Manual hand-solder
+Panel_Control,SLIDER_ENV2_A,RV8,1,Potentiometer_Bourns_PTA6043_Single_Slide,"Bourns PTA6043-2015CPB103 (60mm Linear 10k Slide Potentiometer, 75mm body, 4xMP)",Manual hand-solder
+Panel_Control,SLIDER_ENV2_D,RV9,1,Potentiometer_Bourns_PTA6043_Single_Slide,"Bourns PTA6043-2015CPB103 (60mm Linear 10k Slide Potentiometer, 75mm body, 4xMP)",Manual hand-solder
+Panel_Control,SLIDER_ENV2_R,RV11,1,Potentiometer_Bourns_PTA6043_Single_Slide,"Bourns PTA6043-2015CPB103 (60mm Linear 10k Slide Potentiometer, 75mm body, 4xMP)",Manual hand-solder
+Panel_Control,SLIDER_ENV2_S,RV10,1,Potentiometer_Bourns_PTA6043_Single_Slide,"Bourns PTA6043-2015CPB103 (60mm Linear 10k Slide Potentiometer, 75mm body, 4xMP)",Manual hand-solder
+Panel_Control,SLIDER_HPF_FREQ,RV3,1,Potentiometer_Bourns_PTA6043_Single_Slide,"Bourns PTA6043-2015CPB103 (60mm Linear 10k Slide Potentiometer, 75mm body, 4xMP)",Manual hand-solder
+Panel_Control,SLIDER_SRC_MIX,RV2,1,Potentiometer_Bourns_PTA6043_Single_Slide,"Bourns PTA6043-2015CPB103 (60mm Linear 10k Slide Potentiometer, 75mm body, 4xMP)",Manual hand-solder
+Panel_Control,SLIDER_VCO1_XMOD,RV1,1,Potentiometer_Bourns_PTA6043_Single_Slide,"Bourns PTA6043-2015CPB103 (60mm Linear 10k Slide Potentiometer, 75mm body, 4xMP)",Manual hand-solder
+Panel_Control,TOG_ENV1_KF,SW7,1,Switch_MTS_Toggle,"C&K 7101SHCBE / Dailywell 1MS1T1B1M2QE (SPDT On-None-On Toggle, 4.70mm pitch, D1.25mm)",Manual hand-solder
+Panel_Control,TOG_ENV1_POL,SW6,1,Switch_MTS_Toggle,"C&K 7101SHCBE / Dailywell 1MS1T1B1M2QE (SPDT On-None-On Toggle, 4.70mm pitch, D1.25mm)",Manual hand-solder
+Panel_Control,TOG_ENV2_KF,SW8,1,Switch_MTS_Toggle,"C&K 7101SHCBE / Dailywell 1MS1T1B1M2QE (SPDT On-None-On Toggle, 4.70mm pitch, D1.25mm)",Manual hand-solder
+Panel_Control,TOG_VCO2_SYNC,SW5,1,Switch_MTS_Toggle,"C&K 7101SHCBE / Dailywell 1MS1T1B1M2QE (SPDT On-None-On Toggle, 4.70mm pitch, D1.25mm)",Manual hand-solder
+Resistor_THT,10k_PU,"R1, R10, R11, R12, R13, R14, R15, R16, R17, R18, R19, R2, R20, R21, R22, R23, R24, R25, R26, R27, R28, R29, R3, R30, R31, R32, R33, R34, R35, R36, R37, R38, R39, R4, R40, R41, R42, R43, R5, R6, R7, R8, R9",43,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,10k_PU 0.25W 1% Metal Film (DIN0207),Manual hand-solder
+Resistor_THT,1k8_1%,"R44, R45, R46",3,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,1k8_1% 0.25W 1% Metal Film (DIN0207),Manual hand-solder
+Resistor_THT,22k_ISET,R47,1,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,22k_ISET 0.25W 1% Metal Film (DIN0207),Manual hand-solder
+IC_Socket_THT,DIP-14_Machined_Socket_7.62mm,SKT_U12,1,DIP-14_W7.62mm_Socket,14-pin DIP IC Socket 7.62mm (turned/precision preferred),Turned-pin DIP socket
+IC_Socket_THT,DIP-14_Machined_Socket_7.62mm,SKT_U8,1,DIP-14_W7.62mm_Socket,14-pin DIP IC Socket 7.62mm (turned/precision preferred),Turned-pin DIP socket
+IC_Socket_THT,DIP-16_Machined_Socket_7.62mm,SKT_U10,1,DIP-16_W7.62mm_Socket,16-pin DIP IC Socket 7.62mm (turned/precision preferred),Turned-pin DIP socket
+IC_Socket_THT,DIP-16_Machined_Socket_7.62mm,SKT_U11,1,DIP-16_W7.62mm_Socket,16-pin DIP IC Socket 7.62mm (turned/precision preferred),Turned-pin DIP socket
+IC_Socket_THT,DIP-16_Machined_Socket_7.62mm,SKT_U2,1,DIP-16_W7.62mm_Socket,16-pin DIP IC Socket 7.62mm (turned/precision preferred),Turned-pin DIP socket
+IC_Socket_THT,DIP-16_Machined_Socket_7.62mm,SKT_U3,1,DIP-16_W7.62mm_Socket,16-pin DIP IC Socket 7.62mm (turned/precision preferred),Turned-pin DIP socket
+IC_Socket_THT,DIP-16_Machined_Socket_7.62mm,SKT_U4,1,DIP-16_W7.62mm_Socket,16-pin DIP IC Socket 7.62mm (turned/precision preferred),Turned-pin DIP socket
+IC_Socket_THT,DIP-16_Machined_Socket_7.62mm,SKT_U5,1,DIP-16_W7.62mm_Socket,16-pin DIP IC Socket 7.62mm (turned/precision preferred),Turned-pin DIP socket
+IC_Socket_THT,DIP-16_Machined_Socket_7.62mm,SKT_U6,1,DIP-16_W7.62mm_Socket,16-pin DIP IC Socket 7.62mm (turned/precision preferred),Turned-pin DIP socket
+IC_Socket_THT,DIP-16_Machined_Socket_7.62mm,SKT_U7,1,DIP-16_W7.62mm_Socket,16-pin DIP IC Socket 7.62mm (turned/precision preferred),Turned-pin DIP socket
+IC_Socket_THT,DIP-16_Machined_Socket_7.62mm,SKT_U9,1,DIP-16_W7.62mm_Socket,16-pin DIP IC Socket 7.62mm (turned/precision preferred),Turned-pin DIP socket
+IC_Socket_THT,DIP-24_Narrow_Socket_7.62mm,SKT_U13,1,DIP-24_W7.62mm_Socket,"24-pin Narrow DIP IC Socket 7.62mm (0.3in row spacing, MAX7219)",Turned-pin DIP socket
+IC_Socket_THT,DIP-24_Wide_Socket_15.24mm,SKT_U1,1,DIP-24_W15.24mm_Socket,"24-pin Wide DIP IC Socket 15.24mm (0.6in row spacing, CD74HC4067)",Turned-pin DIP socket

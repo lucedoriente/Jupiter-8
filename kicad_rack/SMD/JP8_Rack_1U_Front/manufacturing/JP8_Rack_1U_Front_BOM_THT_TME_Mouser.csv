@@ -1,0 +1,9 @@
+Category,Value,Designators,Qty_Per_Board,Footprint,TME_Mouser_Search_Spec,Notes
+Connector_Audio,PHONES_OUT_TRS,J_PHONES,1,Jack_6.35mm_Neutrik_NJ3FD-V_Vertical,Neutrik NJ3FD-V (6.35mm TRS Vertical Chrome Ferrule Front Panel Jack),Manual hand-solder
+Connector_Header,TO_LOGIC_AUDIO_J_FRONT,J_AUDIO,1,IDC-Header_2x05_P2.54mm_Vertical,TO_LOGIC_AUDIO_J_FRONT (IDC-Header_2x05_P2.54mm_Vertical),Manual hand-solder
+Connector_Header,TO_LOGIC_CPU_J_FRONT,J_LED,1,IDC-Header_2x05_P2.54mm_Vertical,TO_LOGIC_CPU_J_FRONT (IDC-Header_2x05_P2.54mm_Vertical),Manual hand-solder
+LED_THT,LED_ACT,D3,1,LED_D3.0mm,LED_ACT 3mm THT LED,Manual hand-solder
+LED_THT,LED_MIDI,D2,1,LED_D3.0mm,LED_MIDI 3mm THT LED,Manual hand-solder
+LED_THT,LED_PWR,D1,1,LED_D3.0mm,LED_PWR 3mm THT LED,Manual hand-solder
+LED_THT,LED_TUNE,D4,1,LED_D3.0mm,LED_TUNE 3mm THT LED,Manual hand-solder
+Panel_Control,10kA_MASTER_VOL,RV1,1,Pot_RK097_Dual_10KA,Alps Alpine RK0971220 Dual 10kA Vertical Pot (verify 1/4=CCW 3/6=CW & M7x0.75 bore),Manual hand-solder

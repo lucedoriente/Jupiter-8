@@ -1,0 +1,21 @@
+Category,Value,Designators,Qty_Per_Board,Footprint,TME_Mouser_Search_Spec,Notes
+Capacitor_Elec_THT,220uF_25V,"C1, C2, C3",3,CP_Radial_D8.0mm_P3.50mm,220uF_25V Radial Electrolytic Cap,Manual hand-solder
+Connector_Header,AUDIO_SUM_8CH,J21,1,IDC-Header_2x08_P2.54mm_Vertical,AUDIO_SUM_8CH (IDC-Header_2x08_P2.54mm_Vertical),Manual hand-solder
+Connector_Header,BANK_GATES_PWR,J20,1,IDC-Header_2x08_P2.54mm_Vertical,BANK_GATES_PWR (IDC-Header_2x08_P2.54mm_Vertical),Manual hand-solder
+Connector_Header,CV_SPI_IN_40P,J19_IN,1,IDC-Header_2x20_P2.54mm_Vertical,CV_SPI_IN_40P (IDC-Header_2x20_P2.54mm_Vertical),Manual hand-solder
+Connector_Header,PSU_IN_+-15V,J17,1,"TerminalBlock_Phoenix_MKDS-1,5-3-5.08_1x03_P5.08mm_Horizontal","PSU_IN_+-15V (TerminalBlock_Phoenix_MKDS-1,5-3-5.08_1x03_P5.08mm_Horizontal)",Manual hand-solder
+Connector_Header,PSU_IN_+5V,J18,1,"TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal","PSU_IN_+5V (TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal)",Manual hand-solder
+Connector_Header,SLOT_VOICE_1,J1,1,CardEdge_Slot_2x32_P2.54mm,"EDAC 345-064-520-201 (64-Pin Card-Edge Socket, 2.54x5.08mm, No Mounting Ears, 1.10mm Drill)",Manual hand-solder
+Connector_Header,SLOT_VOICE_2,J2,1,CardEdge_Slot_2x32_P2.54mm,"EDAC 345-064-520-201 (64-Pin Card-Edge Socket, 2.54x5.08mm, No Mounting Ears, 1.10mm Drill)",Manual hand-solder
+Connector_Header,SLOT_VOICE_3,J3,1,CardEdge_Slot_2x32_P2.54mm,"EDAC 345-064-520-201 (64-Pin Card-Edge Socket, 2.54x5.08mm, No Mounting Ears, 1.10mm Drill)",Manual hand-solder
+Connector_Header,SLOT_VOICE_4,J4,1,CardEdge_Slot_2x32_P2.54mm,"EDAC 345-064-520-201 (64-Pin Card-Edge Socket, 2.54x5.08mm, No Mounting Ears, 1.10mm Drill)",Manual hand-solder
+Connector_Header,SLOT_VOICE_5,J5,1,CardEdge_Slot_2x32_P2.54mm,"EDAC 345-064-520-201 (64-Pin Card-Edge Socket, 2.54x5.08mm, No Mounting Ears, 1.10mm Drill)",Manual hand-solder
+Connector_Header,SLOT_VOICE_6,J6,1,CardEdge_Slot_2x32_P2.54mm,"EDAC 345-064-520-201 (64-Pin Card-Edge Socket, 2.54x5.08mm, No Mounting Ears, 1.10mm Drill)",Manual hand-solder
+Connector_Header,SLOT_VOICE_7,J7,1,CardEdge_Slot_2x32_P2.54mm,"EDAC 345-064-520-201 (64-Pin Card-Edge Socket, 2.54x5.08mm, No Mounting Ears, 1.10mm Drill)",Manual hand-solder
+Connector_Header,SLOT_VOICE_8,J8,1,CardEdge_Slot_2x32_P2.54mm,"EDAC 345-064-520-201 (64-Pin Card-Edge Socket, 2.54x5.08mm, No Mounting Ears, 1.10mm Drill)",Manual hand-solder
+TestPoint_Optional,TP_+15V_A,TP1,1,TestPoint_Loop_D2.50mm_Drill1.0mm,TP_+15V_A Test Loop / Optional Wire Loop (PTH D1.0mm),Optional test loop or wire jumper
+TestPoint_Optional,TP_+3V3_DIG,TP5,1,TestPoint_Loop_D2.50mm_Drill1.0mm,TP_+3V3_DIG Test Loop / Optional Wire Loop (PTH D1.0mm),Optional test loop or wire jumper
+TestPoint_Optional,TP_+5V_DIG,TP4,1,TestPoint_Loop_D2.50mm_Drill1.0mm,TP_+5V_DIG Test Loop / Optional Wire Loop (PTH D1.0mm),Optional test loop or wire jumper
+TestPoint_Optional,TP_-15V_A,TP2,1,TestPoint_Loop_D2.50mm_Drill1.0mm,TP_-15V_A Test Loop / Optional Wire Loop (PTH D1.0mm),Optional test loop or wire jumper
+TestPoint_Optional,TP_AGND,TP3,1,TestPoint_Loop_D2.50mm_Drill1.0mm,TP_AGND Test Loop / Optional Wire Loop (PTH D1.0mm),Optional test loop or wire jumper
+TestPoint_Optional,TP_DGND,TP6,1,TestPoint_Loop_D2.50mm_Drill1.0mm,TP_DGND Test Loop / Optional Wire Loop (PTH D1.0mm),Optional test loop or wire jumper

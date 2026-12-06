@@ -1,0 +1,98 @@
+** Drc report for JP8_Rack_1U_Front.kicad_pcb **
+** Created on 2026-12-05T22:13:55+0100 **
+
+** Found 0 DRC violations **
+
+** Found 22 unconnected pads **
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(58.3800 mm, 27.5000 mm): PTH pad 7 [+3V3_DIG] of J_LED
+    @(60.9200 mm, 27.5000 mm): PTH pad 5 [+3V3_DIG] of J_LED
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(9.9200 mm, 14.2200 mm): PTH pad S [AGND] of J_PHONES
+    @(13.8400 mm, 26.4600 mm): PTH pad 10 [AGND] of J_AUDIO
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(13.8400 mm, 26.4600 mm): PTH pad 10 [AGND] of J_AUDIO
+    @(13.8400 mm, 29.0000 mm): PTH pad 9 [AGND] of J_AUDIO
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(16.3800 mm, 26.4600 mm): PTH pad 8 [AGND] of J_AUDIO
+    @(13.8400 mm, 26.4600 mm): PTH pad 10 [AGND] of J_AUDIO
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(18.9200 mm, 29.0000 mm): PTH pad 5 [AGND] of J_AUDIO
+    @(16.3800 mm, 26.4600 mm): PTH pad 8 [AGND] of J_AUDIO
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(18.9200 mm, 29.0000 mm): PTH pad 5 [AGND] of J_AUDIO
+    @(37.0000 mm, 16.5000 mm): PTH pad 4 [AGND] of RV1
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(37.0000 mm, 16.5000 mm): PTH pad 4 [AGND] of RV1
+    @(37.0000 mm, 11.5000 mm): PTH pad 1 [AGND] of RV1
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(58.3800 mm, 24.9600 mm): PTH pad 8 [DGND] of J_LED
+    @(60.9200 mm, 24.9600 mm): PTH pad 6 [DGND] of J_LED
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(60.9200 mm, 24.9600 mm): PTH pad 6 [DGND] of J_LED
+    @(63.0000 mm, 14.0000 mm): PTH pad 1 [DGND] of D2
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(63.0000 mm, 14.0000 mm): PTH pad 1 [DGND] of D2
+    @(55.0000 mm, 14.0000 mm): PTH pad 1 [DGND] of D1
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(71.0000 mm, 14.0000 mm): PTH pad 1 [DGND] of D3
+    @(63.0000 mm, 14.0000 mm): PTH pad 1 [DGND] of D2
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(79.0000 mm, 14.0000 mm): PTH pad 1 [DGND] of D4
+    @(71.0000 mm, 14.0000 mm): PTH pad 1 [DGND] of D3
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(65.5400 mm, 14.0000 mm): PTH pad 2 [LED_MIDI] of D2
+    @(66.0000 mm, 24.9600 mm): PTH pad 2 [LED_MIDI] of J_LED
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(57.5400 mm, 14.0000 mm): PTH pad 2 [LED_PWR] of D1
+    @(66.0000 mm, 27.5000 mm): PTH pad 1 [LED_PWR] of J_LED
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(63.4600 mm, 24.9600 mm): PTH pad 4 [LED_TUNE] of J_LED
+    @(81.5400 mm, 14.0000 mm): PTH pad 2 [LED_TUNE] of D4
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(63.4600 mm, 27.5000 mm): PTH pad 3 [LED_VOICE_ACT] of J_LED
+    @(73.5400 mm, 14.0000 mm): PTH pad 2 [LED_VOICE_ACT] of D3
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(21.4600 mm, 29.0000 mm): PTH pad 3 [LO_PRE] of J_AUDIO
+    @(42.0000 mm, 16.5000 mm): PTH pad 6 [LO_PRE] of RV1
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(21.4600 mm, 26.4600 mm): PTH pad 4 [LO_VOL_RET] of J_AUDIO
+    @(39.5000 mm, 16.5000 mm): PTH pad 5 [LO_VOL_RET] of RV1
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(15.0000 mm, 8.5000 mm): PTH pad T [PHN_L_J] of J_PHONES
+    @(18.9200 mm, 26.4600 mm): PTH pad 6 [PHN_L_J] of J_AUDIO
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(16.3800 mm, 29.0000 mm): PTH pad 7 [PHN_R_J] of J_AUDIO
+    @(20.0800 mm, 14.2200 mm): PTH pad R [PHN_R_J] of J_PHONES
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(24.0000 mm, 29.0000 mm): PTH pad 1 [UP_PRE] of J_AUDIO
+    @(42.0000 mm, 11.5000 mm): PTH pad 3 [UP_PRE] of RV1
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(24.0000 mm, 26.4600 mm): PTH pad 2 [UP_VOL_RET] of J_AUDIO
+    @(39.5000 mm, 11.5000 mm): PTH pad 2 [UP_VOL_RET] of RV1
+
+** Found 0 Footprint errors **
+
+** End of Report **

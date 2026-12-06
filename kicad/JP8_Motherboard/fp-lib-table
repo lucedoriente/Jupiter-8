@@ -1,1 +1,1 @@
-(fp_lib_table (version 7) (lib (name "JP8_Motherboard")(type "KiCad")(uri "${KIPRJMOD}/JP8_Motherboard.pretty")(options "")(descr "JP8_Motherboard Footprints")))
+(fp_lib_table (version 7))

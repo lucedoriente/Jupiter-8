@@ -1,7 +1,7 @@
 ISO-10303-21;
 HEADER;
 FILE_DESCRIPTION(('KiCad 9 3D Model - IRM_20_5_Module'),'2;1');
-FILE_NAME('IRM_20_5_Module.step','2026-12-02T22:00:00',('Alessio Iodice'),('Alessio Iodice'),'Python','KiCad 9.0','');
+FILE_NAME('IRM_20_5_Module.step','2026-12-03T12:00:00',('Alessio Iodice'),('Alessio Iodice'),'Python','KiCad 9.0','');
 FILE_SCHEMA(('AUTOMOTIVE_DESIGN'));
 ENDSEC;
 DATA;

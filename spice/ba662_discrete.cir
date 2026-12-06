@@ -2,47 +2,35 @@
 .model QN_BCM847 NPN(IS=1.8E-14 BF=300 VAF=80 IKF=0.15 ISE=5E-14 NE=1.5 BR=6 VAR=15 RB=10 RC=0.5 RE=0.2 CJE=11P CJC=3.5P TF=0.45N TR=50N)
 .model QP_BCM857 PNP(IS=1.6E-14 BF=280 VAF=60 IKF=0.12 ISE=5E-14 NE=1.5 BR=5 VAR=12 RB=12 RC=0.6 RE=0.25 CJE=12P CJC=4.5P TF=0.55N TR=60N)
 
-* Power supplies (+/-15V)
 VCC vcc 0 DC 15
 VEE vee 0 DC -15
 
-* Differential input (JP-8 standard attenuator ~1:100 -> +/-50mVpp at OTA pins)
 VIN_P inp 0 DC 0 AC 0.020 SIN(0 0.020 1k)
 VIN_N inn 0 DC 0
-
-* Control current I_ABC injected into bottom Wilson mirror (pin 5 of BA662)
 IABC 0 iabc_in DC 100u
 
-* Bottom Wilson current mirror (NPN pair Q1, Q2 + Q3): sets tail current = I_ABC
 Q1 iabc_in b_bot vee QN_BCM847
 Q2 b_bot b_bot vee QN_BCM847
 Q3 tail iabc_in b_bot QN_BCM847
 
-* Input differential pair (matched NPN pair Q4=IN-, Q5=IN+ so Vout = +gm*(VIN_P - VIN_N))
 Q4 c_left inn tail QN_BCM847
 Q5 c_right inp tail QN_BCM847
 
-* Top Left PNP Wilson mirror (Q6, Q7, Q8): mirrors I_c_left to bottom-right mirror
 Q6 c_left b_tl vcc QP_BCM857
 Q7 b_tl b_tl vcc QP_BCM857
 Q8 m_bot c_left b_tl QP_BCM857
 
-* Top Right PNP Wilson mirror (Q9, Q10, Q11): mirrors I_c_right to OTA output node
 Q9 c_right b_tr vcc QP_BCM857
 Q10 b_tr b_tr vcc QP_BCM857
 Q11 iout c_right b_tr QP_BCM857
 
-* Bottom Output NPN Wilson mirror (Q12, Q13, Q14): subtracts I_c_left from I_c_right
 Q12 m_bot b_bo vee QN_BCM847
 Q13 b_bo b_bo vee QN_BCM847
 Q14 iout m_bot b_bo QN_BCM847
 
-* Load resistor at OTA current output (R_load = 10k, standard JP-8 VCA/Mix load)
 RLOAD iout 0 10k
 
-* Integrated Darlington output buffer (Q15, Q16 + bias resistor 10k to VEE)
 Q15 vcc iout b_darl QN_BCM847
 Q16 vcc b_darl vbuf QN_BCM847
 RBUF vbuf vee 10k
-
 .end

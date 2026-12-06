@@ -1,1 +1,1 @@
-(sym_lib_table (version 7) (lib (name "JP8_AudioIO")(type "KiCad")(uri "${KIPRJMOD}/JP8_AudioIO.kicad_sym")(options "")(descr "JP8_AudioIO Symbols")))
+(sym_lib_table (version 7) (lib (name "JP8_AudioIO")(type "KiCad")(uri "${KIPRJMOD}/JP8_AudioIO.kicad_sym")(options "")(descr "JP8 AudioIO Rev 2.0")))

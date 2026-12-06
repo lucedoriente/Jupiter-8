@@ -1,26 +1,26 @@
-# Specifica Bus Backplane ↔ Voice Card & Regole Anti-Interferenza (EMC / Signal Integrity)
+# Specifica Bus Backplane ↔ Voice Card & Regole Anti-Interferenza (EMC / Signal Integrity) — Rev 2.0
 
 ## 1. Connettore Selezionato
-- **Tipo:** Connettore **2 × 32 pin (64 pin), passo 2,54 mm** (DIN 41612 Tipo B/C oppure pin header doppio verticale ad alta affidabilità con chiave di polarizzazione meccanica).
-- **Orientamento fisico (coerente con il layout Desktop `620 × 270 mm`):**
-  - **Pin 1–16 (estremità ANTERIORE, lato Motherboard/CPU):** **Dominio Digitale (`+5 V`, `DGND`, `SPI`, `SLOT_ID`)**.
-  - **Pin 17–20:** **Barriera di guardia (`DGND` / `AGND` separati, 4 pin)** — nessuna pista digitale supera mai il pin 16 verso la zona analogica!
+- **Tipo:** Connettore **2 × 32 pin (64 pin), passo 2,54 mm** (Card-Edge verticale ad alta affidabilità con chiave di polarizzazione meccanica).
+- **Orientamento fisico (coerente con il layout Desktop `620 × 270 mm`, slot Backplane ruotati a `180°`):**
+  - **Pin 1–16 (estremità ANTERIORE, lato Motherboard/CPU):** **Dominio Digitale nativo `3,3 V` (`+3V3_DIG`, `DGND`, `SPI`, `SLOT_ID`, `VOICE_GATE`, `VOICE_DAC_CS_N`, `VOICE_SR_CS_N`, `RESET_N`)**.
+  - **Pin 17–20:** **Barriera di guardia (`AGND` separato, 4 pin)** — nessuna pista digitale supera mai il pin 16 verso la zona analogica!
   - **Pin 21–54 (zona CENTRALE):** **CV Globali di Timbro (`LFO`, `NOISE`, `VCO/VCF/VCA/ENV CV`)** con pin di riferimento **`AGND` intercalati** ogni 6–8 segnali.
-  - **Pin 55–64 (estremità POSTERIORE, lato Retro / vicino al bordo PSU sul Backplane):** **Alimentazioni Analogiche `±15 V` (doppi pin per bassa impedenza) + `AUDIO_OUT` schermato tra due pin `AGND` + `AUTOTUNE_BUS`**.
+  - **Pin 55–64 (estremità POSTERIORE, lato Retro / vicino al bordo PSU sul Backplane):** **Alimentazioni Analogiche `±15 V` (Banco A `±15V_A` su Slot 1–8; Banco B `±15V_B` su Slot 9–16, tripli pin per bassa impedenza) + `AUDIO_OUT` schermato tra pin `AGND` + `AUTOTUNE_BUS`**.
 
 ---
 
-## 2. Tabella Pinout Completa (Connettore `J1` — 64 pin)
+## 2. Tabella Pinout Completa (Connettore `J1` — 64 pin, Rev 2.0)
 
 | Pin (Fila A) | Segnale A | Pin (Fila B) | Segnale B | Dominio / Nota EMC |
 | :---: | :--- | :---: | :--- | :--- |
-| **1** | `+5V_DIG` | **2** | `+5V_DIG` | Alimentazione digitale DAC + `74HC595` (lato anteriore CPU) |
+| **1** | `+3V3_DIG` | **2** | `+3V3_DIG` | Alimentazione digitale `3,3 V` nativa (`DAC8564` `IOVDD` + `74HC595`) |
 | **3** | `DGND` | **4** | `DGND` | Massa digitale |
-| **5** | `SPI_SCK` | **6** | `DGND` | Clock SPI schermato da `DGND` adiacente |
-| **7** | `SPI_MOSI` | **8** | `SPI_CS_N` | Dati SPI + Chip Select (decodificato da `SLOT_ID` su backplane o locale) |
-| **9** | `SLOT_ID0` | **10** | `SLOT_ID1` | Indirizzo hardware slot (0..15) |
+| **5** | `SPI_SCK` | **6** | `DGND` | Clock SPI (`3,3 V`) schermato da `DGND` adiacente |
+| **7** | `SPI_MOSI` | **8** | `VOICE_DAC_CS_N` | Dati SPI + Chip Select **dedicato DAC** (decodificato `74HC138` da `SLOT_ID`) |
+| **9** | `SLOT_ID0` | **10** | `SLOT_ID1` | Indirizzo hardware slot (0..15, codificato `+3V3_DIG` / `DGND`) |
 | **11** | `SLOT_ID2` | **12** | `SLOT_ID3` | Indirizzo hardware slot (0..15) |
-| **13** | `VOICE_GATE` | **14** | `DGND` | Gate diretto hardware (latenza < 1 µs) |
+| **13** | `VOICE_GATE` | **14** | `VOICE_SR_CS_N` | Gate diretto hardware (`< 1 µs`) + Latch/CS **separato `74HC595`** |
 | **15** | `RESET_N` | **16** | `DGND` | Reset/Mute all'accensione (evita *pop* sui VCA) |
 | **17** | `AGND` | **18** | `AGND` | **BARRIERA DI GUARDIA** (separazione Digitale ↔ Analogico) |
 | **19** | `NOISE_IN` | **20** | `AGND` | Rumore bianco analogico dal Module Controller (schermato) |
@@ -43,9 +43,9 @@
 | **53** | `AUDIO_OUT` | **54** | `AGND` | **Uscita audio analogica della voce** (schermata su 3 lati da `AGND`) |
 | **55** | `AGND` | **56** | `AGND` | Ritorno potenza analogica `±15 V` (4 pin paralleli) |
 | **57** | `AGND` | **58** | `AGND` | Ritorno potenza analogica `±15 V` |
-| **59** | `+15V_ANA` | **60** | `+15V_ANA` | Rail `+15,00 V` analogico (doppio pin + filtro RC/ferrite locale) |
-| **61** | `+15V_ANA` | **62** | `-15V_ANA` | Separazione + ridondanza corrente |
-| **63** | `-15V_ANA` | **64** | `-15V_ANA` | Rail `-15,00 V` analogico (doppio pin + filtro RC/ferrite locale) |
+| **59** | `+15V_A / +15V_B` | **60** | `+15V_A / +15V_B` | Rail `+15,00 V` analogico (Banco A Slot 1–8 / Banco B Slot 9–16) |
+| **61** | `+15V_A / +15V_B` | **62** | `-15V_A / -15V_B` | Separazione + ridondanza corrente |
+| **63** | `-15V_A / -15V_B` | **64** | `-15V_A / -15V_B` | Rail `-15,00 V` analogico (Banco A Slot 1–8 / Banco B Slot 9–16) |
 
 ---
 

@@ -1,0 +1,44 @@
+* Rev 2.0 VCO Sawtooth Core + 120k Base Offset + Hysteresis Reset + 1N4148 JFET Gate Clamp
+.model QN_BCM847 NPN(IS=1.8E-14 BF=300 VAF=80 IKF=0.15 RB=10 CJE=11P CJC=3.5P)
+.model D1N4148 D(IS=2.52E-9 RS=0.568 N=1.752 CJO=4P TT=5N)
+.model JMMBF4392 NJF(BETA=3.0E-3 VTO=-2.8 RD=15 RS=15 CGS=4P CGD=4P)
+
+VCC vcc 0 DC 15
+VEE vee 0 DC -15
+V_KCV kcv 0 DC 3.0
+
+* Shared +2.83V Comparator Reference (R13=43k, R14=10k)
+R13 vcc comp_ref 43k
+R14 comp_ref 0 10k
+
+* U24A Inverting CV Summer + R155=120k to -15V (+12.5V offset) + 49.9k + RV1(5k) + 1k Tempco Divider
+R10 kcv sum_n 100k
+R155 vee sum_n 120k
+R71 sum_n cv_inv 100k
+E_U24A cv_inv 0 0 sum_n 100000
+R72 cv_inv exp_b 54.9k
+RT1 exp_b 0 1k
+
+* BCM847DS Exponential Pair (R12=15k tail to -15V)
+Q1A vcc exp_b tail QN_BCM847
+Q1B icore 0 tail QN_BCM847
+R12 tail vee 15k
+
+* Sawtooth Integrator U5A (C13 = 1000pF WIMA FKP2)
+C13 icore saw 1000p
+B_U5A saw_drv 0 V = 13.5 * tanh(V(0, icore) * 2000 / 13.5)
+R_U5A saw_drv saw 10
+C_U5A saw 0 5p
+
+* Hysteresis Reset Comparator U5B (R74=10k, R75=39k)
+R74 saw hys_in 10k
+R75 rst hys_in 39k
+B_U5B rst_drv 0 V = 13.5 * tanh(V(hys_in, comp_ref) * 2000 / 13.5)
+R_U5B rst_drv rst 100
+C_U5B rst 0 20p
+
+* 1N4148 Gate Clamp (D1 cathode=rst, anode=gate) + 100k bias to AGND + MMBF4392 JFET
+D1 gate rst D1N4148
+R73 gate 0 100k
+J1 saw gate icore JMMBF4392
+.end

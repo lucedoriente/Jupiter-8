@@ -15,12 +15,14 @@ Documento di riferimento con tutte le decisioni di sistema congelate prima della
   - Riferimenti visivi: [layout_desktop_620x240.jpg](file:///c:/Users/aless/OneDrive/temp/Manutenzione/Kicad_Project/Jupiter8/docs/layout_desktop_620x240.jpg) e [layout_interno_desktop_620x270.jpg](file:///c:/Users/aless/OneDrive/temp/Manutenzione/Kicad_Project/Jupiter8/docs/layout_interno_desktop_620x270.jpg).
 - **Dimensioni esterne chassis:** **`620 × 270 mm`**, profilo inclinato `~13,5°`, altezza **`95 mm` (fronte) → `160 mm` (retro)**.
 - **Materiale consigliato:** guscio in alluminio `2 mm` + fianchi in legno + frontalino in PCB alluminio/FR4 `2 mm` nero serigrafato (peso totale stimato: **~5,3–6,3 kg** con PSU Mean Well).
-- **Schede del sistema:**
-  1. **`Voice Card` (`85 × 135 mm`, 4-layer, 1 voce/scheda):** montaggio verticale su backplane, passo `20 mm`.
-  2. **`Backplane` (`340 × 140 mm`):** predisposto per **16 slot** (8 popolati = 8 voci Whole / 4+4 Dual-Split; espandibile fino a **16 voci Whole / 8+8 Dual-Split** tramite 4 bit hardware `SLOT_ID0..3`).
-  3. **`Motherboard / Module Controller + CPU` (`445 × 97 mm`):** 2 × LFO analogici + Noise analogico + CPU STM32 + FRAM patch + DAC 16-bit globali.
-  4. **`Audio Out & I/O Board` (`97 × 140 mm`):** sommatore audio Upper/Lower, uscite bilanciate/sbilanciate, cuffie, MIDI DIN-5, USB-C.
-  5. **`Panel Boards` (3 PCB modulari ~`200 × 200 mm`):** collegati via flat cable; distinta controlli in [panel_controls_bom.md](file:///c:/Users/aless/OneDrive/temp/Manutenzione/Kicad_Project/Jupiter8/docs/panel_controls_bom.md).
+- **Schede del sistema (Architettura Modulare Compatta Rev 2.1):**
+  1. **`Voice Card` (`135 × 85 mm`, 4-layer, 1 voce/scheda — Rev 2.0):** montaggio verticale su backplane, passo `20 mm`.
+  2. **`Backplane` (`185 × 135 mm`, 4-layer, 8 slot — Rev 2.1):** scheda unica replicabile `×1` (8 voci Whole / 4+4 Dual-Split) o `×2` in cascata (16 voci Whole / 8+8 Dual-Split) mediante flat cable **IDC shrouded** `J19_IN`/`J19_THRU` (`2×20` pin 1:1) e jumper di selezione banco **`JP1`** (`BANK A: 1-2` / `BANK B: 2-3` con XOR `74HC86` su `ADDR_3` → `SLOT_ID3`).
+  3. **`Motherboard / Module Controller + CPU` (`200 × 97 mm`, 4-layer — Rev 2.1):** `2 × LFO` analogici + Noise analogico + CPU STM32 + FRAM patch + DAC 16-bit globali + header IDC shrouded `J1` (`2×20`), `J2A`/`J2B` (`2×08`), `J3` (`2×08`), `J4/J5/J6` (`2×08`).
+  4. **`Audio Out & I/O Board` (`97 × 140 mm`, 4-layer — Rev 2.1):** sommatore audio Upper/Lower con doppio ingresso `J14A`/`J14B` (`2 × IDC 2×08`), controllo `J15` (`IDC 2×08`), uscite bilanciate/sbilanciate, cuffie, MIDI DIN-5, USB-C isolato galvanicamente (`ADuM3160`).
+  5. **`PSU (Opzione B)` (`170 × 112 mm`, 2-layer — Rev 2.0):** filtro LC + `LM317`/`LM337` `±15 V` + `+5 V` digitale isolato + uscite dedicate `J3` (Bank A), `J5` (Bank B) e `J4` (`+5 V`).
+  6. **`Panel Boards` (`190 × 200 mm` Left, `220 × 200 mm` Center, `190 × 200 mm` Right, 2-layer — Rev 2.1):** collegati via flat cable IDC shrouded `2×08`; distinta controlli in [panel_controls_bom.md](file:///c:/Users/aless/OneDrive/temp/Manutenzione/Kicad_Project/Jupiter8/docs/panel_controls_bom.md).
+  - **Render 3D e Revisione Piazzamento Completa (`Rev 2.1`):** [docs/placement_review/Rev2.1/](file:///c:/Users/aless/OneDrive/temp/Manutenzione/Kicad_Project/Jupiter8/docs/placement_review/Rev2.1) (`24` render Top / Bottom / Routed Top per tutte le 8 schede).
 
 ---
 

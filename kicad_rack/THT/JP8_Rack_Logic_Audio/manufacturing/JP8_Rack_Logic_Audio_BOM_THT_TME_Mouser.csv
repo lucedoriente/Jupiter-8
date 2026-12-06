@@ -1,0 +1,31 @@
+Category,Value,Designators,Qty_Per_Board,Footprint,TME_Mouser_Search_Spec,Notes
+Capacitor_Ceramic_THT,100nF,"C1, C11, C12, C13, C14, C15, C16, C17, C18, C2, C7, C8",12,C_Disc_D5.0mm_W2.5mm_P5.00mm,100nF 50V Ceramic/Film Radial P5.00mm,Manual hand-solder
+Capacitor_Elec_THT,10uF_25V,"C10, C3, C5, C9",4,CP_Radial_D5.0mm_P2.00mm,10uF_25V Radial Electrolytic Cap,Manual hand-solder
+Capacitor_Elec_THT,47uF_25V,"C4, C6",2,CP_Radial_D6.3mm_P2.50mm,47uF_25V Radial Electrolytic Cap,Manual hand-solder
+Connector_Audio,AUDIO_LINK_IN_L,J2,1,Jack_6.35mm_Neutrik_NRJ6HF_Horizontal,"Neutrik NRJ6HF (6.35mm Stereo TRS Horizontal Jack, Plastic Insulated Nose)",Manual hand-solder
+Connector_Audio,AUDIO_LINK_IN_U,J1,1,Jack_6.35mm_Neutrik_NRJ6HF_Horizontal,"Neutrik NRJ6HF (6.35mm Stereo TRS Horizontal Jack, Plastic Insulated Nose)",Manual hand-solder
+Connector_Audio,LOWER_OUT_TRS,J4,1,Jack_6.35mm_Neutrik_NRJ6HF_Horizontal,"Neutrik NRJ6HF (6.35mm Stereo TRS Horizontal Jack, Plastic Insulated Nose)",Manual hand-solder
+Connector_Audio,MIX_OUT_TRS,J5,1,Jack_6.35mm_Neutrik_NRJ6HF_Horizontal,"Neutrik NRJ6HF (6.35mm Stereo TRS Horizontal Jack, Plastic Insulated Nose)",Manual hand-solder
+Connector_Audio,UPPER_OUT_TRS,J3,1,Jack_6.35mm_Neutrik_NRJ6HF_Horizontal,"Neutrik NRJ6HF (6.35mm Stereo TRS Horizontal Jack, Plastic Insulated Nose)",Manual hand-solder
+Connector_Header,DC_IN_+-18V_+5V,J_DC_IN,1,"TerminalBlock_Phoenix_MKDS-1,5-5-5.08_1x05_P5.08mm_Horizontal","DC_IN_+-18V_+5V (TerminalBlock_Phoenix_MKDS-1,5-5-5.08_1x05_P5.08mm_Horizontal)",Manual hand-solder
+Connector_Header,TO_1U_FRONT_VOL_PHONES,J_FRONT_AUDIO,1,IDC-Header_2x05_P2.54mm_Vertical,TO_1U_FRONT_VOL_PHONES (IDC-Header_2x05_P2.54mm_Vertical),Manual hand-solder
+Connector_Header,TO_LOGIC_CPU_J_PWR,J_5V_OUT,1,"TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal","TO_LOGIC_CPU_J_PWR (TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal)",Manual hand-solder
+IC_THT_DIP,NE5532_BAL_OUT,U4,1,DIP-8_W7.62mm_Socket,NE5532_BAL_OUT (DIP-8 Thru-Hole),Manual hand-solder
+IC_THT_DIP,NE5532_LINK_RX,U3,1,DIP-8_W7.62mm_Socket,NE5532_LINK_RX (DIP-8 Thru-Hole),Manual hand-solder
+IC_THT_DIP,NE5532_MIX,U5,1,DIP-8_W7.62mm_Socket,NE5532_MIX (DIP-8 Thru-Hole),Manual hand-solder
+IC_THT_DIP,NE5532_PHONES,U6,1,DIP-8_W7.62mm_Socket,NE5532_PHONES (DIP-8 Thru-Hole),Manual hand-solder
+Other_THT,1N4004,"D1, D2",2,D_DO-41_SOD81_P10.16mm_Horizontal,1N4004 (D_DO-41_SOD81_P10.16mm_Horizontal),Manual hand-solder
+Regulator_THT,LM317T_+15V,U1,1,TO-220-3_Vertical,LM317T_+15V TO-220-3 Voltage Regulator,Manual hand-solder
+Regulator_THT,LM337T_-15V,U2,1,TO-220-3_Vertical,LM337T_-15V TO-220-3 Voltage Regulator,Manual hand-solder
+Resistor_THT,100R,"R25, R26, R27, R28, R29, R30",6,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,100R 0.25W 1% Metal Film (DIN0207),Manual hand-solder
+Resistor_THT,10R_1%,"R2, R3",2,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,10R_1% 0.25W 1% Metal Film (DIN0207),Manual hand-solder
+Resistor_THT,10k,"R10, R11, R12, R13, R14, R15, R16, R17, R18, R19, R20, R21, R22, R23, R24, R8, R9",17,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,10k 0.25W 1% Metal Film (DIN0207),Manual hand-solder
+Resistor_THT,121R_1%,"R4, R6",2,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,121R_1% 0.25W 1% Metal Film (DIN0207),Manual hand-solder
+Resistor_THT,1k33_1%,"R5, R7",2,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,1k33_1% 0.25W 1% Metal Film (DIN0207),Manual hand-solder
+Resistor_THT,47R,"R31, R32",2,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,47R 0.25W 1% Metal Film (DIN0207),Manual hand-solder
+Thermal_Hardware,FK224_SILPAD_U1,HS1,1,Heatsink_Fischer_FK224xx2201_25x8.3mm,FK224_SILPAD_U1 (max 25mm tall) + TO-220 Sil-Pad Insulator + M3 Nylon Bushing & Screw,Manual hand-solder
+Thermal_Hardware,FK224_SILPAD_U2,HS2,1,Heatsink_Fischer_FK224xx2201_25x8.3mm,FK224_SILPAD_U2 (max 25mm tall) + TO-220 Sil-Pad Insulator + M3 Nylon Bushing & Screw,Manual hand-solder
+IC_Socket_THT,DIP-8_Machined_Socket_7.62mm,SKT_U3,1,DIP-8_W7.62mm_Socket,8-pin DIP IC Socket 7.62mm (turned/precision preferred),Turned-pin DIP socket
+IC_Socket_THT,DIP-8_Machined_Socket_7.62mm,SKT_U4,1,DIP-8_W7.62mm_Socket,8-pin DIP IC Socket 7.62mm (turned/precision preferred),Turned-pin DIP socket
+IC_Socket_THT,DIP-8_Machined_Socket_7.62mm,SKT_U5,1,DIP-8_W7.62mm_Socket,8-pin DIP IC Socket 7.62mm (turned/precision preferred),Turned-pin DIP socket
+IC_Socket_THT,DIP-8_Machined_Socket_7.62mm,SKT_U6,1,DIP-8_W7.62mm_Socket,8-pin DIP IC Socket 7.62mm (turned/precision preferred),Turned-pin DIP socket

@@ -1,42 +1,39 @@
-* PSU Opzione B: Mean Well LRS-50-18 -> LC Pi-Filter -> LM317 (+15.00V)
+* PSU Opzione B Rev 2.0: Mean Well LRS-50-18 -> Damped LC Pi-Filter -> LM317 Bank A (+15.00V @ 1.2A)
 V_DC n_dc 0 DC 18 AC 1
 V_R1 n_r1 n_dc SIN(0 0.060 65k)
 V_R2 n_r2 n_r1 SIN(0 0.020 130k)
 V_R3 vin n_r2 SIN(0 0.0075 195k)
 
-* LC Pi-Filter Stage (100uH 3A + 470uF low-ESR + 100nF ceramic)
+* Damped LC Pi-Filter Stage (100uH 3A + 470uF + 1R+2200uF RC Resonance Damper)
 R_C1 vin c1_i 0.04
 C1 c1_i 0 470u
 L1 vin l1_i 100u
 R_L1 l1_i v_lc 0.045
 R_C2 v_lc c2_i 0.04
 C2 c2_i 0 470u
+R_DAMP v_lc damp_i 1.0
+C_DAMP damp_i 0 2200u
 C2_HF v_lc 0 100n
 
-* Realistic LM317 Post-Regulator (18V -> 15.00V @ 2.0A load, C_ADJ = 10uF)
-* Modeled with physical NPN pass transistor + error amp matching LM317 datasheet PSRR
-* (Datasheet LM317 w/ 10uF CADJ: ~80dB @ 120Hz, ~55dB @ 10kHz, ~40dB @ 65kHz)
+* LM317 Post-Regulator (18V -> 15.00V @ 1.2A Bank A load, R1=121R, R2=1.33k, C_ADJ=10uF w/ ESR 0.5R)
 .model QPASS NPN(IS=1E-12 BF=120 VAF=60 TF=15N CJC=60P)
-V_REF ref 0 DC 1.25
-* Feedback divider R1=240, R2=2640 => Vout = 1.25 * (1 + 2640/240) = 15.00V
-R_FB1 vout fb 2640
-R_FB2 fb 0 240
-* Error amp (A_OL = 80dB, f_p = 150Hz => GBW = 1.5 MHz, realistic LM317 loop)
-E_AMP amp_i 0 ref fb 10000
+* Floating 1.25V bandgap between OUT and ADJ (true LM317 topology: R_FB2=121R from OUT to ADJ, R_FB1=1330R from ADJ to GND)
+R_FB2 vout adj 121
+R_FB1 adj 0 1330
+C_ADJ adj adj_c 10u
+R_ADJ_ESR adj_c 0 0.5
+* Error amp compares V(vout) - V(adj) against 1.25V bandgap
+B_ERR amp_i 0 V = 10000 * (1.25 - (V(vout) - V(adj)))
 R_AMP amp_i b_drv 1k
-C_AMP b_drv 0 1u
-* Pass transistor powered from v_lc (18V) with finite Early effect (VAF=60 -> realistic PSRR)
+C_AMP b_drv 0 100n
 B_DRV b_pass 0 V = min(max(V(b_drv), 0), V(v_lc) - 0.3)
 R_BASE b_pass b_q 10
 Q_PASS v_lc b_q vout QPASS
-* Realistic parasitic collector-emitter capacitance/leakage of TO-220 pass device
 R_EARLY v_lc vout 2000
 C_CE v_lc vout 50p
 
-* Output capacitors + 16-voice worst-case load (2.0A -> 7.5 Ohm)
 R_CO vout co_i 0.05
 C_OUT co_i 0 100u
 C_OUT_HF vout 0 100n
-R_LOAD vout 0 7.5
-
+R_LOAD vout 0 12.5
 .end

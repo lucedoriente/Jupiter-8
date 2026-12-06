@@ -6,7 +6,7 @@
   (attr through_hole)
   (fp_rect (start -3.50 -6.50) (end 3.50 6.50) (stroke (width 0.12) (type solid)) (fill none) (layer "F.SilkS"))
   (fp_rect (start -3.90 -6.90) (end 3.90 6.90) (stroke (width 0.05) (type solid)) (fill none) (layer "F.CrtYd"))
-  (pad "1" thru_hole oval (at 0.00 -4.70) (size 1.80 1.80) (drill 1.00) (layers "*.Cu" "*.Mask"))
+  (pad "1" thru_hole rect (at 0.00 -4.70) (size 1.80 1.80) (drill 1.00) (layers "*.Cu" "*.Mask"))
   (pad "2" thru_hole oval (at 0.00 0.00) (size 1.80 1.80) (drill 1.00) (layers "*.Cu" "*.Mask"))
   (pad "3" thru_hole oval (at 0.00 4.70) (size 1.80 1.80) (drill 1.00) (layers "*.Cu" "*.Mask"))
   (model "${KIPRJMOD}/3dmodels/Toggle_MTS103.wrl" (offset (xyz 0 0 0)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 0)))

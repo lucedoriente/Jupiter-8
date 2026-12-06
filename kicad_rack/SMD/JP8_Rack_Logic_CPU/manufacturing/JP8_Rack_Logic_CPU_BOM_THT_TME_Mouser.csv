@@ -1,0 +1,7 @@
+Category,Value,Designators,Qty_Per_Board,Footprint,TME_Mouser_Search_Spec,Notes
+Connector_Header,FROM_LOGIC_AUDIO_+5V,J_PWR,1,"TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal","FROM_LOGIC_AUDIO_+5V (TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal)",Manual hand-solder
+Connector_Header,SWD_DEBUG,J7,1,PinHeader_2x05_P1.27mm_Vertical,SWD_DEBUG (PinHeader_2x05_P1.27mm_Vertical),Manual hand-solder
+Connector_Header,TO_1U_FRONT_LEDS,J_FRONT,1,IDC-Header_2x05_P2.54mm_Vertical,TO_1U_FRONT_LEDS (IDC-Header_2x05_P2.54mm_Vertical),Manual hand-solder
+Connector_Header,TO_LOGIC_IO,J_IO,1,IDC-Header_2x08_P2.54mm_Vertical,TO_LOGIC_IO (IDC-Header_2x08_P2.54mm_Vertical),Manual hand-solder
+Connector_Header,TO_TOP_7U_PANEL,J_CTRL_IN,1,RJ45_Amphenol_RJHSE5380,TO_TOP_7U_PANEL (RJ45_Amphenol_RJHSE5380),Manual hand-solder
+Connector_Header,TO_VOICE_RACK_1,J_VOICE_LINK,1,RJ45_Amphenol_RJHSE5380,TO_VOICE_RACK_1 (RJ45_Amphenol_RJHSE5380),Manual hand-solder

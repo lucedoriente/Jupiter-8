@@ -1,0 +1,6 @@
+Category,Value,Designators,Qty_Per_Board,Footprint,TME_Mouser_Search_Spec,Notes
+Capacitor_Elec_THT,47uF_25V,"C10, C9",2,CP_Radial_D6.3mm_P2.50mm,47uF_25V Radial Electrolytic Cap,Manual hand-solder
+Connector_Header,MEZZ_FROM_VOICE_CTRL,J_MEZZ,1,PinSocket_2x15_P2.54mm_Vertical,MEZZ_FROM_VOICE_CTRL 2x15-pin 2.54mm Female Header 8.50mm Body Height ONLY (Samtec SSW-115-01-G-D / Wurth 61303021821),Manual hand-solder
+Connector_Header,TO_BP_B_LOWER_40P,J1B,1,IDC-Header_2x20_P2.54mm_Vertical,TO_BP_B_LOWER_40P (IDC-Header_2x20_P2.54mm_Vertical),Manual hand-solder
+TestPoint_Optional,TP_AGND_L,TP1,1,TestPoint_Loop_D2.50mm_Drill1.0mm,TP_AGND_L Test Loop / Optional Wire Loop (PTH D1.0mm),Optional test loop or wire jumper
+TestPoint_Optional,TP_AGND_R,TP2,1,TestPoint_Loop_D2.50mm_Drill1.0mm,TP_AGND_R Test Loop / Optional Wire Loop (PTH D1.0mm),Optional test loop or wire jumper

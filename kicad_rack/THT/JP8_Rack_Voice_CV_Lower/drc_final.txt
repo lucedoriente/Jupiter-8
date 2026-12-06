@@ -1,0 +1,10 @@
+** Drc report for JP8_Rack_Voice_CV_Lower.kicad_pcb **
+** Created on 2026-12-06T18:50:59+0100 **
+
+** Found 0 DRC violations **
+
+** Found 0 unconnected pads **
+
+** Found 0 Footprint errors **
+
+** End of Report **

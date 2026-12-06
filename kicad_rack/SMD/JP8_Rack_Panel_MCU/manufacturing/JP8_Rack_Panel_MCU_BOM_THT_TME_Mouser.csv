@@ -1,0 +1,5 @@
+Category,Value,Designators,Qty_Per_Board,Footprint,TME_Mouser_Search_Spec,Notes
+Connector_Header,SWD_DEBUG,J_SWD,1,PinHeader_2x05_P1.27mm_Vertical,SWD_DEBUG (PinHeader_2x05_P1.27mm_Vertical),Manual hand-solder
+Connector_Header,TO_LOGIC_CPU_J_CTRL_IN,J_CTRL_OUT,1,RJ45_Amphenol_RJHSE5380,TO_LOGIC_CPU_J_CTRL_IN (RJ45_Amphenol_RJHSE5380),Manual hand-solder
+Connector_Header,TO_PANEL_LEFT,J_PAN_L,1,IDC-Header_2x08_P2.54mm_Vertical,TO_PANEL_LEFT (IDC-Header_2x08_P2.54mm_Vertical),Manual hand-solder
+Connector_Header,TO_PANEL_RIGHT,J_PAN_R,1,IDC-Header_2x08_P2.54mm_Vertical,TO_PANEL_RIGHT (IDC-Header_2x08_P2.54mm_Vertical),Manual hand-solder

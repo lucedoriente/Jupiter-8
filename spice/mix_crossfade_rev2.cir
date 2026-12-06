@@ -1,0 +1,36 @@
+* Rev 2.0 Op-Amp I_ABC Level Shifters + 47k Bleeders + Complementary BA662 MIX1/MIX2 Crossfade
+.model QN_BCM847 NPN(IS=1.8E-14 BF=300 VAF=80 IKF=0.15 ISE=5E-14 NE=1.5 BR=6 VAR=15 RB=10)
+VCC vcc 0 DC 15
+VEE vee 0 DC -15
+
+VMIX cv_mix 0 DC 2.5
+
+* U23A: MIX1 Inverting Crossfade Driver (R95=11.3k from CV, R96=75k from +15V, R97=22k fb)
+R95 cv_mix n_a 11.3k
+R96 vcc n_a 75k
+R97 n_a drv1 22k
+E_U23A drv1_raw 0 0 n_a 100000
+B_U23A drv1 0 V = 13.8 * tanh(V(drv1_raw) / 13.8)
+
+* U23B: MIX2 Non-Inverting Crossfade Driver (R98=22k fb, R99=23.2k from +15V)
+R98 drv2 n_b 22k
+R99 vcc n_b 23.2k
+E_U23B drv2_raw 0 cv_mix n_b 100000
+B_U23B drv2 0 V = 13.8 * tanh(V(drv2_raw) / 13.8)
+
+* Mandatory 33k series I_ABC limiting resistors + 47k cutoff pull-down bleeders to VEE
+R20 drv1 iabc1 33k
+R157 iabc1 vee 47k
+R25 drv2 iabc2 33k
+R158 iabc2 vee 47k
+
+Q1A iabc1 bbot1 vee QN_BCM847
+Q2A bbot1 bbot1 vee QN_BCM847
+Q3A tail1 iabc1 bbot1 QN_BCM847
+RL1 vcc tail1 1k
+
+Q1B iabc2 bbot2 vee QN_BCM847
+Q2B bbot2 bbot2 vee QN_BCM847
+Q3B tail2 iabc2 bbot2 QN_BCM847
+RL2 vcc tail2 1k
+.end
