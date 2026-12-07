@@ -459,8 +459,57 @@ class RackBoardProject:
             f.write(f'(sym_lib_table (version 7) (lib (name "{self.proj}")(type "KiCad")(uri "${{KIPRJMOD}}/{self.proj}.kicad_sym")(options "")(descr "{self.proj} Symbols")))\n')
         with open(os.path.join(self.base, "fp-lib-table"), "w", encoding="utf-8") as f:
             f.write(f'(fp_lib_table (version 7) (lib (name "{self.proj}")(type "KiCad")(uri "${{KIPRJMOD}}/{self.proj}.pretty")(options "")(descr "{self.proj} Footprints")))\n')
+        is_2oz_psu = self.proj in ("JP8_Rack_PSU_Dist", "JP8_Rack_Voice_Reg")
+        HV_NET_RE = re.compile(r"(?:^|[+_\-])(?:15V|18V|12V|24V|P18|N18|VIN_RAW|SNUB)", re.I)
+        P5V_NET_RE = re.compile(r"(?:^|[+_\-])(?:5V|P5|VBUS)(?:$|[^0-9])", re.I)
+        if is_2oz_psu:
+            hv_nets = sorted(self.pwr_nets)
+            p5v_nets = []
+        else:
+            hv_nets = sorted(n for n in self.pwr_nets if HV_NET_RE.search(n))
+            p5v_nets = sorted(
+                n for n in self.pwr_nets
+                if n not in hv_nets and (
+                    P5V_NET_RE.search(n)
+                    or (self.proj in ("JP8_Rack_Backplane_Bank_A", "JP8_Rack_Backplane_Bank_B") and n == "+3V3_DIG")
+                )
+            )
+        min_clr = 0.20 if is_2oz_psu else 0.15
+
         with open(os.path.join(self.base, f"{self.proj}.kicad_pro"), "w", encoding="utf-8") as f:
-            json.dump({"meta": {"filename": f"{self.proj}.kicad_pro", "version": 3}}, f, indent=2)
+            assigns = {nm: ["POWER_2A"] for nm in hv_nets}
+            for nm in p5v_nets:
+                assigns[nm] = ["POWER_5V"]
+            pro_data = {
+                "meta": {"filename": f"{self.proj}.kicad_pro", "version": 3},
+                "net_settings": {
+                    "classes": [
+                        {
+                            "bus_width": 12, "clearance": min_clr, "diff_pair_gap": 0.25, "diff_pair_via_gap": 0.25,
+                            "diff_pair_width": 0.2, "line_style": 0, "microvia_diameter": 0.3, "microvia_drill": 0.1,
+                            "name": "Default", "pcb_color": "rgba(0, 0, 0, 0.000)", "priority": 2147483647,
+                            "schematic_color": "rgba(0, 0, 0, 0.000)", "track_width": 0.25,
+                            "via_diameter": 0.55, "via_drill": 0.3, "wire_width": 6,
+                        },
+                        {
+                            "bus_width": 12, "clearance": min_clr, "diff_pair_gap": 0.25, "diff_pair_via_gap": 0.25,
+                            "diff_pair_width": 0.2, "line_style": 0, "microvia_diameter": 0.3, "microvia_drill": 0.1,
+                            "name": "POWER_5V", "pcb_color": "rgba(0, 0, 0, 0.000)", "priority": 3,
+                            "schematic_color": "rgba(0, 0, 0, 0.000)", "track_width": 0.45,
+                            "via_diameter": 0.55, "via_drill": 0.3, "wire_width": 6,
+                        },
+                        {
+                            "bus_width": 12, "clearance": 0.20 if is_2oz_psu else min_clr, "diff_pair_gap": 0.25, "diff_pair_via_gap": 0.25,
+                            "diff_pair_width": 0.2, "line_style": 0, "microvia_diameter": 0.3, "microvia_drill": 0.1,
+                            "name": "POWER_2A", "pcb_color": "rgba(0, 0, 0, 0.000)", "priority": 2,
+                            "schematic_color": "rgba(0, 0, 0, 0.000)", "track_width": 0.85,
+                            "via_diameter": 0.80 if is_2oz_psu else 0.55, "via_drill": 0.40 if is_2oz_psu else 0.30, "wire_width": 6,
+                        },
+                    ],
+                    "netclass_assignments": assigns,
+                },
+            }
+            json.dump(pro_data, f, indent=2)
         with open(os.path.join(self.base, f"{self.proj}.kicad_sym"), "w", encoding="utf-8") as f:
             f.write('(kicad_symbol_lib (version 20241209) (generator "kicad_symbol_editor") (generator_version "9.0")\n')
             f.write("\n".join(v[0] for v in self.syms.values()) + "\n)\n")
@@ -542,16 +591,20 @@ class RackBoardProject:
 
         ds = board.GetDesignSettings()
         ds.SetCopperLayerCount(self.layers)
-        min_clr = 0.20 if self.proj in ("JP8_Rack_PSU_Dist", "JP8_Rack_Voice_Reg") else 0.15
         ds.m_TrackMinWidth = mm(0.15); ds.m_MinClearance = mm(min_clr)
         ds.m_ViasMinSize = mm(0.50); ds.m_ViasMinDrill = mm(0.30); ds.m_MinThroughDrill = mm(0.30)
         ds.m_MinSilkTextHeight = mm(0.70); ds.m_CopperEdgeClearance = mm(0.30)
         nc = ds.m_NetSettings.GetDefaultNetclass()
-        nc.SetTrackWidth(mm(0.25)); nc.SetClearance(mm(min_clr)); nc.SetViaDiameter(mm(0.50)); nc.SetViaDrill(mm(0.30))
+        nc.SetTrackWidth(mm(0.25)); nc.SetClearance(mm(min_clr)); nc.SetViaDiameter(mm(0.55)); nc.SetViaDrill(mm(0.30))
 
-        if self.pwr_nets:
+        if p5v_nets:
+            nc_5v = pcbnew.NETCLASS("POWER_5V")
+            nc_5v.SetTrackWidth(mm(0.45)); nc_5v.SetClearance(mm(min_clr)); nc_5v.SetViaDiameter(mm(0.55)); nc_5v.SetViaDrill(mm(0.30))
+            ds.m_NetSettings.SetNetclass("POWER_5V", nc_5v)
+        if hv_nets:
             nc_p = pcbnew.NETCLASS("POWER_2A")
-            nc_p.SetTrackWidth(mm(0.60)); nc_p.SetClearance(mm(0.20)); nc_p.SetViaDiameter(mm(0.80)); nc_p.SetViaDrill(mm(0.40))
+            nc_p.SetTrackWidth(mm(0.85)); nc_p.SetClearance(mm(0.20 if is_2oz_psu else min_clr))
+            nc_p.SetViaDiameter(mm(0.80 if is_2oz_psu else 0.55)); nc_p.SetViaDrill(mm(0.40 if is_2oz_psu else 0.30))
             ds.m_NetSettings.SetNetclass("POWER_2A", nc_p)
 
         for x1, y1, x2, y2 in [(0, 0, self.w, 0), (self.w, 0, self.w, self.h), (self.w, self.h, 0, self.h), (0, self.h, 0, 0)]:
@@ -606,15 +659,67 @@ class RackBoardProject:
             add_silk(txt, sx_t, sy_t, sz_t, b_t, ly_t)
 
         net_objs = {}
+        hv_set, p5v_set = set(hv_nets), set(p5v_nets)
         for nm in sorted(nets_map.keys()):
             ni = pcbnew.NETINFO_ITEM(board, nm); board.Add(ni); net_objs[nm] = ni
-            if nm in self.pwr_nets:
+            if nm in hv_set:
                 ds.m_NetSettings.SetNetclassPatternAssignment(nm, "POWER_2A")
+            elif nm in p5v_set:
+                ds.m_NetSettings.SetNetclassPatternAssignment(nm, "POWER_5V")
 
         pos_lookup = {s[0]: s[4] for s in self.pcb_specs}
         anchor_lookup = {s[0]: s[5] for s in self.pcb_specs}
         flip_lookup = {s[0]: s[6] for s in self.pcb_specs}
         placed_boxes, silk_boxes, fp_by_ref = [], [], {}
+
+        STD_3D_DIR = r"C:\Program Files\KiCad\9.0\share\kicad\3dmodels"
+        MODEL_FALLBACK_DIMS = {
+            "NJ3FD-V": (18.0, 21.0, 22.0, (0.72, 0.72, 0.75)),
+            "NRJ6HF": (16.0, 29.0, 15.0, (0.14, 0.14, 0.16)),
+            "JST_VH_B3P-VH": (11.9, 8.5, 16.5, (0.88, 0.86, 0.82)),
+            "TYPE-C-31-M-12": (8.94, 7.30, 3.16, (0.72, 0.74, 0.78)),
+            "Fuseholder_Clip-5x20mm": (22.0, 8.0, 9.5, (0.78, 0.76, 0.70)),
+            "FK224": (25.0, 8.3, 25.0, (0.12, 0.12, 0.14)),
+            "SK104": (35.0, 13.0, 38.1, (0.12, 0.12, 0.14)),
+            "PTA6043": (75.0, 9.0, 12.0, (0.68, 0.70, 0.74)),
+            "Bourns_5700": (28.6, 14.3, 28.6, (0.18, 0.28, 0.45)),
+        }
+
+        def ensure_3d_models(fp):
+            updated = []
+            changed = False
+            for m in fp.Models():
+                fn = m.m_Filename
+                if "RJ45_Amphenol_RJHSE5380" in fn:
+                    fn = fn.replace("RJ45_Amphenol_RJHSE5380", "RJ45_Amphenol_RJHSE538X")
+                    m.m_Filename = fn
+                    changed = True
+                if fn.startswith("${KICAD9_3DMODEL_DIR}/"):
+                    rel = fn.replace("${KICAD9_3DMODEL_DIR}/", "")
+                    if not os.path.exists(os.path.join(STD_3D_DIR, rel)):
+                        stem = os.path.splitext(os.path.basename(rel))[0]
+                        dims = None
+                        for kw, dtuple in MODEL_FALLBACK_DIMS.items():
+                            if kw in stem:
+                                dims = dtuple
+                                break
+                        if dims is None:
+                            bb0 = fp.GetBoundingBox(False, False)
+                            dims = (max(2.0, pcbnew.ToMM(bb0.GetWidth())), max(2.0, pcbnew.ToMM(bb0.GetHeight())), 5.0, (0.25, 0.25, 0.28))
+                        sx, sy, sz, rgb = dims
+                        step_p = os.path.join(self.models_dir, f"{stem}.step")
+                        if not os.path.exists(step_p):
+                            write_wrl_step(self.models_dir, stem, sx, sy, sz, rgb)
+                        m.m_Filename = f"${{KIPRJMOD}}/3dmodels/{stem}.step"
+                        m.m_Offset = pcbnew.VECTOR3D(0.0, 0.0, 0.0)
+                        m.m_Rotation = pcbnew.VECTOR3D(0.0, 0.0, 0.0)
+                        m.m_Scale = pcbnew.VECTOR3D(1.0, 1.0, 1.0)
+                        changed = True
+                updated.append(m)
+            if changed:
+                fp.Models().clear()
+                for m in updated:
+                    fp.Add3DModel(m)
 
         def load_fp(fp_str):
             lib, nm = fp_str.split(":", 1)
@@ -622,6 +727,7 @@ class RackBoardProject:
             fp = pcbnew.FootprintLoad(fdir, nm)
             if fp is None:
                 raise RuntimeError(f"Missing footprint {fp_str} in {fdir}")
+            ensure_3d_models(fp)
             return fp
 
         def get_bbox(fp):
@@ -656,7 +762,8 @@ class RackBoardProject:
             if flip_lookup.get(ref):
                 fp.Flip(fp.GetPosition(), False)
             fp.Reference().SetTextSize(pcbnew.VECTOR2I(mm(0.75), mm(0.75))); fp.Reference().SetTextThickness(mm(0.13))
-            fp.Reference().SetLayer(pcbnew.B_SilkS if flip_lookup.get(ref) else pcbnew.F_SilkS); fp.Value().SetVisible(False)
+            is_small_passive = any(k in fp_str for k in ("R_0603", "R_0805", "C_0603", "C_0805"))
+            fp.Reference().SetLayer(pcbnew.B_SilkS if flip_lookup.get(ref) else (pcbnew.F_Fab if is_small_passive else pcbnew.F_SilkS)); fp.Value().SetVisible(False)
             if ref.startswith("HS"):
                 if abs(rot - 90.0) < 1.0:
                     rx, ry = x + 3.0, y - 26.8

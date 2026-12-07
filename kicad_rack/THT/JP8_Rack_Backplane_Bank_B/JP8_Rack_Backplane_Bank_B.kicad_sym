@@ -86,7 +86,7 @@
   (symbol "FB_0805" (pin_numbers (hide yes)) (pin_names (offset 0.508) (hide yes)) (exclude_from_sim no) (in_bom yes) (on_board yes)
     (property "Reference" "FB" (at 0 2.794 0) (effects (font (size 1.016 1.016))))
     (property "Value" "FB_0805" (at 0 -2.794 0) (effects (font (size 1.016 1.016))))
-    (property "Footprint" "Inductor_SMD:L_0805_2012Metric" (at 0 0 0) (effects (font (size 1.016 1.016)) (hide yes)))
+    (property "Footprint" "Inductor_THT:L_Axial_L6.6mm_D2.7mm_P2.54mm_Vertical_Vishay_IM-2" (at 0 0 0) (effects (font (size 1.016 1.016)) (hide yes)))
     (property "Datasheet" "~" (at 0 0 0) (effects (font (size 1.016 1.016)) (hide yes)))
     (property "Description" "Ferrite Bead 600R@100MHz" (at 0 0 0) (effects (font (size 1.016 1.016)) (hide yes)))
     (symbol "FB_0805_0_1" (rectangle (start -2.54 1.27) (end 2.54 -1.27) (stroke (width 0.254) (type default)) (fill (type none))))

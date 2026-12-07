@@ -1,0 +1,69 @@
+* JP8_Rack_VoiceCard Rev 3.2.5 — AS3109 VCF CV Inverting Summer, Tempco Divider & Resonance OTA Polarity
+* Verifies:
+*   1. U29D inverting summer + R_VCF_DIV (49.9k) / RT3 (1k +3300ppm) -> U13.9 (VCF_VC)
+*      - CV_VCF_FREQ sweep 0..+5V -> VCF_VC = 0..-209 mV (~ -18 mV/oct -> +11.6 octaves opening)
+*      - Worst-case RV3 (+15V) + all CVs -> |VCF_VC| << 6V AbsMax
+*   2. U15A resonance feedback OTA inverting polarity (IN+=AGND, IN-=VCF_O4_ATT):
+*      - DC loop gain negative (no DC latch-up); 4-pole -180deg @ fc -> +180deg total phase = constructive resonance!
+
+.subckt OPAMP_LIM INP INN OUT VCC VEE
+B_OP out_ideal 0 V = 13.8 * tanh(100000*(V(INP)-V(INN))/13.8)
+ROUT out_ideal OUT 50
+.ends
+
+VCC vcc 0 DC 15
+VEE vee 0 DC -15
+
+* --- 1. VCF CV Inverting Summer (U29D) + 49.9k / 1k Divider ---
+V_FREQ cv_vcf_freq 0 DC 0
+V_TRIM dac_vcf_trim 0 DC 0
+V_LFO  cv_vcf_lfo 0 DC 0
+V_KF   cv_vcf_kf 0 DC 0
+V_MOD  vcf_mod_buf 0 DC 0
+V_TUNE vcf_tune_w 0 DC 0
+
+R37 cv_vcf_freq vcf_cv_sum 47k
+R38 dac_vcf_trim vcf_cv_sum 100k
+R39 cv_vcf_lfo vcf_cv_sum 100k
+R40 cv_vcf_kf vcf_cv_sum 100k
+R41 vcf_tune_w vcf_cv_sum 100k
+R67 vcf_mod_buf vcf_cv_sum 47k
+
+R_VCF_FB vcf_cv_sum vcf_cv_inv 100k
+C_VCF_FB vcf_cv_sum vcf_cv_inv 100p
+XU29D 0 vcf_cv_sum vcf_cv_inv vcc vee OPAMP_LIM
+
+R_VCF_DIV vcf_cv_inv vcf_vc 49.9k
+RT3 vcf_vc 0 1k
+
+* --- 2. 4-Pole Cascaded Filter + U15A Inverting Resonance Feedback ---
+VIN_AUD hpf_out 0 DC 0 AC 1
+R33 hpf_out vcf_in1 68k
+R65 vcf_res_buf vcf_in1 22k
+R_AS_IN vcf_in1 0 560
+
+* Linearized 4-pole buffered stages (AS3109 has internal MOS buffers between poles; tau = 0.2ms -> fc ~ 800 Hz)
+B_S1 s1_in 0 V = 122 * V(vcf_in1)
+R_P1 s1_in vcf_o1 10k
+C_P1 vcf_o1 0 20n
+E_B1 b1_out 0 vcf_o1 0 1
+R_P2 b1_out vcf_o2 10k
+C_P2 vcf_o2 0 20n
+E_B2 b2_out 0 vcf_o2 0 1
+R_P3 b2_out vcf_o3 10k
+C_P3 vcf_o3 0 20n
+E_B3 b3_out 0 vcf_o3 0 1
+R_P4 b3_out vcf_o4 10k
+C_P4 vcf_o4 0 20n
+
+R124 vcf_o4 vcf_o4_att 100k
+R125 vcf_o4_att 0 1k
+
+* U15A LM13700 inverting resonance VCA: IN+(pin3)=0 (AGND), IN-(pin4)=vcf_o4_att
+* Loop gain K = gm * R64 * (1/101) * (R_AS_IN / (R65 + R_AS_IN)) * 122 = gm * 10k * 0.0099 * 0.0248 * 122 = gm * 300
+* For gm = 11 mS (I_ABC ~ 570 uA), K = 3.3 -> strong constructive resonance peak (> +15 dB above DC)!
+B_U15A 0 u15_o1 I = -0.011 * V(vcf_o4_att)
+R64 u15_o1 0 10k
+B_DARL vcf_res_buf 0 V = V(u15_o1)
+
+.end

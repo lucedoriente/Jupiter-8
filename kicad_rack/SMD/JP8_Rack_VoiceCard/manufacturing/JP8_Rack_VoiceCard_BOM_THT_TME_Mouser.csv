@@ -11,7 +11,7 @@ Panel_Control,100k_VCA_BAL,RV4,1,Potentiometer_Bourns_3296W_Vertical,100k_VCA_BA
 Panel_Control,10k_VCF_TUNE,RV3,1,Potentiometer_Bourns_3296W_Vertical,10k_VCF_TUNE (Potentiometer_Bourns_3296W_Vertical),Manual hand-solder
 Panel_Control,10k_VCO1_SCALE,RV1,1,Potentiometer_Bourns_3296W_Vertical,10k_VCO1_SCALE (Potentiometer_Bourns_3296W_Vertical),Manual hand-solder
 Panel_Control,10k_VCO2_SCALE,RV2,1,Potentiometer_Bourns_3296W_Vertical,10k_VCO2_SCALE (Potentiometer_Bourns_3296W_Vertical),Manual hand-solder
-Resistor_THT,1k_+3300ppm,"RT1, RT2",2,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,"1k_+3300ppm PTC Tempco Resistor +3300ppm/C (Akaneohm/KRL/Thaler, DO NOT substitute Metal Film)",Manual hand-solder
+Resistor_THT,1k_+3300ppm,"RT1, RT2, RT3",3,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,"1k_+3300ppm PTC Tempco Resistor +3300ppm/C (Akaneohm/KRL/Thaler, DO NOT substitute Metal Film)",Manual hand-solder
 TestPoint_Optional,TP_+15V_ANA,TP1,1,TestPoint_Pad_D1.5mm,TP_+15V_ANA Test Loop / Optional Wire Loop (PTH D1.0mm),Optional test loop or wire jumper
 TestPoint_Optional,TP_+3V3_DIG,TP3,1,TestPoint_Pad_D1.5mm,TP_+3V3_DIG Test Loop / Optional Wire Loop (PTH D1.0mm),Optional test loop or wire jumper
 TestPoint_Optional,TP_-15V_ANA,TP2,1,TestPoint_Pad_D1.5mm,TP_-15V_ANA Test Loop / Optional Wire Loop (PTH D1.0mm),Optional test loop or wire jumper

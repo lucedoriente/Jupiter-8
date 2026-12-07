@@ -231,8 +231,8 @@ def build_voice_ctrl():
               [("2","VCC_A","power_in"),("8","VCC_B","power_in"),("4","RxD","output"),("5","~RE","input"),("6","DE","input"),("7","TxD","input"),("1","GND1_A","power_in"),("3","GND1_B","power_in"),("9","GND1_C","power_in"),("10","GND1_D","power_in")],
               [("12","Visoout","power_out"),("19","Visoin","power_in"),("18","A","input"),("17","B","input"),("13","Y","output"),("15","Z","output"),("11","GND2_A","power_in"),("14","GND2_B","power_in"),("16","GND2_C","power_in"),("20","GND2_D","power_in")], 20.32)
     b.add_box("ISO7721", "U", "Package_SO:SOIC-8_7.5x5.85mm_P1.27mm", "TI ISO7721DWV Wide-Body Dual Digital Isolator",
-              [("1","VCC1","power_in"),("2","INA","input"),("3","OUTB","output"),("4","GND1","power_in")],
-              [("8","VCC2","power_in"),("7","OUTA","output"),("6","INB","input"),("5","GND2","power_in")], 15.24)
+              [("1","VCC1","power_in"),("2","OUTA","output"),("3","INB","input"),("4","GND1","power_in")],
+              [("8","VCC2","power_in"),("7","INA","input"),("6","OUTB","output"),("5","GND2","power_in")], 15.24)
     b.add_box("RJ45_SH", "J", "Connector_RJ:RJ45_Amphenol_RJHSE5380", "Shielded RJ45 Isolated Link",
               [(str(i), f"P{i}", "passive") for i in range(1, 5)], [(str(i), f"P{i}", "passive") for i in range(5, 9)] + [("SH","SHLD","passive")], 15.24)
     b.add_box("REG_3V3", "U", "Package_TO_SOT_SMD:SOT-223-3_TabPin2", "AMS1117-3.3 LDO", [("3","VIN","power_in")], [("2","VOUT","power_out"),("1","GND","power_in")], 12.7)
@@ -343,8 +343,8 @@ def build_voice_ctrl():
     }
     b.place("STM32H743", "U9", "STM32H743VIT6", 455, 200, stm_nets, (78.0, 52.0, 0.0), nc_pins=[str(p) for p in spare])
     b.place("BAT54S", "D_TUNE", "BAT54S_AUTOTUNE_CLAMP", 370, 200, {"1":"DGND","2":"+3V3_DIG","3":"AUTOTUNE_BUS"}, anchor=(72.0, 56.0))
-    b.place("C_0805", f"C{c_i}", "2.2uF", 550, 80, {"1":"STM_VCAP1","2":"DGND"}, anchor=(78.0, 52.0)); c_i += 1
-    b.place("C_0805", f"C{c_i}", "2.2uF", 550, 94, {"1":"STM_VCAP2","2":"DGND"}, anchor=(78.0, 52.0)); c_i += 1
+    b.place("C_0805", f"C{c_i}", "2.2uF", 550, 80, {"1":"STM_VCAP1","2":"DGND"}, (83.0, 62.6, 0.0)); c_i += 1
+    b.place("C_0805", f"C{c_i}", "2.2uF", 550, 94, {"1":"STM_VCAP2","2":"DGND"}, (88.6, 47.0, 90.0)); c_i += 1
     b.place("XTAL_25M", "Y1", "25MHz_HSE", 550, 120, {"1":"HSE_IN","3":"HSE_OUT","2":"DGND","4":"DGND"}, (66.0, 66.0, 0.0))
     b.place("C_0603", f"C{c_i}", "18pF", 605, 110, {"1":"HSE_IN","2":"DGND"}, anchor=(66.0, 66.0)); c_i += 1
     b.place("C_0603", f"C{c_i}", "18pF", 605, 124, {"1":"HSE_OUT","2":"DGND"}, anchor=(66.0, 66.0)); c_i += 1
@@ -352,7 +352,7 @@ def build_voice_ctrl():
     b.place("C_0603", f"C{c_i}", "100nF", 550, 164, {"1":"STM_NRST","2":"DGND"}, anchor=(78.0, 52.0)); c_i += 1
     b.place("R_0603", f"R{r_i}", "10k", 550, 178, {"1":"STM_BOOT0","2":"DGND"}, anchor=(78.0, 52.0)); r_i += 1
     b.place("FB_0805", "FB1", "600R", 550, 198, {"1":"+3V3_DIG","2":"+3V3_ANA"}, (66.0, 74.0, 0.0))
-    b.place("C_0603", f"C{c_i}", "100nF", 605, 198, {"1":"+3V3_ANA","2":"DGND"}, anchor=(66.0, 74.0)); c_i += 1
+    b.place("C_0603", f"C{c_i}", "100nF", 605, 198, {"1":"+3V3_ANA","2":"DGND"}, anchor=(70.0, 56.0)); c_i += 1
     b.place("SWD_2x5", "J7", "SWD_DEBUG", 550, 235, {"1":"+3V3_DIG","2":"SWDIO","3":"DGND","4":"SWCLK","5":"DGND","9":"DGND","10":"STM_NRST"}, (115.5, 55.0, 0.0), nc_pins=["6","7","8"])
     b.place("REG_3V3", "U11", "AMS1117-3.3", 550, 285, {"3":"+5V_DIG","1":"DGND","2":"+3V3_DIG"}, (126.0, 62.0, 0.0))
     b.place("C_0805", f"C{c_i}", "10uF", 605, 275, {"1":"+5V_DIG","2":"DGND"}, anchor=(126.0, 62.0)); c_i += 1
@@ -384,9 +384,9 @@ def build_voice_ctrl():
         "17":"ISO_RS485_B","15":"ISO_RS485_B","11":"ISO_GND_LINK","14":"ISO_GND_LINK","16":"ISO_GND_LINK","20":"ISO_GND_LINK",
     }, (96.6, 20.0, 0.0))
     b.place("ISO7721", "U_ISO2", "ISO7721DWV_SYNC", 700, 405, {
-        "1":"+3V3_DIG","2":"DGND","3":"LFO_SYNC_IN","4":"DGND",
-        "8":"ISO_VDD_LINK","6":"ISO_LFO_SYNC","5":"ISO_GND_LINK",
-    }, (96.6, 36.0, 0.0), nc_pins=["7"])
+        "1":"+3V3_DIG","2":"LFO_SYNC_IN","3":"DGND","4":"DGND",
+        "8":"ISO_VDD_LINK","7":"ISO_LFO_SYNC","5":"ISO_GND_LINK",
+    }, (96.6, 36.0, 0.0), nc_pins=["6"])
     b.place("C_0805", f"C{c_i}", "10uF_ISO", 775, 290, {"1":"ISO_VDD_LINK","2":"ISO_GND_LINK"}, anchor=(110.0, 30.0)); c_i += 1
     b.place("C_0603", f"C{c_i}", "100nF_ISO", 775, 310, {"1":"ISO_VDD_LINK","2":"ISO_GND_LINK"}, anchor=(110.0, 30.0)); c_i += 1
     b.place("R_0603", f"R{r_i}", "10k_ISO_PD", 775, 395, {"1":"ISO_LFO_SYNC","2":"ISO_GND_LINK"}, anchor=(110.0, 36.0)); r_i += 1
@@ -428,6 +428,18 @@ def build_voice_ctrl():
         "1":"BANK_ROUTE_A0","2":"BANK_ROUTE_A1","3":"AUDIO_MUTE_N","4":"DGND","5":"+3V3_DIG",
         "6":"DGND","7":"AGND","8":"AGND",
     }, (141.0, 56.0, 0.0), nc_pins=["9","10"])
+
+    # Dedicated +/-15V_A bulk & op-amp local 100nF bypass + STM32H743 & isolator local +3V3_DIG bypass
+    vc_col1_y = 285
+    b.place("C_0805", f"C{c_i}", "10uF", 415, vc_col1_y, {"1":"+15V_A","2":"AGND"}, anchor=(100.0, 58.0)); c_i += 1; vc_col1_y += 16
+    b.place("C_0805", f"C{c_i}", "10uF", 415, vc_col1_y, {"1":"AGND","2":"-15V_A"}, anchor=(100.0, 58.0)); c_i += 1; vc_col1_y += 16
+    for oa_ax, oa_ay in [(18.0, 14.0), (18.0, 42.0), (38.0, 28.0), (38.0, 42.0), (48.0, 35.0), (58.0, 35.0)]:
+        b.place("C_0603", f"C{c_i}", "100nF", 415, vc_col1_y, {"1":"+15V_A","2":"AGND"}, anchor=(oa_ax, oa_ay)); c_i += 1; vc_col1_y += 16
+    vc_col2_y = 285
+    for oa_ax, oa_ay in [(18.0, 14.0), (18.0, 42.0), (38.0, 28.0), (38.0, 42.0), (48.0, 35.0), (58.0, 35.0)]:
+        b.place("C_0603", f"C{c_i}", "100nF", 475, vc_col2_y, {"1":"AGND","2":"-15V_A"}, anchor=(oa_ax, oa_ay)); c_i += 1; vc_col2_y += 16
+    for dig_ax, dig_ay in [(70.0, 44.0), (86.0, 44.0), (70.0, 60.0), (86.0, 60.0), (91.0, 20.0), (91.0, 36.0)]:
+        b.place("C_0603", f"C{c_i}", "100nF", 475, vc_col2_y, {"1":"+3V3_DIG","2":"DGND"}, anchor=(dig_ax, dig_ay)); c_i += 1; vc_col2_y += 16
 
     # Complete L-shaped 3.2mm Galvanic Keepout Barrier + Segregated Planes (>= 4.2mm X & Y gap)
     b.keepout_rects = [(95.0, 0.8, 98.2, 47.7, "ISO 3.2mm"), (95.0, 44.5, 149.2, 47.7, "")]
@@ -533,6 +545,9 @@ def build_voice_cv_lower():
     b.place("C_0805", f"C{c_i}", "10uF", 415, 120, {"1":"+3V3_DIG","2":"DGND"}, anchor=(82.0, 62.0)); c_i += 1
     b.place("TP_1P", "TP1", "TP_AGND_L", 415, 145, {"1": "AGND"}, (8.0, 36.0, 0.0))
     b.place("TP_1P", "TP2", "TP_AGND_R", 415, 165, {"1": "AGND"}, (83.5, 16.0, 0.0))
+    for idx_c, (oa_ax, oa_ay) in enumerate([(14.0, 14.0), (34.0, 33.0), (52.0, 33.0), (70.0, 33.0)]):
+        b.place("C_0603", f"C{c_i}", "100nF", 560, 80 + idx_c * 32, {"1":"+15V_A","2":"AGND"}, anchor=(oa_ax, oa_ay)); c_i += 1
+        b.place("C_0603", f"C{c_i}", "100nF", 560, 96 + idx_c * 32, {"1":"AGND","2":"-15V_A"}, anchor=(oa_ax, oa_ay)); c_i += 1
 
     # B.Cu Flipped Mezzanine Socket (rot=270 matches F.Cu PinHeader rot=90 1:1) & F.Cu J1B 40p output
     mezz_nets = {

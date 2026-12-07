@@ -378,7 +378,7 @@ def export_gerbers_and_drill(board_dir, board_name, layers_count, mfg_dir):
 
     fab_notes_map = {
         "JP8_Rack_VoiceCard": (
-            "JLCPCB SPECIAL FABRICATION NOTES - JP8_Rack_VoiceCard (Rev 3.2.3)\n"
+            "JLCPCB SPECIAL FABRICATION NOTES - JP8_Rack_VoiceCard (Rev 3.2.5)\n"
             "1. Layers: 4-Layer FR4\n"
             "2. Board Thickness: 1.6 mm (MANDATORY for EDAC 345-064-520-201 Card-Edge)\n"
             "3. Surface Finish: ENIG (Immersion Gold) - DO NOT substitute HASL\n"
@@ -386,23 +386,29 @@ def export_gerbers_and_drill(board_dir, board_name, layers_count, mfg_dir):
             "5. Copper Weight: 1 oz outer / 0.5 oz inner\n"
         ),
         "JP8_Rack_PSU_Dist": (
-            "JLCPCB SPECIAL FABRICATION NOTES - JP8_Rack_PSU_Dist (Rev 3.2.3)\n"
+            "JLCPCB SPECIAL FABRICATION NOTES - JP8_Rack_PSU_Dist (Rev 3.2.5)\n"
             "1. Layers: 2-Layer FR4, 1.6 mm\n"
             "2. Outer Copper Weight: 2 oz (70 um) MANDATORY (Min Clearance >= 0.20 mm)\n"
         ),
         "JP8_Rack_Voice_Reg": (
-            "JLCPCB SPECIAL FABRICATION NOTES - JP8_Rack_Voice_Reg (Rev 3.2.3)\n"
+            "JLCPCB SPECIAL FABRICATION NOTES - JP8_Rack_Voice_Reg (Rev 3.2.5)\n"
             "1. Layers: 2-Layer FR4, 1.6 mm\n"
             "2. Outer Copper Weight: 2 oz (70 um) MANDATORY (Min Clearance >= 0.20 mm)\n"
         ),
     }
+    default_fab_notes = (
+        f"JLCPCB FABRICATION NOTES - {board_name} (Rev 3.2.5)\n"
+        f"1. Layers: {layers_count}-Layer FR4\n"
+        "2. Board Thickness: 1.6 mm\n"
+        "3. Surface Finish: LeadFree HASL or ENIG\n"
+        "4. Copper Weight: 1 oz outer / 0.5 oz inner (for 4L)\n"
+    )
 
     zip_path = os.path.join(mfg_dir, f"{board_name}_Gerbers_JLCPCB.zip")
     with zipfile.ZipFile(zip_path, "w", compression=zipfile.ZIP_DEFLATED) as zf:
         for fn in sorted(os.listdir(tmp_g)):
             zf.write(os.path.join(tmp_g, fn), arcname=fn)
-        if board_name in fab_notes_map:
-            zf.writestr("FAB_NOTES_JLCPCB.txt", fab_notes_map[board_name])
+        zf.writestr("FAB_NOTES_JLCPCB.txt", fab_notes_map.get(board_name, default_fab_notes))
 
     shutil.rmtree(tmp_g)
 
@@ -481,6 +487,17 @@ def process_root(root_dir):
                 "-o", raw_pos, pcb_path,
             ], check=True, capture_output=True)
 
+            # Geometric pad bounding-box center for asymmetric parts (e.g. USB-C TYPE-C-31-M-12)
+            pad_center_by_ref = {}
+            for fp_b in board.GetFootprints():
+                r_b = fp_b.GetReference()
+                if r_b in smd_refs and "TYPE-C-31-M-12" in str(fp_b.GetFPID().GetLibItemName()):
+                    ps = [p.GetPosition() for p in fp_b.Pads() if p.GetAttribute() != pcbnew.PAD_ATTRIB_NPTH]
+                    if ps:
+                        cx_b = (min(p.x for p in ps) + max(p.x for p in ps)) / 2.0
+                        cy_b = (min(p.y for p in ps) + max(p.y for p in ps)) / 2.0
+                        pad_center_by_ref[r_b] = (pcbnew.ToMM(cx_b), -pcbnew.ToMM(cy_b))
+
             cpl_rows = []
             cpl_refs = set()
             with open(raw_pos, "r", encoding="utf-8", newline="") as f:
@@ -493,10 +510,11 @@ def process_root(root_dir):
                         off = cpl_rotation_offset(fp_name_by_ref[des])
                         raw_rot = float(row["Rot"])
                         adj_rot = (raw_rot + off) % 360.0 if side_jlc == "Top" else (raw_rot - off) % 360.0
+                        px_v, py_v = pad_center_by_ref.get(des, (float(row["PosX"]), float(row["PosY"])))
                         cpl_rows.append([
                             des,
-                            f"{float(row['PosX']):.4f}mm",
-                            f"{float(row['PosY']):.4f}mm",
+                            f"{px_v:.4f}mm",
+                            f"{py_v:.4f}mm",
                             side_jlc,
                             f"{adj_rot:.2f}",
                         ])
@@ -514,12 +532,41 @@ def process_root(root_dir):
                 w.writerow(["Designator", "Mid X", "Mid Y", "Layer", "Rotation"])
                 w.writerows(cpl_rows)
 
+            CANONICAL_LCSC_COMMENT = {
+                "C14663": "100nF",
+                "C14858": "100pF_C0G",
+                "C2894187": "10nF_C0G",
+                "C15850": "10uF",
+                "C25804": "10k_1%",
+                "C25803": "100k_1%",
+                "C21190": "1k_1%",
+                "C23162": "4k7_1%",
+                "C23186": "5.1k_1%",
+                "C31850": "22k_1%",
+                "C22775": "100R_1%",
+                "C17437": "120R_1%",
+                "C21286": "600R@100MHz",
+                "C12624": "LED_Green_0603",
+                "C7426": "NE5532DR",
+                "C12594": "TL074IDR",
+                "C486051": "DAC8568IAPW",
+                "C10092": "74HC595D",
+                "C7334": "74HC165D",
+                "C6818": "74HC138D",
+                "C90107": "TLC5916IDR",
+                "C12081": "ADM2587E",
+                "C2864013": "ISO7721DWV",
+                "C18148": "MAX3485",
+                "C142533": "DG409",
+                "C47546": "BAT54S",
+            }
             grouped_smd = defaultdict(list)
             for ref, val, fp_name in smd_items:
                 lcsc = VERIFIED_LCSC.get((val, fp_name), "")
                 if not lcsc:
                     raise RuntimeError(f"[{variant_label}/{bname}] Unmapped LCSC Part # for {ref}: ({val!r}, {fp_name!r})")
-                grouped_smd[(val, fp_name, lcsc)].append(ref)
+                bom_comment = CANONICAL_LCSC_COMMENT.get(lcsc, val)
+                grouped_smd[(bom_comment, fp_name, lcsc)].append(ref)
 
             bom_smd_path = os.path.join(mfg_dir, f"{bname}_BOM_JLCPCB_SMD.csv")
             with open(bom_smd_path, "w", encoding="utf-8", newline="") as f:

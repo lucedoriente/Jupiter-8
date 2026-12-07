@@ -375,14 +375,25 @@ def run_verification(k_rack=DEFAULT_K_RACK, check_routed=False, check_tht=False,
         if not (has_cap and has_res):
             errs.append(f"[VoiceCard] {uref} TRIG net '{trig_net}' missing C_TRIG to VOICE_GATE or R_TRIG to AGND")
 
+    # E2. VoiceCard AS3109 resonance inverting polarity (U15.3=AGND, U15.4=VCF_O4_ATT) & U29D inverting VCF CV summer + RT3 tempco
+    if vcd_pm.get(("U15", "3")) != "AGND" or vcd_pm.get(("U15", "4")) != "VCF_O4_ATT":
+        errs.append(f"[VoiceCard] U15A resonance OTA polarity wrong: pin3={vcd_pm.get(('U15','3'))}, pin4={vcd_pm.get(('U15','4'))}")
+    if vcd_pm.get(("U13", "9")) != "VCF_VC":
+        errs.append(f"[VoiceCard] U13.9 (AS3109 VC) must be VCF_VC (post-divider), got {vcd_pm.get(('U13','9'))}")
+    if (vcd_pm.get(("U29", "12")), vcd_pm.get(("U29", "13")), vcd_pm.get(("U29", "14"))) != ("AGND", "VCF_CV_SUM", "VCF_CV_INV"):
+        errs.append(f"[VoiceCard] U29D VCF CV inverting summer pinout error: 12={vcd_pm.get(('U29','12'))}, 13={vcd_pm.get(('U29','13'))}, 14={vcd_pm.get(('U29','14'))}")
+    for rchk, nset in [("RT3", {"VCF_VC", "AGND"}), ("R_VCF_DIV", {"VCF_CV_INV", "VCF_VC"}), ("R_VCF_FB", {"VCF_CV_SUM", "VCF_CV_INV"})]:
+        if {vcd_pm.get((rchk, "1")), vcd_pm.get((rchk, "2"))} != nset:
+            errs.append(f"[VoiceCard] {rchk} must connect {sorted(nset)}, got {(vcd_pm.get((rchk,'1')), vcd_pm.get((rchk,'2')))}")
+
     # F. ISO7721DWV Wide-Body LFO Sync direction, 10k PD, 330R LED limiters & MOD_ID pins
     cpu_comps, _, cpu_pm = parsed["JP8_Rack_Logic_CPU"]
     if "SOIC-8_7.5x5.85mm" not in cpu_comps.get("U6", {}).get("footprint", ""):
         errs.append(f"[Logic_CPU] U6 must use wide-body SOIC-8_7.5x5.85mm (ISO7721DWV), got {cpu_comps.get('U6', {}).get('footprint')}")
-    if (cpu_pm.get(("U6", "2")), cpu_pm.get(("U6", "7")), cpu_pm.get(("U6", "6"))) != ("LFO_SYNC_OUT", "ISO_LFO_SYNC", "ISO_GND_LINK"):
-        errs.append(f"[Logic_CPU] ISO7721DWV U6 pinout error: INA(2)={cpu_pm.get(('U6','2'))}, OUTA(7)={cpu_pm.get(('U6','7'))}, INB(6)={cpu_pm.get(('U6','6'))}")
-    if cpu_pm.get(("U6", "3"), "") and not cpu_pm.get(("U6", "3"), "").startswith("unconnected-"):
-        errs.append(f"[Logic_CPU] ISO7721DWV U6 Pin 3 (OUTB) must be NC, got {cpu_pm.get(('U6','3'))}")
+    if (cpu_pm.get(("U6", "3")), cpu_pm.get(("U6", "6")), cpu_pm.get(("U6", "7"))) != ("LFO_SYNC_OUT", "ISO_LFO_SYNC", "ISO_GND_LINK"):
+        errs.append(f"[Logic_CPU] ISO7721DWV U6 pinout error: INB(3)={cpu_pm.get(('U6','3'))}, OUTB(6)={cpu_pm.get(('U6','6'))}, INA(7)={cpu_pm.get(('U6','7'))}")
+    if cpu_pm.get(("U6", "2"), "") and not cpu_pm.get(("U6", "2"), "").startswith("unconnected-"):
+        errs.append(f"[Logic_CPU] ISO7721DWV U6 Pin 2 (OUTA) must be NC, got {cpu_pm.get(('U6','2'))}")
     if not any(r.startswith("R") and "390R" in cpu_comps[r]["value"] and {cpu_pm.get((r, "1")), cpu_pm.get((r, "2"))} == {"+3V3_DIG", "CTRL_RS485_A"} for r in cpu_comps):
         errs.append("[Logic_CPU] Missing 390R RS-485 fail-safe pull-up on CTRL_RS485_A")
     if not any(r.startswith("R") and "390R" in cpu_comps[r]["value"] and {cpu_pm.get((r, "1")), cpu_pm.get((r, "2"))} == {"CTRL_RS485_B", "DGND"} for r in cpu_comps):
@@ -403,10 +414,10 @@ def run_verification(k_rack=DEFAULT_K_RACK, check_routed=False, check_tht=False,
     vc_comps, _, vc_pm = parsed["JP8_Rack_Voice_Ctrl"]
     if "SOIC-8_7.5x5.85mm" not in vc_comps.get("U_ISO2", {}).get("footprint", ""):
         errs.append(f"[Voice_Ctrl] U_ISO2 must use wide-body SOIC-8_7.5x5.85mm (ISO7721DWV), got {vc_comps.get('U_ISO2', {}).get('footprint')}")
-    if (vc_pm.get(("U_ISO2", "6")), vc_pm.get(("U_ISO2", "3")), vc_pm.get(("U_ISO2", "2"))) != ("ISO_LFO_SYNC", "LFO_SYNC_IN", "DGND"):
-        errs.append(f"[Voice_Ctrl] ISO7721DWV U_ISO2 pinout error: INB(6)={vc_pm.get(('U_ISO2','6'))}, OUTB(3)={vc_pm.get(('U_ISO2','3'))}, INA(2)={vc_pm.get(('U_ISO2','2'))}")
-    if vc_pm.get(("U_ISO2", "7"), "") and not vc_pm.get(("U_ISO2", "7"), "").startswith("unconnected-"):
-        errs.append(f"[Voice_Ctrl] ISO7721DWV U_ISO2 Pin 7 (OUTA) must be NC, got {vc_pm.get(('U_ISO2','7'))}")
+    if (vc_pm.get(("U_ISO2", "7")), vc_pm.get(("U_ISO2", "2")), vc_pm.get(("U_ISO2", "3"))) != ("ISO_LFO_SYNC", "LFO_SYNC_IN", "DGND"):
+        errs.append(f"[Voice_Ctrl] ISO7721DWV U_ISO2 pinout error: INA(7)={vc_pm.get(('U_ISO2','7'))}, OUTA(2)={vc_pm.get(('U_ISO2','2'))}, INB(3)={vc_pm.get(('U_ISO2','3'))}")
+    if vc_pm.get(("U_ISO2", "6"), "") and not vc_pm.get(("U_ISO2", "6"), "").startswith("unconnected-"):
+        errs.append(f"[Voice_Ctrl] ISO7721DWV U_ISO2 Pin 6 (OUTB) must be NC, got {vc_pm.get(('U_ISO2','6'))}")
     if vc_pm.get(("U9", "77")) != "LFO_SYNC_IN" or vc_pm.get(("U9", "59")) != "RS485_DE":
         errs.append(f"[Voice_Ctrl] STM32H743 U9 Pin 77/59 must be LFO_SYNC_IN/RS485_DE, got {(vc_pm.get(('U9','77')), vc_pm.get(('U9','59')))}")
     if not any(

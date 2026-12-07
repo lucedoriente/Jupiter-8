@@ -1,5 +1,5 @@
 ** Drc report for JP8_Rack_Voice_CV_Lower.kicad_pcb **
-** Created on 2026-12-06T18:50:12+0100 **
+** Created on 2026-12-07T05:16:14+0100 **
 
 ** Found 0 DRC violations **
 

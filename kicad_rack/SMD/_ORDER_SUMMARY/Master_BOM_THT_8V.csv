@@ -205,7 +205,7 @@ Regulator_THT,LM337T_BANK_B,TO-220-3_Vertical,1,JP8_Rack_Voice_Reg(x1:1),LM337T_
 Regulator_THT,LM350T_BANK_A,TO-220-3_Vertical,1,JP8_Rack_Voice_Reg(x1:1),LM350T_BANK_A TO-220-3 Voltage Regulator,Manual hand-solder
 Regulator_THT,LM350T_BANK_B,TO-220-3_Vertical,1,JP8_Rack_Voice_Reg(x1:1),LM350T_BANK_B TO-220-3 Voltage Regulator,Manual hand-solder
 Resistor_THT,1R_1W,R_Axial_DIN0411_L9.9mm_D3.6mm_P12.70mm_Horizontal,4,"JP8_Rack_PSU_Dist(x1:2), JP8_Rack_Voice_Reg(x1:2)",1R_1W 1W Metal Oxide,Manual hand-solder
-Resistor_THT,1k_+3300ppm,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,16,JP8_Rack_VoiceCard(x8:2),"1k_+3300ppm PTC Tempco Resistor +3300ppm/C (Akaneohm/KRL/Thaler, DO NOT substitute Metal Film)",Manual hand-solder
+Resistor_THT,1k_+3300ppm,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,24,JP8_Rack_VoiceCard(x8:3),"1k_+3300ppm PTC Tempco Resistor +3300ppm/C (Akaneohm/KRL/Thaler, DO NOT substitute Metal Film)",Manual hand-solder
 TestPoint_Optional,TP_+15V_A,TestPoint_Loop_D2.50mm_Drill1.0mm,2,"JP8_Rack_Backplane_Bank_A(x1:1), JP8_Rack_Backplane_Bank_B(x0:1), JP8_Rack_Voice_Reg(x1:1)",TP_+15V_A Test Loop / Optional Wire Loop (PTH D1.0mm),Optional test loop or wire jumper
 TestPoint_Optional,TP_+15V_ANA,TestPoint_Pad_D1.5mm,8,JP8_Rack_VoiceCard(x8:1),TP_+15V_ANA Test Loop / Optional Wire Loop (PTH D1.0mm),Optional test loop or wire jumper
 TestPoint_Optional,TP_+15V_B,TestPoint_Loop_D2.50mm_Drill1.0mm,1,JP8_Rack_Voice_Reg(x1:1),TP_+15V_B Test Loop / Optional Wire Loop (PTH D1.0mm),Optional test loop or wire jumper

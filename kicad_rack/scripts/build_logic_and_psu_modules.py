@@ -13,7 +13,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 import pcbnew
-from rack_builder_lib import RackBoardProject, write_nrj6hf_fp, write_sds50j_fp
+from rack_builder_lib import RackBoardProject, write_custom_tht_fp, write_nrj6hf_fp, write_sds50j_fp
 
 
 # ==============================================================================
@@ -61,8 +61,8 @@ def build_logic_cpu():
               [("2","VCC_A","power_in"),("8","VCC_B","power_in"),("4","RxD","output"),("5","~RE","input"),("6","DE","input"),("7","TxD","input"),("1","GND1_A","power_in"),("3","GND1_B","power_in"),("9","GND1_C","power_in"),("10","GND1_D","power_in")],
               [("12","Visoout","power_out"),("19","Visoin","power_in"),("18","A","input"),("17","B","input"),("13","Y","output"),("15","Z","output"),("11","GND2_A","power_in"),("14","GND2_B","power_in"),("16","GND2_C","power_in"),("20","GND2_D","power_in")], 20.32)
     b.add_box("ISO7721", "U", "Package_SO:SOIC-8_7.5x5.85mm_P1.27mm", "TI ISO7721DWV Wide-Body Dual Digital Isolator",
-              [("1","VCC1","power_in"),("2","INA","input"),("3","OUTB","output"),("4","GND1","power_in")],
-              [("8","VCC2","power_in"),("7","OUTA","output"),("6","INB","input"),("5","GND2","power_in")], 15.24)
+              [("1","VCC1","power_in"),("2","OUTA","output"),("3","INB","input"),("4","GND1","power_in")],
+              [("8","VCC2","power_in"),("7","INA","input"),("6","OUTB","output"),("5","GND2","power_in")], 15.24)
     b.add_box("MAX3485", "U", "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm", "MAX3485 RS-485 Top Panel Transceiver",
               [("1","RO","output"),("2","~RE","input"),("3","DE","input"),("4","DI","input")],
               [("8","VCC","power_in"),("6","A","bidirectional"),("7","B","bidirectional"),("5","GND","power_in")], 15.24)
@@ -98,8 +98,8 @@ def build_logic_cpu():
     b.place("STM32H743", "U1", "STM32H743VIT6", 85, 165, stm_nets, (42.0, 52.0, 0.0), nc_pins=[str(p) for p in spare])
 
     r_i, c_i = 1, 1
-    b.place("C_0805", f"C{c_i}", "2.2uF", 180, 60, {"1":"STM_VCAP1","2":"DGND"}, anchor=(42.0, 52.0)); c_i += 1
-    b.place("C_0805", f"C{c_i}", "2.2uF", 180, 74, {"1":"STM_VCAP2","2":"DGND"}, anchor=(42.0, 52.0)); c_i += 1
+    b.place("C_0805", f"C{c_i}", "2.2uF", 180, 60, {"1":"STM_VCAP1","2":"DGND"}, (47.0, 62.6, 0.0)); c_i += 1
+    b.place("C_0805", f"C{c_i}", "2.2uF", 180, 74, {"1":"STM_VCAP2","2":"DGND"}, (52.6, 47.0, 90.0)); c_i += 1
     b.place("XTAL_25M", "Y1", "25MHz_HSE", 180, 100, {"1":"HSE_IN","3":"HSE_OUT","2":"DGND","4":"DGND"}, (26.0, 48.0, 0.0))
     b.place("C_0603", f"C{c_i}", "18pF", 235, 90, {"1":"HSE_IN","2":"DGND"}, anchor=(26.0, 48.0)); c_i += 1
     b.place("C_0603", f"C{c_i}", "18pF", 235, 104, {"1":"HSE_OUT","2":"DGND"}, anchor=(26.0, 48.0)); c_i += 1
@@ -107,7 +107,7 @@ def build_logic_cpu():
     b.place("C_0603", f"C{c_i}", "100nF", 180, 146, {"1":"STM_NRST","2":"DGND"}, anchor=(42.0, 52.0)); c_i += 1
     b.place("R_0603", f"R{r_i}", "10k", 180, 160, {"1":"STM_BOOT0","2":"DGND"}, anchor=(42.0, 52.0)); r_i += 1
     b.place("FB_0805", "FB1", "600R", 180, 180, {"1":"+3V3_DIG","2":"+3V3_ANA"}, (26.0, 58.0, 0.0))
-    b.place("C_0603", f"C{c_i}", "100nF", 235, 180, {"1":"+3V3_ANA","2":"DGND"}, anchor=(26.0, 58.0)); c_i += 1
+    b.place("C_0603", f"C{c_i}", "100nF", 235, 180, {"1":"+3V3_ANA","2":"DGND"}, anchor=(34.0, 55.0)); c_i += 1
     b.place("SWD_2x5", "J7", "SWD_DEBUG", 180, 218, {"1":"+3V3_DIG","2":"SWDIO","3":"DGND","4":"SWCLK","5":"DGND","9":"DGND","10":"STM_NRST"}, (60.0, 64.0, 0.0), nc_pins=["6","7","8"])
     b.place("REG_3V3", "U2", "AMS1117-3.3", 180, 270, {"3":"+5V_DIG","1":"DGND","2":"+3V3_DIG"}, (14.0, 68.0, 0.0))
     b.place("C_0805", f"C{c_i}", "10uF", 235, 260, {"1":"+5V_DIG","2":"DGND"}, anchor=(14.0, 68.0)); c_i += 1
@@ -137,8 +137,8 @@ def build_logic_cpu():
         "17":"ISO_RS485_B","15":"ISO_RS485_B","11":"ISO_GND_LINK","14":"ISO_GND_LINK","16":"ISO_GND_LINK","20":"ISO_GND_LINK",
     }, (77.6, 20.0, 0.0))
     b.place("ISO7721", "U6", "ISO7721DWV_LFO_SYNC", 320, 345, {
-        "1":"+3V3_DIG","2":"LFO_SYNC_OUT","4":"DGND","8":"ISO_VDD_LINK","7":"ISO_LFO_SYNC","6":"ISO_GND_LINK","5":"ISO_GND_LINK",
-    }, (77.6, 36.0, 0.0), nc_pins=["3"])
+        "1":"+3V3_DIG","3":"LFO_SYNC_OUT","4":"DGND","8":"ISO_VDD_LINK","6":"ISO_LFO_SYNC","7":"ISO_GND_LINK","5":"ISO_GND_LINK",
+    }, (77.6, 36.0, 0.0), nc_pins=["2"])
     b.place("C_0805", f"C{c_i}", "10uF_ISO", 390, 225, {"1":"ISO_VDD_LINK","2":"ISO_GND_LINK"}, anchor=(94.0, 26.0)); c_i += 1
     b.place("C_0603", f"C{c_i}", "100nF_ISO", 390, 240, {"1":"ISO_VDD_LINK","2":"ISO_GND_LINK"}, anchor=(94.0, 26.0)); c_i += 1
     b.place("R_0805", f"R{r_i}", "120R_TERM", 390, 275, {"1":"ISO_RS485_A","2":"ISO_RS485_B"}, anchor=(94.0, 20.0)); r_i += 1
@@ -160,6 +160,8 @@ def build_logic_cpu():
         "7":"ARP_CLK","8":"DGND","9":"USB_DP","10":"DGND","11":"USB_DM","12":"DGND",
         "13":"+5V_DIG","14":"DGND","15":"+3V3_DIG","16":"DGND",
     }, (96.0, 82.0, 90.0))
+    for idx_d, (dig_ax, dig_ay) in enumerate([(34.0, 44.0), (50.0, 44.0), (34.0, 60.0), (50.0, 60.0), (71.5, 20.0), (71.5, 36.0)]):
+        b.place("C_0603", f"C{c_i}", "100nF", 615, 80 + idx_d * 18, {"1":"+3V3_DIG","2":"DGND"}, anchor=(dig_ax, dig_ay)); c_i += 1
 
     b.keepout_rects = [(76.0, 0.8, 79.2, 47.7, "ISO 3.2mm"), (76.0, 44.5, 119.2, 47.7, "")]
     b.custom_zones = [
@@ -374,10 +376,10 @@ def build_logic_audio():
     b.place("C_10u_ADJ", f"C{c_i}", "10uF_25V", 385, 145, {"1":"AGND","2":"-18V_RAW"}, anchor=(14.0, 74.0)); c_i += 1
 
     # Audio stages: U3 Diff RX -> U4 Bal Inverting U/L (IN+=AGND) -> U5 Mix -> U6 Phones
-    b.place("NE5532", "U3", "NE5532_LINK_RX", 145, 210, {"3":"RX_U_P","2":"RX_U_N","1":"UP_PRE","5":"RX_L_P","6":"RX_L_N","7":"LO_PRE","8":"+15V_A","4":"-15V_A"}, (48.0, 48.0, 0.0))
-    b.place("NE5532", "U4", "NE5532_BAL_OUT", 145, 270, {"3":"AGND","2":"UP_COLD_N","1":"UP_COLD","5":"AGND","6":"LO_COLD_N","7":"LO_COLD","8":"+15V_A","4":"-15V_A"}, (66.0, 48.0, 0.0))
-    b.place("NE5532", "U5", "NE5532_MIX", 145, 330, {"3":"AGND","2":"SUM_MIX","1":"MIX_HOT","5":"AGND","6":"MIX_COLD_N","7":"MIX_COLD","8":"+15V_A","4":"-15V_A"}, (84.0, 48.0, 0.0))
-    b.place("NE5532", "U6", "NE5532_PHONES", 145, 390, {"3":"UP_VOL_RET","2":"PHN_L","1":"PHN_L","5":"LO_VOL_RET","6":"PHN_R","7":"PHN_R","8":"+15V_A","4":"-15V_A"}, (102.0, 48.0, 0.0))
+    b.place("NE5532", "U3", "NE5532_LINK_RX", 175, 210, {"3":"RX_U_P","2":"RX_U_N","1":"UP_PRE","5":"RX_L_P","6":"RX_L_N","7":"LO_PRE","8":"+15V_A","4":"-15V_A"}, (48.0, 48.0, 0.0))
+    b.place("NE5532", "U4", "NE5532_BAL_OUT", 175, 270, {"3":"AGND","2":"UP_COLD_N","1":"UP_COLD","5":"AGND","6":"LO_COLD_N","7":"LO_COLD","8":"+15V_A","4":"-15V_A"}, (66.0, 48.0, 0.0))
+    b.place("NE5532", "U5", "NE5532_MIX", 175, 330, {"3":"AGND","2":"SUM_MIX","1":"MIX_HOT","5":"AGND","6":"MIX_COLD_N","7":"MIX_COLD","8":"+15V_A","4":"-15V_A"}, (84.0, 48.0, 0.0))
+    b.place("NE5532", "U6", "NE5532_PHONES", 175, 390, {"3":"UP_VOL_RET","2":"PHN_L","1":"PHN_L","5":"LO_VOL_RET","6":"PHN_R","7":"PHN_R","8":"+15V_A","4":"-15V_A"}, (102.0, 48.0, 0.0))
 
     audio_rs = [
         ("IN_U_HOT","RX_U_P","10k"),("RX_U_P","AGND","10k"),("IN_U_COLD","RX_U_N","10k"),("RX_U_N","UP_PRE","10k"),
@@ -391,13 +393,13 @@ def build_logic_audio():
         ("PHN_L","PHN_L_J","47R"),("PHN_R","PHN_R_J","47R"),
     ]
     for k_r, (n1, n2, val) in enumerate(audio_rs):
-        b.place("R_0603", f"R{r_i}", val, 230 + (k_r // 13) * 55, 200 + (k_r % 13) * 14, {"1":n1,"2":n2}, anchor=(72.0, 62.0)); r_i += 1
+        b.place("R_0603", f"R{r_i}", val, 265 + (k_r // 13) * 58, 200 + (k_r % 13) * 14, {"1":n1,"2":n2}, anchor=(72.0, 62.0)); r_i += 1
     for ic_x in (48.0, 66.0, 84.0, 102.0):
-        b.place("C_0603", f"C{c_i}", "100nF", 345, 200 + c_i * 10, {"1":"+15V_A","2":"AGND"}, anchor=(ic_x, 48.0)); c_i += 1
-        b.place("C_0603", f"C{c_i}", "100nF", 400, 200 + (c_i - 1) * 10, {"1":"-15V_A","2":"AGND"}, anchor=(ic_x, 48.0)); c_i += 1
+        b.place("C_0603", f"C{c_i}", "100nF", 390, 200 + c_i * 10, {"1":"+15V_A","2":"AGND"}, anchor=(ic_x, 48.0)); c_i += 1
+        b.place("C_0603", f"C{c_i}", "100nF", 445, 200 + (c_i - 1) * 10, {"1":"-15V_A","2":"AGND"}, anchor=(ic_x, 48.0)); c_i += 1
 
-    b.place("TERM_2P", "J_5V_OUT", "TO_LOGIC_CPU_J_PWR", 345, 360, {"1":"+5V_DIG","2":"DGND"}, (20.0, 84.0, 0.0))
-    b.place("HDR_2x05", "J_FRONT_AUDIO", "TO_1U_FRONT_VOL_PHONES", 345, 420, {
+    b.place("TERM_2P", "J_5V_OUT", "TO_LOGIC_CPU_J_PWR", 390, 360, {"1":"+5V_DIG","2":"DGND"}, (20.0, 84.0, 0.0))
+    b.place("HDR_2x05", "J_FRONT_AUDIO", "TO_1U_FRONT_VOL_PHONES", 390, 420, {
         "1":"UP_PRE","2":"UP_VOL_RET","3":"LO_PRE","4":"LO_VOL_RET","5":"AGND",
         "6":"PHN_L_J","7":"PHN_R_J","8":"AGND","9":"AGND","10":"AGND",
     }, (92.0, 78.0, 0.0))
@@ -466,8 +468,8 @@ def build_psu_dist():
 
     # 3 Rail Status LEDs (3k9_1% limits +/-19V dissipation to 74 mW in 0805)
     for k_l, (lnet, lgnd, ly, lval) in enumerate([("+18V_RAW","AGND",16.0,"3k9_1%"),("-18V_RAW","AGND",50.0,"3k9_1%"),("+5V_DIG","DGND",134.0,"470R_1%")]):
-        b.place("R_0805", f"R{4+k_l}", lval, 110, 170 + k_l * 22, {"1":lnet if lnet!="-18V_RAW" else lgnd,"2":f"LED_A_{k_l}"}, anchor=(82.0, ly))
-        b.place("LED_0603", f"D{1+k_l}", f"LED_{lnet}", 165, 170 + k_l * 22, {"2":f"LED_A_{k_l}","1":lgnd if lnet!="-18V_RAW" else lnet}, anchor=(88.0, ly))
+        b.place("R_0805", f"R{4+k_l}", lval, 355, 160 + k_l * 26, {"1":lnet if lnet!="-18V_RAW" else lgnd,"2":f"LED_A_{k_l}"}, anchor=(82.0, ly))
+        b.place("LED_0603", f"D{1+k_l}", f"LED_{lnet}", 415, 160 + k_l * 26, {"2":f"LED_A_{k_l}","1":lgnd if lnet!="-18V_RAW" else lnet}, anchor=(88.0, ly))
 
     # 5x Fused Star DC Outputs aligned cleanly in right-hand column (X=170) with >=33mm clearance to F1..F15 (X=118)
     outs = [

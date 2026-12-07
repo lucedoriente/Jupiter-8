@@ -251,7 +251,7 @@ Resistor_THT,121R_1%,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,8,"JP8_Rac
 Resistor_THT,1R_1W,R_Axial_DIN0411_L9.9mm_D3.6mm_P12.70mm_Horizontal,4,"JP8_Rack_PSU_Dist(x1:2), JP8_Rack_Voice_Reg(x1:2)",1R_1W 1W Metal Oxide,Manual hand-solder
 Resistor_THT,1k33_1%,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,8,"JP8_Rack_Logic_Audio(x1:2), JP8_Rack_Voice_Reg(x1:6)",1k33_1% 0.25W 1% Metal Film (DIN0207),Manual hand-solder
 Resistor_THT,1k8_1%,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,5,"JP8_Rack_Panel_Left(x1:2), JP8_Rack_Panel_Right(x1:3)",1k8_1% 0.25W 1% Metal Film (DIN0207),Manual hand-solder
-Resistor_THT,1k_+3300ppm,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,32,JP8_Rack_VoiceCard(x16:2),"1k_+3300ppm PTC Tempco Resistor +3300ppm/C (Akaneohm/KRL/Thaler, DO NOT substitute Metal Film)",Manual hand-solder
+Resistor_THT,1k_+3300ppm,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,48,JP8_Rack_VoiceCard(x16:3),"1k_+3300ppm PTC Tempco Resistor +3300ppm/C (Akaneohm/KRL/Thaler, DO NOT substitute Metal Film)",Manual hand-solder
 Resistor_THT,1k_1%,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,2,JP8_Rack_Voice_Sum(x1:2),1k_1% 0.25W 1% Metal Film (DIN0207),Manual hand-solder
 Resistor_THT,20k_1%,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,18,JP8_Rack_Voice_Sum(x1:18),20k_1% 0.25W 1% Metal Film (DIN0207),Manual hand-solder
 Resistor_THT,22k_ISET,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,1,JP8_Rack_Panel_Right(x1:1),22k_ISET 0.25W 1% Metal Film (DIN0207),Manual hand-solder

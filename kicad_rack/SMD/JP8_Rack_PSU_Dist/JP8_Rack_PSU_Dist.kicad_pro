@@ -270,13 +270,98 @@
         "via_diameter": 0.8,
         "via_drill": 0.4,
         "wire_width": 6
+      },
+      {
+        "bus_width": 12,
+        "clearance": 0.2,
+        "diff_pair_gap": 0.25,
+        "diff_pair_via_gap": 0.25,
+        "diff_pair_width": 0.2,
+        "line_style": 0,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "name": "POWER_5V",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 3,
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 0.45,
+        "via_diameter": 0.55,
+        "via_drill": 0.3,
+        "wire_width": 6
       }
     ],
     "meta": {
       "version": 4
     },
     "net_colors": null,
-    "netclass_assignments": null,
+    "netclass_assignments": {
+      "+18V_RAW": [
+        "POWER_2A"
+      ],
+      "+5V_DIG": [
+        "POWER_2A"
+      ],
+      "-18V_RAW": [
+        "POWER_2A"
+      ],
+      "AGND": [
+        "POWER_2A"
+      ],
+      "DGND": [
+        "POWER_2A"
+      ],
+      "OUT0_N18": [
+        "POWER_2A"
+      ],
+      "OUT0_P18": [
+        "POWER_2A"
+      ],
+      "OUT0_P5": [
+        "POWER_2A"
+      ],
+      "OUT1_N18": [
+        "POWER_2A"
+      ],
+      "OUT1_P18": [
+        "POWER_2A"
+      ],
+      "OUT1_P5": [
+        "POWER_2A"
+      ],
+      "OUT2_N18": [
+        "POWER_2A"
+      ],
+      "OUT2_P18": [
+        "POWER_2A"
+      ],
+      "OUT2_P5": [
+        "POWER_2A"
+      ],
+      "OUT3_N18": [
+        "POWER_2A"
+      ],
+      "OUT3_P18": [
+        "POWER_2A"
+      ],
+      "OUT3_P5": [
+        "POWER_2A"
+      ],
+      "OUT4_N18": [
+        "POWER_2A"
+      ],
+      "OUT4_P18": [
+        "POWER_2A"
+      ],
+      "OUT4_P5": [
+        "POWER_2A"
+      ],
+      "SNUB_N": [
+        "POWER_2A"
+      ],
+      "SNUB_P": [
+        "POWER_2A"
+      ]
+    },
     "netclass_patterns": [
       {
         "netclass": "POWER_2A",

@@ -1,5 +1,5 @@
 ** Drc report for JP8_Rack_Logic_IO.kicad_pcb **
-** Created on 2026-12-06T09:01:47+0100 **
+** Created on 2026-12-07T01:46:17+0100 **
 
 ** Found 0 DRC violations **
 
@@ -487,14 +487,14 @@
 [unconnected_items]: Missing connection between items
     Local override; error
     @(169.1250 mm, 15.3000 mm): Pad 2 [USB_EXT_GND] of R19 on F.Cu
-    @(172.2500 mm, 8.2450 mm): Pad B12 [USB_EXT_GND] of J9 on F.Cu
+    @(172.2500 mm, 8.2450 mm): Pad A1 [USB_EXT_GND] of J9 on F.Cu
 [unconnected_items]: Missing connection between items
     Local override; error
     @(169.8625 mm, 22.0000 mm): Pad 2 [USB_EXT_GND] of U3 on F.Cu
     @(174.1750 mm, 26.4500 mm): Pad 2 [USB_EXT_GND] of U4 on F.Cu
 [unconnected_items]: Missing connection between items
     Local override; error
-    @(172.2500 mm, 8.2450 mm): Pad B12 [USB_EXT_GND] of J9 on F.Cu
+    @(172.2500 mm, 8.2450 mm): Pad A1 [USB_EXT_GND] of J9 on F.Cu
     @(165.7500 mm, 8.2450 mm): Pad B1 [USB_EXT_GND] of J9 on F.Cu
 [unconnected_items]: Missing connection between items
     Local override; error
@@ -503,7 +503,7 @@
 [unconnected_items]: Missing connection between items
     Local override; error
     @(173.3200 mm, 7.3300 mm): PTH pad S1 [USB_EXT_GND] of J9
-    @(172.2500 mm, 8.2450 mm): Pad B12 [USB_EXT_GND] of J9 on F.Cu
+    @(172.2500 mm, 8.2450 mm): Pad A1 [USB_EXT_GND] of J9 on F.Cu
 [unconnected_items]: Missing connection between items
     Local override; error
     @(169.0950 mm, 26.4500 mm): Pad 6 [USB_UD_N] of U4 on F.Cu
@@ -514,12 +514,12 @@
     @(176.9250 mm, 21.9000 mm): Pad 2 [USB_UD_P] of R20 on F.Cu
 [unconnected_items]: Missing connection between items
     Local override; error
-    @(166.5500 mm, 8.2450 mm): Pad A9 [USB_VBUS] of J9 on F.Cu
+    @(166.5500 mm, 8.2450 mm): Pad B4 [USB_VBUS] of J9 on F.Cu
     @(164.9250 mm, 19.7000 mm): Pad 1 [USB_VBUS] of C9 on F.Cu
 [unconnected_items]: Missing connection between items
     Local override; error
     @(171.4500 mm, 8.2450 mm): Pad A4 [USB_VBUS] of J9 on F.Cu
-    @(166.5500 mm, 8.2450 mm): Pad A9 [USB_VBUS] of J9 on F.Cu
+    @(166.5500 mm, 8.2450 mm): Pad B4 [USB_VBUS] of J9 on F.Cu
 [unconnected_items]: Missing connection between items
     Local override; error
     @(172.1375 mm, 22.0000 mm): Pad 5 [USB_VBUS] of U3 on F.Cu

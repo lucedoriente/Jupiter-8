@@ -120,17 +120,40 @@ def build_rack_voicecard():
     pro_src.setdefault("board", {}).setdefault("design_settings", {}).setdefault("rules", {})["min_copper_edge_clearance"] = 0.35
     ns = pro_src.setdefault("net_settings", {})
     cls = ns.setdefault("classes", [])
-    if not any(c.get("name") == "POWER_2A" for c in cls):
+    p2a = next((c for c in cls if c.get("name") == "POWER_2A"), None)
+    if p2a is None:
         cls.append({
             "bus_width": 12, "clearance": 0.15, "diff_pair_gap": 0.25, "diff_pair_via_gap": 0.25, "diff_pair_width": 0.2,
             "line_style": 0, "microvia_diameter": 0.3, "microvia_drill": 0.1, "name": "POWER_2A",
             "pcb_color": "rgba(0, 0, 0, 0.000)", "priority": 2, "schematic_color": "rgba(0, 0, 0, 0.000)",
-            "track_width": 0.35, "via_diameter": 0.65, "via_drill": 0.3, "wire_width": 6,
+            "track_width": 0.81, "via_diameter": 0.50, "via_drill": 0.30, "wire_width": 6,
         })
+    else:
+        p2a["clearance"] = 0.15
+        p2a["track_width"] = 0.81
+        p2a["via_diameter"] = 0.50
+        p2a["via_drill"] = 0.30
+    pana = next((c for c in cls if c.get("name") == "POWER_ANA"), None)
+    if pana is None:
+        cls.append({
+            "bus_width": 12, "clearance": 0.15, "diff_pair_gap": 0.25, "diff_pair_via_gap": 0.25, "diff_pair_width": 0.2,
+            "line_style": 0, "microvia_diameter": 0.3, "microvia_drill": 0.1, "name": "POWER_ANA",
+            "pcb_color": "rgba(0, 0, 0, 0.000)", "priority": 3, "schematic_color": "rgba(0, 0, 0, 0.000)",
+            "track_width": 0.42, "via_diameter": 0.50, "via_drill": 0.30, "wire_width": 6,
+        })
+    else:
+        pana["clearance"] = 0.15
+        pana["track_width"] = 0.42
+        pana["via_diameter"] = 0.50
+        pana["via_drill"] = 0.30
     assigns = ns.get("netclass_assignments") or {}
     ns["netclass_assignments"] = assigns
-    for pn in ("+15V_IN", "-15V_IN", "+15V_ANA", "-15V_ANA", "+3V3_DIG_IN", "+3V3_DIG"):
+    assigns.pop("+3V3_DIG_IN", None)
+    assigns.pop("+3V3_DIG", None)
+    for pn in ("+15V_IN", "-15V_IN"):
         assigns[pn] = ["POWER_2A"]
+    for pn in ("+15V_ANA", "-15V_ANA"):
+        assigns[pn] = ["POWER_ANA"]
     with open(os.path.join(vc_dir, "JP8_Rack_VoiceCard.kicad_pro"), "w", encoding="utf-8") as f:
         json.dump(pro_src, f, indent=2)
 
@@ -198,7 +221,85 @@ def build_rack_voicecard():
                 '(global_label "AGND" (shape bidirectional) (at 518.16 323.85 180) (effects (font (size 1.016 1.016)) (justify right)) (uuid "bba09e17-ce6b-42f6-a60e-4517cf033c1a"))',
             )
 
+        elif dst_fn == "04_vcf_as3109.kicad_sch":
+            # [P0-2] Fix AS3109 resonance OTA (U15A) feedback polarity: non-inv -> inverting (U15.3=AGND, U15.4=VCF_O4_ATT)
+            txt = txt.replace(
+                '(global_label "VCF_O4_ATT" (shape bidirectional) (at 111.76 219.71 180) (effects (font (size 1.016 1.016)) (justify right)) (uuid "1e7a0373-c08b-436d-a860-f12d0f01d82e"))',
+                '(global_label "AGND" (shape bidirectional) (at 111.76 219.71 180) (effects (font (size 1.016 1.016)) (justify right)) (uuid "1e7a0373-c08b-436d-a860-f12d0f01d82e"))',
+            )
+            txt = txt.replace(
+                '(global_label "AGND" (shape bidirectional) (at 111.76 222.25 180) (effects (font (size 1.016 1.016)) (justify right)) (uuid "60172287-4945-4a17-89b7-ee3cfda5fd01"))',
+                '(global_label "VCF_O4_ATT" (shape bidirectional) (at 111.76 222.25 180) (effects (font (size 1.016 1.016)) (justify right)) (uuid "60172287-4945-4a17-89b7-ee3cfda5fd01"))',
+            )
+            # [P0-3] Isolate U13.9 (VC) onto VCF_VC driven by U29D inverting summer + 49.9k / 1k (+3300ppm) tempco divider
+            txt = txt.replace(
+                '(global_label "VCF_CV_SUM" (shape bidirectional) (at 121.92 92.71 180) (effects (font (size 1.016 1.016)) (justify right)) (uuid "ebdf4716-6aa5-4472-a457-2ef0b49c615d"))',
+                '(global_label "VCF_VC" (shape bidirectional) (at 121.92 92.71 180) (effects (font (size 1.016 1.016)) (justify right)) (uuid "ebdf4716-6aa5-4472-a457-2ef0b49c615d"))',
+            )
+            r_tempco_sym = (
+                '    (symbol "JP8_Voice:R_Tempco"\n'
+                '      (pin_numbers (hide yes))\n'
+                '      (pin_names (offset 0.508) (hide yes))\n'
+                '      (exclude_from_sim no)\n'
+                '      (in_bom yes)\n'
+                '      (on_board yes)\n'
+                '      (property "Reference" "RT" (at 0 2.794 0) (effects (font (size 1.016 1.016))))\n'
+                '      (property "Value" "R_Tempco" (at 0 -2.794 0) (effects (font (size 1.016 1.016))))\n'
+                '      (property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal" (at 0 0 0) (effects (font (size 1.016 1.016)) (hide yes)))\n'
+                '      (property "Datasheet" "~" (at 0 0 0) (effects (font (size 1.016 1.016)) (hide yes)))\n'
+                '      (property "Description" "Tempco 1k +3300ppm/C THT" (at 0 0 0) (effects (font (size 1.016 1.016)) (hide yes)))\n'
+                '      (symbol "R_Tempco_0_1"\n'
+                '        (rectangle (start -2.54 1.27) (end 2.54 -1.27) (stroke (width 0.254) (type default)) (fill (type none)))\n'
+                '      )\n'
+                '      (symbol "R_Tempco_1_1"\n'
+                '        (pin passive line (at -5.08 0 0) (length 2.54) (name "~" (effects (font (size 1.016 1.016)))) (number "1" (effects (font (size 1.016 1.016)))))\n'
+                '        (pin passive line (at 5.08 0 180) (length 2.54) (name "~" (effects (font (size 1.016 1.016)))) (number "2" (effects (font (size 1.016 1.016)))))\n'
+                '      )\n'
+                '    )\n'
+            )
+            txt = txt.replace('    (symbol "JP8_Voice:RV_Trim"', r_tempco_sym + '    (symbol "JP8_Voice:RV_Trim"', 1)
+            pm4 = re.search(r'\(path "([^"]+)" \(reference "R41"\)', txt)
+            sh4_hier = pm4.group(1)
+            sh4_self = "/4a513dfd-e322-49a4-b532-8daf8419269c"
+            def add_passive_04(lib, ref, val, fp_nm, x, y, n1, n2):
+                u1 = uid()
+                return (
+                    f'  (symbol (lib_id "JP8_Voice:{lib}") (at {x:.2f} {y:.2f} 0) (unit 1)\n'
+                    f'    (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)\n'
+                    f'    (uuid "{u1}")\n'
+                    f'    (property "Reference" "{ref}" (at {x-2.54:.2f} {y-2.54:.2f} 0) (effects (font (size 1.143 1.143)) (justify left)))\n'
+                    f'    (property "Value" "{val}" (at {x-2.54:.2f} {y+2.54:.2f} 0) (effects (font (size 1.016 1.016)) (justify left)))\n'
+                    f'    (property "Footprint" "{fp_nm}" (at {x:.2f} {y:.2f} 0) (effects (font (size 1.016 1.016)) (hide yes)))\n'
+                    f'    (property "Datasheet" "~" (at {x:.2f} {y:.2f} 0) (effects (font (size 1.016 1.016)) (hide yes)))\n'
+                    f'    (instances (project "JP8_Rack_VoiceCard"\n'
+                    f'      (path "{sh4_hier}" (reference "{ref}") (unit 1))\n'
+                    f'      (path "{sh4_self}" (reference "{ref}") (unit 1))\n'
+                    f'    ))\n'
+                    f'  )\n'
+                    f'  (wire (pts (xy {x-5.08:.2f} {y:.2f}) (xy {x-10.16:.2f} {y:.2f})) (stroke (width 0) (type default)) (uuid "{uid()}"))\n'
+                    f'  (global_label "{n1}" (shape bidirectional) (at {x-10.16:.2f} {y:.2f} 180) (effects (font (size 1.016 1.016)) (justify right)) (uuid "{uid()}"))\n'
+                    f'  (wire (pts (xy {x+5.08:.2f} {y:.2f}) (xy {x+10.16:.2f} {y:.2f})) (stroke (width 0) (type default)) (uuid "{uid()}"))\n'
+                    f'  (global_label "{n2}" (shape bidirectional) (at {x+10.16:.2f} {y:.2f} 0) (effects (font (size 1.016 1.016)) (justify left)) (uuid "{uid()}"))\n'
+                )
+            extra4 = "".join([
+                add_passive_04("R_0603", "R_VCF_FB", "100k_1%", "Resistor_SMD:R_0603_1608Metric", 379.73, 90.17, "VCF_CV_SUM", "VCF_CV_INV"),
+                add_passive_04("C_0603", "C_VCF_FB", "100pF_C0G", "Capacitor_SMD:C_0603_1608Metric", 379.73, 106.68, "VCF_CV_SUM", "VCF_CV_INV"),
+                add_passive_04("R_0603", "R_VCF_DIV", "49.9k_0.1%", "Resistor_SMD:R_0603_1608Metric", 379.73, 123.19, "VCF_CV_INV", "VCF_VC"),
+                add_passive_04("R_Tempco", "RT3", "1k_+3300ppm", "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal", 379.73, 139.70, "VCF_VC", "AGND"),
+            ])
+            ins_idx = txt.rfind("  (sheet_instances")
+            txt = txt[:ins_idx] + extra4 + txt[ins_idx:]
+
         elif dst_fn == "06_env_dual_as3310.kicad_sch":
+            # [P0-3] Repurpose spare U29D (Pin 12=AGND) as inverting VCF CV summing stage (Pin 13=VCF_CV_SUM, Pin 14=VCF_CV_INV)
+            txt = txt.replace(
+                '(global_label "U29D_FB" (shape bidirectional) (at 259.08 85.09 180) (effects (font (size 1.016 1.016)) (justify right)) (uuid "9b354197-d08e-4b02-83cd-9327ad290c24"))',
+                '(global_label "VCF_CV_SUM" (shape bidirectional) (at 259.08 85.09 180) (effects (font (size 1.016 1.016)) (justify right)) (uuid "9b354197-d08e-4b02-83cd-9327ad290c24"))',
+            )
+            txt = txt.replace(
+                '(global_label "U29D_FB" (shape bidirectional) (at 292.10 77.47 0) (effects (font (size 1.016 1.016)) (justify left)) (uuid "01d8fef5-9538-47f1-9f57-627d0dce6c13"))',
+                '(global_label "VCF_CV_INV" (shape bidirectional) (at 292.10 77.47 0) (effects (font (size 1.016 1.016)) (justify left)) (uuid "01d8fef5-9538-47f1-9f57-627d0dce6c13"))',
+            )
             # CRITICAL FIX: R51 & R57 (24k_1% >= 24k min) must connect Pin 10 I_IN to ENV1_RAW / ENV2_OUT (Pin 2) — NOT AGND!
             # Fix P0 #8: AC-couple AS3310 Pin 5 TRIG via 2.2nF C0G + 10k pulldown to AGND
             txt = txt.replace(
@@ -307,6 +408,18 @@ def build_rack_voicecard():
     nc.SetClearance(mm(0.15))
     nc.SetViaDiameter(mm(0.50))
     nc.SetViaDrill(mm(0.30))
+    nc_p = pcbnew.NETCLASS("POWER_2A")
+    nc_p.SetTrackWidth(mm(0.81))
+    nc_p.SetClearance(mm(0.15))
+    nc_p.SetViaDiameter(mm(0.50))
+    nc_p.SetViaDrill(mm(0.30))
+    ds.m_NetSettings.SetNetclass("POWER_2A", nc_p)
+    nc_ana = pcbnew.NETCLASS("POWER_ANA")
+    nc_ana.SetTrackWidth(mm(0.42))
+    nc_ana.SetClearance(mm(0.15))
+    nc_ana.SetViaDiameter(mm(0.50))
+    nc_ana.SetViaDrill(mm(0.30))
+    ds.m_NetSettings.SetNetclass("POWER_ANA", nc_ana)
 
     # Closed Edge.Cuts polygon with 82.80mm EDAC 345 tongue (63.60..146.40), 10.20mm deep shoulder relief (Y=51.80 across 58.50..152.00 > 90.42mm EDAC body) & 4x4mm keying notch (59.60..63.60, 47.80..51.80)
     pts = [
@@ -369,10 +482,16 @@ def build_rack_voicecard():
     add_silk_text("ANALOG +/-15V & AUDIO", 136.0, 51.6, 0.75, False, layer=pcbnew.B_SilkS)
 
     net_objs = {}
+    vc_hv_in = {"+15V_IN", "-15V_IN"}
+    vc_hv_ana = {"+15V_ANA", "-15V_ANA"}
     for nm in sorted(nets_map.keys()):
         ni = pcbnew.NETINFO_ITEM(board, nm)
         board.Add(ni)
         net_objs[nm] = ni
+        if nm in vc_hv_in:
+            ds.m_NetSettings.SetNetclassPatternAssignment(nm, "POWER_2A")
+        elif nm in vc_hv_ana:
+            ds.m_NetSettings.SetNetclassPatternAssignment(nm, "POWER_ANA")
 
     # Zoned Placement Map across 210 x 54 mm body (J1 centered on 84x8mm tongue at 105.0, 58.5)
     POS = {
@@ -432,6 +551,7 @@ def build_rack_voicecard():
         "C24": (136.0, 25.5, 0.0),    # 470pF WIMA 3
         "C25": (136.0, 30.5, 0.0),    # 470pF WIMA 4
         "U13": (150.0, 18.0, 0.0),    # AS3109 DIP-16 Socket (X=144.7..155.3, Y=7.6..28.4)
+        "RT3": (150.0, 31.7, 0.0),    # VCF Tempco 1k +3300ppm directly below U13 (Y=30.3..33.1)
         "U14": (162.5, 10.5, 0.0),    # MAX333A VCF Slope/Env/Mute
         "U15": (162.5, 22.5, 0.0),    # LM13700M #3
         "U27": (138.0, 39.5, 0.0),    # TL072 U15 I_ABC
@@ -821,7 +941,7 @@ def build_rack_backplane_a2(bank="A"):
     b.place("C_0603", "C10", "100nF", 790, 500, {"1": "+3V3_DIG", "2": "DGND"}, anchor=pos_w["anc"])
 
     for idx_t, tn in enumerate(["+15V_A", "-15V_A", "AGND", "+5V_DIG", "+3V3_DIG", "DGND"]):
-        b.place("TP_1P", f"TP{idx_t+1}", f"TP_{tn}", 680 + (idx_t % 3) * 45, 490 + (idx_t // 3) * 28, {"1": tn}, anchor=pos_w["anc"])
+        b.place("TP_1P", f"TP{idx_t+1}", f"TP_{tn}", 660 + (idx_t % 3) * 55, 555 + (idx_t // 3) * 28, {"1": tn}, anchor=pos_w["anc"])
 
     b.custom_zones = [
         ("AGND",     pcbnew.In1_Cu, 0.6,   0.6, 205.4,  73.0),

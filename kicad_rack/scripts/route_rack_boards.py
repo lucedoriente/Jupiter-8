@@ -25,18 +25,18 @@ BOARDS = [
     ("JP8_Rack_1U_Front",    12, 0.30, 0.60, 0.20, (),                      None),
     ("JP8_Rack_Panel_MCU",   32, 0.15, 0.45, 0.15, (),                      ()),
     ("JP8_Rack_PSU_Dist",    18, 0.35, 2.00, 0.25, (),                      ()),
-    ("JP8_Rack_Voice_Reg",   22, 0.30, 1.50, 0.20, (),                      ()),
-    ("JP8_Rack_Logic_Audio", 20, 0.15, 0.60, 0.15, ("In1.Cu", "In2.Cu"),    ("In1.Cu",)),
-    ("JP8_Rack_Logic_CPU",   25, 0.15, 0.60, 0.15, ("In1.Cu", "In2.Cu"),    ("In1.Cu",)),
-    ("JP8_Rack_Logic_IO",    25, 0.15, 0.40, 0.15, ("In1.Cu", "In2.Cu"),    ("In1.Cu",)),
-    ("JP8_Rack_Voice_Sum",       22, 0.15, 0.40, 0.15, ("In1.Cu", "In2.Cu"),    ("In1.Cu",)),
-    ("JP8_Rack_Backplane_Bank_A",35, 0.15, 0.45, 0.15, ("In1.Cu",),             ("In1.Cu",)),
-    ("JP8_Rack_Backplane_Bank_B",35, 0.15, 0.45, 0.15, ("In1.Cu",),             ("In1.Cu",)),
-    ("JP8_Rack_Voice_Ctrl",      25, 0.15, 0.40, 0.15, ("In1.Cu",),             ("In1.Cu",)),
-    ("JP8_Rack_Voice_CV_Lower",  25, 0.15, 0.40, 0.15, ("In1.Cu",),             ("In1.Cu",)),
-    ("JP8_Rack_VoiceCard",   18, 0.15, 0.35, 0.15, ("In1.Cu",),             ("In1.Cu",)),
-    ("JP8_Rack_Panel_Left",  28, 0.15, 0.80, 0.15, (),                      ()),
-    ("JP8_Rack_Panel_Right", 20, 0.15, 0.80, 0.15, (),                      ()),
+    ("JP8_Rack_Voice_Reg",   22, 0.30, 1.85, 0.20, (),                      ()),
+    ("JP8_Rack_Logic_Audio", 20, 0.15, 0.85, 0.15, ("In1.Cu", "In2.Cu"),    ("In1.Cu",)),
+    ("JP8_Rack_Logic_CPU",   25, 0.15, 0.45, 0.15, ("In1.Cu", "In2.Cu"),    ("In1.Cu",)),
+    ("JP8_Rack_Logic_IO",    25, 0.15, 0.45, 0.15, ("In1.Cu", "In2.Cu"),    ("In1.Cu",)),
+    ("JP8_Rack_Voice_Sum",       22, 0.15, 0.85, 0.15, ("In1.Cu", "In2.Cu"),    ("In1.Cu",)),
+    ("JP8_Rack_Backplane_Bank_A",35, 0.15, 0.81, 0.15, ("In1.Cu",),              ("In1.Cu",)),
+    ("JP8_Rack_Backplane_Bank_B",35, 0.15, 0.81, 0.15, ("In1.Cu",),              ("In1.Cu",)),
+    ("JP8_Rack_Voice_Ctrl",      35, 0.15, 0.81, 0.15, ("In1.Cu",),              ("In1.Cu",)),
+    ("JP8_Rack_Voice_CV_Lower",  35, 0.15, 0.81, 0.15, ("In1.Cu",),              ("In1.Cu",)),
+    ("JP8_Rack_VoiceCard",   18, 0.15, 0.81, 0.15, ("In1.Cu",),              ("In1.Cu",)),
+    ("JP8_Rack_Panel_Left",  28, 0.15, 0.45, 0.15, (),                      ()),
+    ("JP8_Rack_Panel_Right", 20, 0.15, 0.45, 0.15, (),                      ()),
 ]
 
 
@@ -179,6 +179,14 @@ def lock_dsn_plane_layers(dsn_path, plane_layers, min_track_mm, pwr_track_mm, pw
         ko_block = "\n".join(ko_lines) + "\n    "
         txt = re.sub(r"(\(via\s+\")", lambda _m, _kb=ko_block: _kb + _m.group(1), txt, count=1)
 
+    if pwr_clr_mm < 0.19 and pwr_track_mm >= 0.79:
+        txt = re.sub(
+            r"(\(class\s+POWER_2A\b.*?\(clearance\s+)\d+(\))",
+            r"\g<1>185\g<2>",
+            txt,
+            flags=re.S,
+        )
+
     with open(dsn_path, "w", encoding="utf-8") as f:
         f.write(txt)
 
@@ -247,19 +255,90 @@ def update_project_netclasses(pro_path, min_track_mm, pwr_track_mm, pwr_clr_mm, 
         data = json.load(f)
     ns = data.setdefault("net_settings", {})
     classes = ns.setdefault("classes", [])
+    via_1oz = 0.50 if pwr_clr_mm < 0.19 else 0.55
     for cl in classes:
         if cl.get("name") == "Default":
             cl["track_width"] = float(min_track_mm)
             cl["clearance"] = float(min_clr_mm)
-            cl["via_diameter"] = 0.55
+            cl["via_diameter"] = via_1oz
+            cl["via_drill"] = 0.3
+        elif cl.get("name") == "POWER_5V":
+            cl["track_width"] = float(max(0.45, min_track_mm))
+            cl["clearance"] = float(min_clr_mm)
+            cl["via_diameter"] = via_1oz
+            cl["via_drill"] = 0.3
+        elif cl.get("name") == "POWER_ANA":
+            cl["track_width"] = 0.42
+            cl["clearance"] = float(min_clr_mm)
+            cl["via_diameter"] = via_1oz
             cl["via_drill"] = 0.3
         elif cl.get("name") == "POWER_2A":
             cl["track_width"] = float(pwr_track_mm)
             cl["clearance"] = float(pwr_clr_mm)
-            cl["via_diameter"] = 0.55 if pwr_clr_mm < 0.19 else 0.8
+            cl["via_diameter"] = 0.50 if pwr_clr_mm < 0.19 else 0.8
             cl["via_drill"] = 0.3 if pwr_clr_mm < 0.19 else 0.4
+    if os.path.basename(pro_path).startswith(("JP8_Rack_Backplane_Bank_A", "JP8_Rack_Backplane_Bank_B")):
+        if not any(c.get("name") == "POWER_5V" for c in classes):
+            classes.append({
+                "bus_width": 12, "clearance": float(min_clr_mm), "diff_pair_gap": 0.25, "diff_pair_via_gap": 0.25,
+                "diff_pair_width": 0.2, "line_style": 0, "microvia_diameter": 0.3, "microvia_drill": 0.1,
+                "name": "POWER_5V", "pcb_color": "rgba(0, 0, 0, 0.000)", "priority": 3,
+                "schematic_color": "rgba(0, 0, 0, 0.000)", "track_width": 0.45,
+                "via_diameter": via_1oz, "via_drill": 0.3, "wire_width": 6,
+            })
+        assigns = ns.setdefault("netclass_assignments", {})
+        assigns["+3V3_DIG"] = ["POWER_5V"]
+        pats = ns.setdefault("netclass_patterns", [])
+        pats = [it for it in pats if it.get("pattern") != "+3V3_DIG"]
+        pats.append({"netclass": "POWER_5V", "pattern": "+3V3_DIG"})
+        ns["netclass_patterns"] = pats
     with open(pro_path, "w", encoding="utf-8") as f:
         json.dump(data, f, indent=2)
+
+
+def add_hv_smd_fanout_vias(board):
+    """Pre-place short 0.30 mm inward fanout stubs + 0.50/0.30 mm vias on SOIC ±15V pins."""
+    import pcbnew
+    hv_nets = {"+15V_A", "-15V_A", "+15V_ANA", "-15V_ANA", "+15V_IN", "-15V_IN"}
+    for fp in board.GetFootprints():
+        if "SOIC-" not in fp.GetFPIDAsString():
+            continue
+        pads = list(fp.Pads())
+        if not pads:
+            continue
+        cx = sum(pcbnew.ToMM(pd.GetPosition().x) for pd in pads) / len(pads)
+        cy = sum(pcbnew.ToMM(pd.GetPosition().y) for pd in pads) / len(pads)
+        rot = round(fp.GetOrientationDegrees()) % 180
+        cu_layer = pcbnew.B_Cu if fp.IsFlipped() else pcbnew.F_Cu
+        for pd in pads:
+            if pd.GetAttribute() != pcbnew.PAD_ATTRIB_SMD or pd.GetNetname() not in hv_nets:
+                continue
+            px = pcbnew.ToMM(pd.GetPosition().x)
+            py = pcbnew.ToMM(pd.GetPosition().y)
+            dx, dy = cx - px, cy - py
+            if rot in (0, 180):
+                vx = px + (1.55 if dx > 0 else -1.55)
+                vy = py
+            else:
+                vx = px
+                vy = py + (1.55 if dy > 0 else -1.55)
+            tr = pcbnew.PCB_TRACK(board)
+            tr.SetLayer(cu_layer)
+            tr.SetStart(pcbnew.VECTOR2I(pcbnew.FromMM(px), pcbnew.FromMM(py)))
+            tr.SetEnd(pcbnew.VECTOR2I(pcbnew.FromMM(vx), pcbnew.FromMM(vy)))
+            tr.SetWidth(pcbnew.FromMM(0.30))
+            tr.SetNet(pd.GetNet())
+            tr.SetLocked(True)
+            board.Add(tr)
+
+            via = pcbnew.PCB_VIA(board)
+            via.SetViaType(pcbnew.VIATYPE_THROUGH)
+            via.SetPosition(pcbnew.VECTOR2I(pcbnew.FromMM(vx), pcbnew.FromMM(vy)))
+            via.SetWidth(pcbnew.FromMM(0.50))
+            via.SetDrill(pcbnew.FromMM(0.30))
+            via.SetNet(pd.GetNet())
+            via.SetLocked(True)
+            board.Add(via)
 
 
 def worker_export_dsn(root_dir, proj, plane_layers, min_track_mm, pwr_track_mm, pwr_clr_mm, compact=False):
@@ -283,10 +362,11 @@ def worker_export_dsn(root_dir, proj, plane_layers, min_track_mm, pwr_track_mm, 
     min_clr_mm = 0.20 if proj in ("JP8_Rack_PSU_Dist", "JP8_Rack_Voice_Reg") else 0.15
     update_project_netclasses(pro_path, min_track_mm, pwr_track_mm, pwr_clr_mm, min_clr_mm)
 
+    via_1oz = 0.50 if pwr_clr_mm < 0.19 else 0.55
     board = pcbnew.LoadBoard(pcb_path)
     ds = board.GetDesignSettings()
     ds.m_MinClearance = pcbnew.FromMM(min_clr_mm)
-    ds.m_ViasMinSize = pcbnew.FromMM(0.55)
+    ds.m_ViasMinSize = pcbnew.FromMM(0.50)
     ds.m_ViasMinDrill = pcbnew.FromMM(0.30)
     ds.m_ViasMinAnnularWidth = pcbnew.FromMM(0.10)
     try:
@@ -294,8 +374,22 @@ def worker_export_dsn(root_dir, proj, plane_layers, min_track_mm, pwr_track_mm, 
         if nc_def:
             nc_def.SetTrackWidth(pcbnew.FromMM(min_track_mm))
             nc_def.SetClearance(pcbnew.FromMM(min_clr_mm))
-            nc_def.SetViaDiameter(pcbnew.FromMM(0.55))
+            nc_def.SetViaDiameter(pcbnew.FromMM(via_1oz))
             nc_def.SetViaDrill(pcbnew.FromMM(0.30))
+    except Exception:
+        pass
+    try:
+        nc_5v = ds.m_NetSettings.GetNetclass("POWER_5V")
+        if not nc_5v and proj in ("JP8_Rack_Backplane_Bank_A", "JP8_Rack_Backplane_Bank_B"):
+            nc_5v = pcbnew.NETCLASS("POWER_5V")
+        if nc_5v:
+            nc_5v.SetTrackWidth(pcbnew.FromMM(max(0.45, min_track_mm)))
+            nc_5v.SetClearance(pcbnew.FromMM(min_clr_mm))
+            nc_5v.SetViaDiameter(pcbnew.FromMM(via_1oz))
+            nc_5v.SetViaDrill(pcbnew.FromMM(0.30))
+            ds.m_NetSettings.SetNetclass("POWER_5V", nc_5v)
+        if proj in ("JP8_Rack_Backplane_Bank_A", "JP8_Rack_Backplane_Bank_B"):
+            ds.m_NetSettings.SetNetclassPatternAssignment("+3V3_DIG", "POWER_5V")
     except Exception:
         pass
     try:
@@ -303,10 +397,29 @@ def worker_export_dsn(root_dir, proj, plane_layers, min_track_mm, pwr_track_mm, 
         if nc_pwr:
             nc_pwr.SetTrackWidth(pcbnew.FromMM(pwr_track_mm))
             nc_pwr.SetClearance(pcbnew.FromMM(pwr_clr_mm))
-            nc_pwr.SetViaDiameter(pcbnew.FromMM(0.55 if pwr_clr_mm < 0.19 else 0.80))
+            nc_pwr.SetViaDiameter(pcbnew.FromMM(0.50 if pwr_clr_mm < 0.19 else 0.80))
             nc_pwr.SetViaDrill(pcbnew.FromMM(0.30 if pwr_clr_mm < 0.19 else 0.40))
     except Exception:
         pass
+    try:
+        nc_ana = ds.m_NetSettings.GetNetclass("POWER_ANA")
+        if not nc_ana and proj == "JP8_Rack_VoiceCard":
+            nc_ana = pcbnew.NETCLASS("POWER_ANA")
+        if nc_ana:
+            nc_ana.SetTrackWidth(pcbnew.FromMM(0.42))
+            nc_ana.SetClearance(pcbnew.FromMM(min_clr_mm))
+            nc_ana.SetViaDiameter(pcbnew.FromMM(via_1oz))
+            nc_ana.SetViaDrill(pcbnew.FromMM(0.30))
+            ds.m_NetSettings.SetNetclass("POWER_ANA", nc_ana)
+        if proj == "JP8_Rack_VoiceCard":
+            for an in ("+15V_ANA", "-15V_ANA"):
+                ds.m_NetSettings.SetNetclassPatternAssignment(an, "POWER_ANA")
+            for hn in ("+15V_IN", "-15V_IN"):
+                ds.m_NetSettings.SetNetclassPatternAssignment(hn, "POWER_2A")
+    except Exception:
+        pass
+    if proj != "JP8_Rack_VoiceCard" and board.GetCopperLayerCount() >= 4 and pwr_clr_mm < 0.19 and pwr_track_mm >= 0.79:
+        add_hv_smd_fanout_vias(board)
     pcbnew.SaveBoard(pcb_path, board)
 
     with open(pcb_path, "r", encoding="utf-8") as f:
@@ -340,6 +453,27 @@ def worker_import_ses(root_dir, proj, min_track_mm, plane_layers, full_bcu=False
     board = pcbnew.LoadBoard(pcb_path)
     if not pcbnew.ImportSpecctraSES(board, ses_path):
         raise RuntimeError(f"ImportSpecctraSES failed for {proj}")
+
+    seen_tracks = set()
+    seen_vias = set()
+    for tr in list(board.GetTracks()):
+        if isinstance(tr, pcbnew.PCB_VIA):
+            key = (tr.GetNetname(), round(pcbnew.ToMM(tr.GetPosition().x), 3), round(pcbnew.ToMM(tr.GetPosition().y), 3))
+            if key in seen_vias:
+                board.Delete(tr)
+            else:
+                seen_vias.add(key)
+        else:
+            s, e = tr.GetStart(), tr.GetEnd()
+            p1 = (round(pcbnew.ToMM(s.x), 3), round(pcbnew.ToMM(s.y), 3))
+            p2 = (round(pcbnew.ToMM(e.x), 3), round(pcbnew.ToMM(e.y), 3))
+            if p2 < p1:
+                p1, p2 = p2, p1
+            key = (tr.GetLayer(), tr.GetNetname(), p1, p2)
+            if key in seen_tracks:
+                board.Delete(tr)
+            else:
+                seen_tracks.add(key)
 
     eb = board.GetBoardEdgesBoundingBox()
     w_mm = pcbnew.ToMM(eb.GetWidth())

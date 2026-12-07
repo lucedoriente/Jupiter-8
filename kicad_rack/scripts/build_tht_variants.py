@@ -497,9 +497,7 @@ def copy_shared_boards():
         dst = os.path.join(THT_ROOT, bn)
         if not os.path.isdir(src):
             raise RuntimeError(f"Missing SMD source board: {src}")
-        if os.path.isdir(dst):
-            shutil.rmtree(dst)
-        shutil.copytree(src, dst)
+        shutil.copytree(src, dst, dirs_exist_ok=True)
         print(f"[COPY] {bn} -> kicad_rack/THT/{bn}")
 
 

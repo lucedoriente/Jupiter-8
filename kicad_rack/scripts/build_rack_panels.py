@@ -191,7 +191,7 @@ def build_rack_panel(proj_name, subtitle, panel_side, sliders, pots, rotaries, s
             }, (dx, dy, 90.0))
 
     # J1 16-pin IDC header on B.Cu (-Z rear-facing to Panel_MCU, clear of 7U front panel)
-    b.place("HDR_2x08", "J1", f"TO_PANEL_MCU_{panel_side}", 720, 120, {
+    b.place("HDR_2x08", "J1", f"TO_PANEL_MCU_{panel_side}", 880, 120, {
         "1":"PAN_SPI_SCK","2":"PAN_SPI_MOSI","3":miso_net,"4":adc_net,
         "5":"+5V_DIG","6":"DGND","7":"+3V3_DIG","8":"PAN_DISP_CS_N" if panel_side == "R" else "DGND",
         "9":"MUX_S0","10":"MUX_S1","11":"MUX_S2","12":"MUX_S3",
