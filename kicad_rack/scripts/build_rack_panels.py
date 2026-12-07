@@ -182,6 +182,8 @@ def build_rack_panel(proj_name, subtitle, panel_side, sliders, pots, rotaries, s
         b.place("R_0603", f"R{r_i}", "22k_ISET", 540, 445, {"1":"MAX_ISET","2":"+5V_DIG"}, anchor=(46.0, 226.0)); r_i += 1
         b.place("C_0805", f"C{c_i}", "10uF", 600, 445, {"1":"+5V_DIG","2":"DGND"}, anchor=(46.0, 226.0)); c_i += 1
         b.place("C_0603", f"C{c_i}", "100nF", 650, 445, {"1":"+5V_DIG","2":"DGND"}, anchor=(46.0, 226.0)); c_i += 1
+        b.place("C_0603", f"C{c_i}", "100nF", 540, 465, {"1":"+5V_DIG","2":"DGND"}, anchor=(24.0, 226.0)); c_i += 1
+        b.place("C_0603", f"C{c_i}", "100nF", 590, 465, {"1":"+3V3_DIG","2":"DGND"}, anchor=(24.0, 226.0)); c_i += 1
         for i_d, (dnm, dx, dy) in enumerate(displays):
             pfx = "DIG_U" if i_d == 0 else "DIG_L"
             b.place("DISP_DC04", f"DS{i_d+1}", dnm, 720 + i_d * 75, 385, {

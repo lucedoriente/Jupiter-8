@@ -283,7 +283,7 @@
         "microvia_drill": 0.1,
         "name": "POWER_ANA",
         "pcb_color": "rgba(0, 0, 0, 0.000)",
-        "priority": 3,
+        "priority": -1,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
         "track_width": 0.36,
         "via_diameter": 0.5,

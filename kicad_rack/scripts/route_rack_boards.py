@@ -23,20 +23,20 @@ FR_JAR = r"C:\Users\aless\OneDrive\Documenti\KiCad\9.0\3rdparty\plugins\app_free
 # (board_name, max_passes, min_track_mm, pwr_track_mm, pwr_clr_mm, primary_planes, fallback_planes)
 BOARDS = [
     ("JP8_Rack_1U_Front",    12, 0.30, 0.60, 0.20, (),                      None),
-    ("JP8_Rack_Panel_MCU",   32, 0.15, 0.45, 0.15, (),                      ()),
+    ("JP8_Rack_Panel_MCU",   32, 0.15, 0.55, 0.15, (),                      ()),
     ("JP8_Rack_PSU_Dist",    18, 0.35, 2.00, 0.25, (),                      ()),
     ("JP8_Rack_Voice_Reg",   22, 0.30, 1.85, 0.20, (),                      ()),
-    ("JP8_Rack_Logic_Audio", 20, 0.15, 0.85, 0.15, ("In1.Cu", "In2.Cu"),    ("In1.Cu",)),
-    ("JP8_Rack_Logic_CPU",   25, 0.15, 0.45, 0.15, ("In1.Cu", "In2.Cu"),    ("In1.Cu",)),
-    ("JP8_Rack_Logic_IO",    25, 0.15, 0.45, 0.15, ("In1.Cu", "In2.Cu"),    ("In1.Cu",)),
+    ("JP8_Rack_Logic_Audio", 20, 0.15, 1.10, 0.15, ("In1.Cu", "In2.Cu"),    ("In1.Cu",)),
+    ("JP8_Rack_Logic_CPU",   25, 0.15, 0.55, 0.15, ("In1.Cu", "In2.Cu"),    ("In1.Cu",)),
+    ("JP8_Rack_Logic_IO",    25, 0.15, 0.55, 0.15, ("In1.Cu", "In2.Cu"),    ("In1.Cu",)),
     ("JP8_Rack_Voice_Sum",       22, 0.15, 0.85, 0.15, ("In1.Cu", "In2.Cu"),    ("In1.Cu",)),
-    ("JP8_Rack_Backplane_Bank_A",35, 0.15, 0.81, 0.15, ("In1.Cu",),              ("In1.Cu",)),
-    ("JP8_Rack_Backplane_Bank_B",35, 0.15, 0.81, 0.15, ("In1.Cu",),              ("In1.Cu",)),
+    ("JP8_Rack_Backplane_Bank_A",35, 0.15, 0.85, 0.15, ("In1.Cu",),              ("In1.Cu",)),
+    ("JP8_Rack_Backplane_Bank_B",35, 0.15, 0.85, 0.15, ("In1.Cu",),              ("In1.Cu",)),
     ("JP8_Rack_Voice_Ctrl",      35, 0.15, 0.81, 0.15, ("In1.Cu",),              ("In1.Cu",)),
     ("JP8_Rack_Voice_CV_Lower",  35, 0.15, 0.81, 0.15, ("In1.Cu",),              ("In1.Cu",)),
-    ("JP8_Rack_VoiceCard",   18, 0.15, 0.81, 0.15, ("In1.Cu",),              ("In1.Cu",)),
-    ("JP8_Rack_Panel_Left",  28, 0.15, 0.45, 0.15, (),                      ()),
-    ("JP8_Rack_Panel_Right", 20, 0.15, 0.45, 0.15, (),                      ()),
+    ("JP8_Rack_VoiceCard",   20, 0.15, 0.81, 0.15, ("In1.Cu",),              ("In1.Cu",)),
+    ("JP8_Rack_Panel_Left",  28, 0.15, 0.55, 0.15, (),                      ()),
+    ("JP8_Rack_Panel_Right", 20, 0.15, 0.55, 0.15, (),                      ()),
 ]
 
 
@@ -52,6 +52,7 @@ def force_headless_freerouting():
         except Exception:
             cfg = {}
     cfg.setdefault("gui", {})["enabled"] = False
+    cfg.setdefault("router", {}).setdefault("optimizer", {})["max_passes"] = 2
     with open(fr_cfg, "w", encoding="utf-8") as f:
         json.dump(cfg, f, indent=2)
 
@@ -125,8 +126,8 @@ def lock_dsn_plane_layers(dsn_path, plane_layers, min_track_mm, pwr_track_mm, pw
     with open(dsn_path, "r", encoding="utf-8") as f:
         txt = f.read()
 
-    clr_guard = "182" if compact else "172"
-    w_guard = "168" if compact else "200"
+    clr_guard = "165" if compact else "172"
+    w_guard = "165" if compact else "200"
     # Replace tiny default smd_smd clearance (37.5 um) with DRC-safe guardband
     txt = re.sub(r"\(clearance\s+37\.5\s+\(type\s+smd_smd\)\)", f"(clearance {clr_guard} (type smd_smd))", txt)
     txt = re.sub(r"\(clearance\s+150\)", f"(clearance {clr_guard})", txt)
@@ -263,12 +264,12 @@ def update_project_netclasses(pro_path, min_track_mm, pwr_track_mm, pwr_clr_mm, 
             cl["via_diameter"] = via_1oz
             cl["via_drill"] = 0.3
         elif cl.get("name") == "POWER_5V":
-            cl["track_width"] = float(max(0.45, min_track_mm))
+            cl["track_width"] = float(max(0.55, min_track_mm))
             cl["clearance"] = float(min_clr_mm)
             cl["via_diameter"] = via_1oz
             cl["via_drill"] = 0.3
         elif cl.get("name") == "POWER_ANA":
-            cl["track_width"] = 0.42
+            cl["track_width"] = 0.36
             cl["clearance"] = float(min_clr_mm)
             cl["via_diameter"] = via_1oz
             cl["via_drill"] = 0.3
@@ -283,7 +284,7 @@ def update_project_netclasses(pro_path, min_track_mm, pwr_track_mm, pwr_clr_mm, 
                 "bus_width": 12, "clearance": float(min_clr_mm), "diff_pair_gap": 0.25, "diff_pair_via_gap": 0.25,
                 "diff_pair_width": 0.2, "line_style": 0, "microvia_diameter": 0.3, "microvia_drill": 0.1,
                 "name": "POWER_5V", "pcb_color": "rgba(0, 0, 0, 0.000)", "priority": 3,
-                "schematic_color": "rgba(0, 0, 0, 0.000)", "track_width": 0.45,
+                "schematic_color": "rgba(0, 0, 0, 0.000)", "track_width": 0.55,
                 "via_diameter": via_1oz, "via_drill": 0.3, "wire_width": 6,
             })
         assigns = ns.setdefault("netclass_assignments", {})
@@ -296,12 +297,25 @@ def update_project_netclasses(pro_path, min_track_mm, pwr_track_mm, pwr_clr_mm, 
         json.dump(data, f, indent=2)
 
 
-def add_hv_smd_fanout_vias(board):
-    """Pre-place short 0.30 mm inward fanout stubs + 0.50/0.30 mm vias on SOIC ±15V pins."""
+def add_hv_smd_fanout_vias(board, ssop20_only=False):
+    """Pre-place short inward fanout stubs + 0.50/0.30 mm vias on SOIC/SSOP-20 ±15V pins."""
+    import math
     import pcbnew
     hv_nets = {"+15V_A", "-15V_A", "+15V_ANA", "-15V_ANA", "+15V_IN", "-15V_IN"}
+    existing_pts = []
+    for f0 in board.GetFootprints():
+        for pd0 in f0.Pads():
+            existing_pts.append((pcbnew.ToMM(pd0.GetPosition().x), pcbnew.ToMM(pd0.GetPosition().y)))
+    placed_vias = []
+
     for fp in board.GetFootprints():
-        if "SOIC-" not in fp.GetFPIDAsString():
+        fpid = fp.GetFPIDAsString()
+        is_soic = "SOIC-" in fpid
+        is_ssop20 = "SSOP-20" in fpid
+        if ssop20_only:
+            if not is_ssop20:
+                continue
+        elif not (is_soic or is_ssop20):
             continue
         pads = list(fp.Pads())
         if not pads:
@@ -310,6 +324,8 @@ def add_hv_smd_fanout_vias(board):
         cy = sum(pcbnew.ToMM(pd.GetPosition().y) for pd in pads) / len(pads)
         rot = round(fp.GetOrientationDegrees()) % 180
         cu_layer = pcbnew.B_Cu if fp.IsFlipped() else pcbnew.F_Cu
+        step_mm = 2.00 if (ssop20_only and is_ssop20) else (1.70 if is_ssop20 else 1.55)
+        stub_w = 0.25 if is_ssop20 else 0.30
         for pd in pads:
             if pd.GetAttribute() != pcbnew.PAD_ATTRIB_SMD or pd.GetNetname() not in hv_nets:
                 continue
@@ -317,16 +333,23 @@ def add_hv_smd_fanout_vias(board):
             py = pcbnew.ToMM(pd.GetPosition().y)
             dx, dy = cx - px, cy - py
             if rot in (0, 180):
-                vx = px + (1.55 if dx > 0 else -1.55)
+                vx = px + (step_mm if dx > 0 else -step_mm)
                 vy = py
             else:
                 vx = px
-                vy = py + (1.55 if dy > 0 else -1.55)
+                vy = py + (step_mm if dy > 0 else -step_mm)
+            # Ensure clearance to nearby pads and previously placed fanout vias
+            if any(math.hypot(vx - ex, vy - ey) < 0.72 for ex, ey in existing_pts):
+                continue
+            if any(math.hypot(vx - ox, vy - oy) < 0.68 for ox, oy in placed_vias):
+                continue
+            placed_vias.append((vx, vy))
+
             tr = pcbnew.PCB_TRACK(board)
             tr.SetLayer(cu_layer)
             tr.SetStart(pcbnew.VECTOR2I(pcbnew.FromMM(px), pcbnew.FromMM(py)))
             tr.SetEnd(pcbnew.VECTOR2I(pcbnew.FromMM(vx), pcbnew.FromMM(vy)))
-            tr.SetWidth(pcbnew.FromMM(0.30))
+            tr.SetWidth(pcbnew.FromMM(stub_w))
             tr.SetNet(pd.GetNet())
             tr.SetLocked(True)
             board.Add(tr)
@@ -383,7 +406,7 @@ def worker_export_dsn(root_dir, proj, plane_layers, min_track_mm, pwr_track_mm, 
         if not nc_5v and proj in ("JP8_Rack_Backplane_Bank_A", "JP8_Rack_Backplane_Bank_B"):
             nc_5v = pcbnew.NETCLASS("POWER_5V")
         if nc_5v:
-            nc_5v.SetTrackWidth(pcbnew.FromMM(max(0.45, min_track_mm)))
+            nc_5v.SetTrackWidth(pcbnew.FromMM(max(0.55, min_track_mm)))
             nc_5v.SetClearance(pcbnew.FromMM(min_clr_mm))
             nc_5v.SetViaDiameter(pcbnew.FromMM(via_1oz))
             nc_5v.SetViaDrill(pcbnew.FromMM(0.30))
@@ -406,7 +429,7 @@ def worker_export_dsn(root_dir, proj, plane_layers, min_track_mm, pwr_track_mm, 
         if not nc_ana and proj == "JP8_Rack_VoiceCard":
             nc_ana = pcbnew.NETCLASS("POWER_ANA")
         if nc_ana:
-            nc_ana.SetTrackWidth(pcbnew.FromMM(0.42))
+            nc_ana.SetTrackWidth(pcbnew.FromMM(0.36))
             nc_ana.SetClearance(pcbnew.FromMM(min_clr_mm))
             nc_ana.SetViaDiameter(pcbnew.FromMM(via_1oz))
             nc_ana.SetViaDrill(pcbnew.FromMM(0.30))
@@ -439,6 +462,251 @@ def worker_export_dsn(root_dir, proj, plane_layers, min_track_mm, pwr_track_mm, 
                 os.remove(p)
 
     lock_dsn_plane_layers(dsn_path, plane_layers, min_track_mm, pwr_track_mm, pwr_clr_mm, compact=compact)
+
+
+def worker_export_from_current_pcb(root_dir, proj, plane_layers, min_track_mm, pwr_track_mm, pwr_clr_mm, compact=False):
+    """Export DSN directly from current PCB (preserving locked Stage-1 HV tracks/vias)."""
+    import wx
+    wx.DisableAsserts()
+    import pcbnew
+
+    bdir = os.path.join(root_dir, proj)
+    pcb_path = os.path.join(bdir, f"{proj}.kicad_pcb")
+    pro_path = os.path.join(bdir, f"{proj}.kicad_pro")
+    tmp_nozone = os.path.join(bdir, f"_tmp_nozone_{proj}.kicad_pcb")
+    tmp_pro = os.path.join(bdir, f"_tmp_nozone_{proj}.kicad_pro")
+    dsn_path = os.path.join(bdir, f"{proj}.dsn")
+
+    with open(pcb_path, "r", encoding="utf-8") as f:
+        pcb_txt = f.read()
+    with open(tmp_nozone, "w", encoding="utf-8") as f:
+        f.write(strip_top_level_zones(pcb_txt))
+    if os.path.exists(pro_path):
+        shutil.copy2(pro_path, tmp_pro)
+
+    try:
+        zboard = pcbnew.LoadBoard(tmp_nozone)
+        if not pcbnew.ExportSpecctraDSN(zboard, dsn_path):
+            raise RuntimeError(f"ExportSpecctraDSN failed for {proj}")
+    finally:
+        for p in (tmp_nozone, tmp_pro):
+            if os.path.exists(p):
+                os.remove(p)
+
+    lock_dsn_plane_layers(dsn_path, plane_layers, min_track_mm, pwr_track_mm, pwr_clr_mm, compact=compact)
+
+
+def worker_vc_widen_and_lock(root_dir, proj):
+    """Import VoiceCard Stage-1 HV SES, widen non-stub +/-15V_ANA segments to 0.61mm (0 copper DRC), and lock all HV tracks/vias."""
+    import math
+    import wx
+    wx.DisableAsserts()
+    import pcbnew
+
+    bdir = os.path.join(root_dir, proj)
+    pcb_path = os.path.join(bdir, f"{proj}.kicad_pcb")
+    ses_hv = os.path.join(bdir, f"{proj}_hv.ses")
+    stage1_bak = os.path.join(bdir, f"_stage1_{proj}.kicad_pcb")
+    drc_json = os.path.join(bdir, "_tmp_hv_drc.json")
+
+    board = pcbnew.LoadBoard(pcb_path)
+    if not pcbnew.ImportSpecctraSES(board, ses_hv):
+        raise RuntimeError(f"ImportSpecctraSES failed for {ses_hv}")
+
+    hv_nets = {"+15V_ANA", "-15V_ANA"}
+    pad_pts = {n: [] for n in hv_nets}
+    for fp in board.GetFootprints():
+        for pd in fp.Pads():
+            n = pd.GetNetname()
+            if n in pad_pts:
+                pad_pts[n].append((pcbnew.ToMM(pd.GetPosition().x), pcbnew.ToMM(pd.GetPosition().y)))
+
+    # Collect non-stub HV segments below 0.605mm
+    candidates = []
+    for tr in board.GetTracks():
+        if isinstance(tr, pcbnew.PCB_VIA):
+            continue
+        n = tr.GetNetname()
+        if n not in hv_nets:
+            continue
+        w_mm = pcbnew.ToMM(tr.GetWidth())
+        if w_mm >= 0.605:
+            continue
+        p1 = (pcbnew.ToMM(tr.GetStart().x), pcbnew.ToMM(tr.GetStart().y))
+        p2 = (pcbnew.ToMM(tr.GetEnd().x), pcbnew.ToMM(tr.GetEnd().y))
+        seg_len = math.hypot(p2[0] - p1[0], p2[1] - p1[1])
+        mid = ((p1[0] + p2[0]) / 2.0, (p1[1] + p2[1]) / 2.0)
+        near_pad = any(math.hypot(mid[0] - px, mid[1] - py) <= 2.5 for px, py in pad_pts[n])
+        if not (seg_len <= 3.0 and near_pad):
+            candidates.append((tr, tr.GetWidth(), n, seg_len, mid))
+
+    def check_copper_drc():
+        pcbnew.SaveBoard(pcb_path, board)
+        subprocess.run([KICAD_CLI, "pcb", "drc", "--format", "json", "--severity-all", "--output", drc_json, pcb_path], capture_output=True)
+        with open(drc_json, "r", encoding="utf-8") as jf:
+            rep = json.load(jf)
+        bad_pts = []
+        bad_types = []
+        for v in rep.get("violations", []):
+            vt = v.get("type", "")
+            if vt in ("silk_overlap", "silk_over_copper", "starved_thermal", "solder_mask_bridge"):
+                continue
+            bad_types.append(vt)
+            for it in v.get("items", []):
+                pos = it.get("pos", {})
+                if "x" in pos and "y" in pos:
+                    bad_pts.append((float(pos["x"]), float(pos["y"])))
+        return bad_types, bad_pts
+
+    # Try widening all non-stub candidates to 0.61mm first
+    for tr, _ow, _n, _l, _m in candidates:
+        tr.SetWidth(pcbnew.FromMM(0.61))
+    bad_types, bad_pts = check_copper_drc()
+    reverted = 0
+    if bad_types:
+        # Revert only segments near reported copper violation points; verify again
+        for tr, ow, _n, _l, _m in candidates:
+            p1 = (pcbnew.ToMM(tr.GetStart().x), pcbnew.ToMM(tr.GetStart().y))
+            p2 = (pcbnew.ToMM(tr.GetEnd().x), pcbnew.ToMM(tr.GetEnd().y))
+            near_viol = any(
+                min(math.hypot(p1[0] - vx, p1[1] - vy), math.hypot(p2[0] - vx, p2[1] - vy),
+                    math.hypot((p1[0] + p2[0]) / 2.0 - vx, (p1[1] + p2[1]) / 2.0 - vy)) < 1.2
+                for vx, vy in bad_pts
+            )
+            if near_viol:
+                tr.SetWidth(ow)
+                reverted += 1
+        bad_types, bad_pts = check_copper_drc()
+        if bad_types:
+            # Binary/individual fallback for any remaining conflict
+            for tr, ow, _n, _l, _m in candidates:
+                if tr.GetWidth() == ow:
+                    continue
+                tr.SetWidth(ow)
+                reverted += 1
+                bt2, _ = check_copper_drc()
+                if not bt2:
+                    bad_types = []
+                    break
+
+    # Compute residual non-stub length < 0.60mm
+    res_len = {n: 0.0 for n in hv_nets}
+    for tr in board.GetTracks():
+        if isinstance(tr, pcbnew.PCB_VIA) or tr.GetNetname() not in hv_nets:
+            continue
+        w_mm = pcbnew.ToMM(tr.GetWidth())
+        if w_mm >= 0.60:
+            continue
+        p1 = (pcbnew.ToMM(tr.GetStart().x), pcbnew.ToMM(tr.GetStart().y))
+        p2 = (pcbnew.ToMM(tr.GetEnd().x), pcbnew.ToMM(tr.GetEnd().y))
+        seg_len = math.hypot(p2[0] - p1[0], p2[1] - p1[1])
+        mid = ((p1[0] + p2[0]) / 2.0, (p1[1] + p2[1]) / 2.0)
+        if not (seg_len <= 3.0 and any(math.hypot(mid[0] - px, mid[1] - py) <= 2.5 for px, py in pad_pts[tr.GetNetname()])):
+            res_len[tr.GetNetname()] += seg_len
+
+    for tr in board.GetTracks():
+        tr.SetLocked(True)
+
+    pcbnew.SaveBoard(pcb_path, board)
+    shutil.copy2(pcb_path, stage1_bak)
+    if os.path.exists(drc_json):
+        os.remove(drc_json)
+    print(f"VC_STAGE1_STATS widened={len(candidates) - reverted}/{len(candidates)} copper_drc={bad_types} residual_lt_060={res_len}")
+
+
+def worker_vc_post_widen(root_dir, proj, plane_layers):
+    """Post-SES widening of any non-stub +/-15V_ANA segment < 0.605mm to 0.61mm while keeping DRC=0."""
+    import math
+    import wx
+    wx.DisableAsserts()
+    import pcbnew
+
+    bdir = os.path.join(root_dir, proj)
+    pcb_path = os.path.join(bdir, f"{proj}.kicad_pcb")
+    drc_json = os.path.join(bdir, "_tmp_post_widen_drc.json")
+    board = pcbnew.LoadBoard(pcb_path)
+
+    hv_nets = {"+15V_ANA", "-15V_ANA"}
+    pad_pts = {n: [] for n in hv_nets}
+    for fp in board.GetFootprints():
+        for pd in fp.Pads():
+            n = pd.GetNetname()
+            if n in pad_pts:
+                pad_pts[n].append((pcbnew.ToMM(pd.GetPosition().x), pcbnew.ToMM(pd.GetPosition().y)))
+
+    candidates = []
+    for tr in board.GetTracks():
+        if isinstance(tr, pcbnew.PCB_VIA) or tr.GetNetname() not in hv_nets:
+            continue
+        w_mm = pcbnew.ToMM(tr.GetWidth())
+        if w_mm >= 0.605:
+            continue
+        p1 = (pcbnew.ToMM(tr.GetStart().x), pcbnew.ToMM(tr.GetStart().y))
+        p2 = (pcbnew.ToMM(tr.GetEnd().x), pcbnew.ToMM(tr.GetEnd().y))
+        seg_len = math.hypot(p2[0] - p1[0], p2[1] - p1[1])
+        mid = ((p1[0] + p2[0]) / 2.0, (p1[1] + p2[1]) / 2.0)
+        if not (seg_len <= 3.0 and any(math.hypot(mid[0] - px, mid[1] - py) <= 2.5 for px, py in pad_pts[tr.GetNetname()])):
+            candidates.append((tr, tr.GetWidth()))
+
+    def check_drc_clean():
+        apply_zone_settings_and_fill(board, plane_layers=plane_layers)
+        pcbnew.SaveBoard(pcb_path, board)
+        subprocess.run([KICAD_CLI, "pcb", "drc", "--schematic-parity", "--format", "json", "--severity-all", "--output", drc_json, pcb_path], capture_output=True)
+        with open(drc_json, "r", encoding="utf-8") as jf:
+            rep = json.load(jf)
+        viols = [v for v in rep.get("violations", []) if str(v.get("severity", "error")).lower() != "excluded"]
+        bad_pts = []
+        for v in viols:
+            for it in v.get("items", []):
+                pos = it.get("pos", {})
+                if "x" in pos and "y" in pos:
+                    bad_pts.append((float(pos["x"]), float(pos["y"])))
+        total_err = len(viols) + len(rep.get("unconnected_items", [])) + len(rep.get("schematic_parity", []))
+        return total_err, bad_pts
+
+    for tr, _ow in candidates:
+        tr.SetWidth(pcbnew.FromMM(0.61))
+    total_err, bad_pts = check_drc_clean()
+    reverted = 0
+    if total_err > 0:
+        for tr, ow in candidates:
+            p1 = (pcbnew.ToMM(tr.GetStart().x), pcbnew.ToMM(tr.GetStart().y))
+            p2 = (pcbnew.ToMM(tr.GetEnd().x), pcbnew.ToMM(tr.GetEnd().y))
+            near_viol = any(
+                min(math.hypot(p1[0] - vx, p1[1] - vy), math.hypot(p2[0] - vx, p2[1] - vy),
+                    math.hypot((p1[0] + p2[0]) / 2.0 - vx, (p1[1] + p2[1]) / 2.0 - vy)) < 1.2
+                for vx, vy in bad_pts
+            )
+            if near_viol:
+                tr.SetWidth(ow)
+                reverted += 1
+        total_err, _ = check_drc_clean()
+        if total_err > 0:
+            for tr, ow in candidates:
+                if tr.GetWidth() == ow:
+                    continue
+                tr.SetWidth(ow)
+                reverted += 1
+                total_err, _ = check_drc_clean()
+                if total_err == 0:
+                    break
+
+    res_len = {n: 0.0 for n in hv_nets}
+    for tr in board.GetTracks():
+        if isinstance(tr, pcbnew.PCB_VIA) or tr.GetNetname() not in hv_nets:
+            continue
+        if pcbnew.ToMM(tr.GetWidth()) >= 0.60:
+            continue
+        p1 = (pcbnew.ToMM(tr.GetStart().x), pcbnew.ToMM(tr.GetStart().y))
+        p2 = (pcbnew.ToMM(tr.GetEnd().x), pcbnew.ToMM(tr.GetEnd().y))
+        seg_len = math.hypot(p2[0] - p1[0], p2[1] - p1[1])
+        mid = ((p1[0] + p2[0]) / 2.0, (p1[1] + p2[1]) / 2.0)
+        if not (seg_len <= 3.0 and any(math.hypot(mid[0] - px, mid[1] - py) <= 2.5 for px, py in pad_pts[tr.GetNetname()])):
+            res_len[tr.GetNetname()] += seg_len
+
+    if os.path.exists(drc_json):
+        os.remove(drc_json)
+    print(f"VC_POST_WIDEN widened={len(candidates) - reverted}/{len(candidates)} total_drc={total_err} residual_lt_060={res_len}")
 
 
 def worker_import_ses(root_dir, proj, min_track_mm, plane_layers, full_bcu=False):
@@ -562,7 +830,55 @@ def worker_count_tracks(root_dir, proj):
     print(f"TRACKS {len(board.GetTracks())}")
 
 
-def _attempt_route(root_dir, proj, max_passes, min_track_mm, pwr_track_mm, pwr_clr_mm, plane_layers, compact=False):
+def _run_freerouting_live(proj, dsn_path, ses_path, max_passes, timeout_s):
+    import time as _time
+    if os.path.exists(ses_path):
+        os.remove(ses_path)
+    cmd = [
+        JAVA_EXE, "-Xmx4g", "-Xss4m", "-jar", FR_JAR,
+        "-de", dsn_path, "-do", ses_path,
+        "-mp", str(max_passes),
+        "--gui.enabled=false",
+    ]
+    proc = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+    tail_lines = []
+    t_start = _time.time()
+    prog_keys = ("Fanout stage completed", "Auto-routing", "Pass #", "Optimization", "completed")
+    pass1_unr = None
+    try:
+        assert proc.stdout is not None
+        for line in proc.stdout:
+            s = line.rstrip()
+            if s:
+                tail_lines.append(s)
+                if len(tail_lines) > 40:
+                    tail_lines.pop(0)
+                if any(k in s for k in prog_keys):
+                    print(f"  [{proj} +{_time.time() - t_start:5.1f}s] {s}", flush=True)
+                if proj == "JP8_Rack_VoiceCard":
+                    pm = re.search(r"Auto-routing pass #(\d+).*?\((\d+) unrouted", s)
+                    if pm:
+                        pn, unr = int(pm.group(1)), int(pm.group(2))
+                        if pn == 1:
+                            pass1_unr = unr
+                        elif pn >= 3 and pass1_unr is not None and unr > 120 and unr >= pass1_unr:
+                            proc.kill()
+                            raise RuntimeError(f"DIVERGED at pass #{pn}: {unr} unrouted (pass #1={pass1_unr})")
+            if _time.time() - t_start > timeout_s:
+                proc.kill()
+                raise subprocess.TimeoutExpired(cmd, timeout_s)
+        rc = proc.wait(timeout=30)
+    except Exception:
+        if proc.poll() is None:
+            proc.kill()
+        raise
+    if rc != 0 or not os.path.exists(ses_path):
+        print("\n".join(tail_lines))
+        raise RuntimeError(f"Freerouting failed for {proj} (rc={rc})")
+    return "\n".join(tail_lines)
+
+
+def _attempt_route(root_dir, proj, max_passes, min_track_mm, pwr_track_mm, pwr_clr_mm, plane_layers, compact=False, export_cmd="--worker-export"):
     bdir = os.path.join(root_dir, proj)
     pcb_path = os.path.join(bdir, f"{proj}.kicad_pcb")
     dsn_path = os.path.join(bdir, f"{proj}.dsn")
@@ -571,24 +887,13 @@ def _attempt_route(root_dir, proj, max_passes, min_track_mm, pwr_track_mm, pwr_c
     planes_arg = ",".join(plane_layers) if plane_layers else "NONE"
 
     print(f"\n=== [{proj}] Exporting DSN & Routing (passes={max_passes}, minW={min_track_mm}, pwrW={pwr_track_mm}, planes={list(plane_layers)}, compact={compact}) ===", flush=True)
-    r1 = subprocess.run([sys.executable, __file__, "--worker-export", root_dir, proj, planes_arg, str(min_track_mm), str(pwr_track_mm), str(pwr_clr_mm), "1" if compact else "0"], capture_output=True, text=True)
+    r1 = subprocess.run([sys.executable, __file__, export_cmd, root_dir, proj, planes_arg, str(min_track_mm), str(pwr_track_mm), str(pwr_clr_mm), "1" if compact else "0"], capture_output=True, text=True)
     if r1.returncode != 0:
         print(r1.stdout); print(r1.stderr)
-        raise RuntimeError(f"worker-export failed for {proj}")
+        raise RuntimeError(f"{export_cmd} failed for {proj}")
 
-    if os.path.exists(ses_path):
-        os.remove(ses_path)
-
-    cmd = [
-        JAVA_EXE, "-jar", FR_JAR,
-        "-de", dsn_path, "-do", ses_path,
-        "--router.autorouter.max_passes", str(max_passes),
-        "--gui.enabled=false",
-    ]
-    res = subprocess.run(cmd, capture_output=True, text=True, timeout=1800)
-    if res.returncode != 0 or not os.path.exists(ses_path):
-        print(res.stdout[-1200:]); print(res.stderr[-1200:])
-        raise RuntimeError(f"Freerouting failed for {proj} (rc={res.returncode})")
+    fr_timeout = 2400 if proj == "JP8_Rack_VoiceCard" else 1800
+    _run_freerouting_live(proj, dsn_path, ses_path, max_passes, fr_timeout)
 
     r2 = subprocess.run([sys.executable, __file__, "--worker-import", root_dir, proj, str(min_track_mm), planes_arg], capture_output=True, text=True)
     if r2.returncode != 0:
@@ -627,6 +932,75 @@ def _attempt_route(root_dir, proj, max_passes, min_track_mm, pwr_track_mm, pwr_c
     return rep, outside
 
 
+def _build_hv_only_dsn(src_dsn, dst_dsn, ana_clearance_um=230):
+    with open(src_dsn, "r", encoding="utf-8") as f:
+        txt = f.read()
+    m_net = re.search(r"(\(network\s*\r?\n)(.*?)(\s*\(class\s+kicad_default)", txt, re.S)
+    if not m_net:
+        raise RuntimeError("Could not locate (network ...) block in DSN")
+    hv_nets = {"+15V_ANA", "-15V_ANA", "+15V_IN", "-15V_IN"}
+    kept = [
+        m.group(0)
+        for m in re.finditer(r"    \(net\s+(\S+)\s*\r?\n\s*\(pins[^\)]*\)\s*\r?\n\s*\)", m_net.group(2))
+        if m.group(1).strip('"') in hv_nets
+    ]
+    cls_tail = re.sub(r"\(class\s+kicad_default.*?\(circuit", "(class kicad_default\n      (circuit", txt[m_net.start(3):], count=1, flags=re.S)
+    cls_tail = re.sub(r"(\(class\s+POWER_ANA\b.*?\(clearance\s+)\d+(\))", rf"\g<1>{ana_clearance_um}\g<2>", cls_tail, flags=re.S)
+    with open(dst_dsn, "w", encoding="utf-8") as f:
+        f.write(txt[:m_net.start(1)] + m_net.group(1) + "\n".join(kept) + "\n" + cls_tail)
+
+
+def route_voicecard_two_stage(root_dir, render_dir, proj, max_passes, min_track_mm, pwr_track_mm, pwr_clr_mm, plane_layers):
+    bdir = os.path.join(root_dir, proj)
+    pcb_path = os.path.join(bdir, f"{proj}.kicad_pcb")
+    dsn_path = os.path.join(bdir, f"{proj}.dsn")
+    dsn_hv = os.path.join(bdir, f"{proj}_hv.dsn")
+    ses_hv = os.path.join(bdir, f"{proj}_hv.ses")
+    stage1_bak = os.path.join(bdir, f"_stage1_{proj}.kicad_pcb")
+    bak_path = os.path.join(bdir, f"_pre_route_{proj}.kicad_pcb")
+    planes_arg = ",".join(plane_layers) if plane_layers else "NONE"
+
+    print(f"\n=== [{proj}] TWO-STAGE STAGE 1 (HV Power Only @ 0.65mm + SSOP-20 fanout vias) ===", flush=True)
+    r1 = subprocess.run([sys.executable, __file__, "--worker-export", root_dir, proj, planes_arg, str(min_track_mm), str(pwr_track_mm), str(pwr_clr_mm), "1"], capture_output=True, text=True)
+    if r1.returncode != 0:
+        print(r1.stdout); print(r1.stderr)
+        raise RuntimeError(f"Stage-1 worker-export failed for {proj}")
+
+    for clr_try in (230, 182):
+        _build_hv_only_dsn(dsn_path, dsn_hv, ana_clearance_um=clr_try)
+        print(f"  [{proj}] Stage-1 HV routing (POWER_ANA clr={clr_try}um, -mp 8)...", flush=True)
+        tail = _run_freerouting_live(f"{proj}_HV", dsn_hv, ses_hv, 8, 300)
+        if "(0 unrouted and 0 violations)" in tail or clr_try == 182:
+            break
+
+    r_w = subprocess.run([sys.executable, __file__, "--worker-vc-stage1", root_dir, proj], capture_output=True, text=True)
+    print(r_w.stdout.strip(), flush=True)
+    if r_w.returncode != 0:
+        print(r_w.stderr)
+        raise RuntimeError(f"worker-vc-stage1 failed for {proj}")
+
+    # Stage 2: Route remaining ~289 signal/GND/+3V3 nets around locked Stage-1 HV tracks
+    rep, outside = _attempt_route(root_dir, proj, max_passes, min_track_mm, pwr_track_mm, pwr_clr_mm, plane_layers, compact=True, export_cmd="--worker-export-stage2")
+    if rep["violations"] > 0 or rep["unconnected"] > 0 or rep["parity"] > 0 or outside > 0:
+        shutil.copy2(stage1_bak, pcb_path)
+        print(f"  -> Retrying {proj} Stage-2 from locked HV checkpoint with passes={max_passes + 10}...", flush=True)
+        rep, outside = _attempt_route(root_dir, proj, max_passes + 10, min_track_mm, pwr_track_mm, pwr_clr_mm, plane_layers, compact=True, export_cmd="--worker-export-stage2")
+
+    if rep["violations"] == 0 and rep["unconnected"] == 0 and rep["parity"] == 0 and outside == 0:
+        for tmp_f in (bak_path, stage1_bak, dsn_hv, ses_hv):
+            if os.path.exists(tmp_f):
+                os.remove(tmp_f)
+
+    os.makedirs(render_dir, exist_ok=True)
+    for side, sfx in (("top", "Top"), ("bottom", "Bot")):
+        subprocess.run([
+            KICAD_CLI, "pcb", "render", "--side", side, "--width", "1600", "--height", "900",
+            "--quality", "basic", "--zoom", "1.05",
+            "--output", os.path.join(render_dir, f"{proj}_Routed_{sfx}_3D.png"), pcb_path,
+        ], check=True, capture_output=True)
+    return rep, outside
+
+
 def route_board(root_dir, render_dir, proj, max_passes, min_track_mm, pwr_track_mm, pwr_clr_mm, primary_planes, fallback_planes):
     start_compact = proj in ("JP8_Rack_Backplane_Bank_B", "JP8_Rack_VoiceCard")
     rep, outside = _attempt_route(root_dir, proj, max_passes, min_track_mm, pwr_track_mm, pwr_clr_mm, primary_planes, compact=start_compact)
@@ -635,6 +1009,14 @@ def route_board(root_dir, render_dir, proj, max_passes, min_track_mm, pwr_track_
         rep, outside = _attempt_route(root_dir, proj, max_passes + 10, min_track_mm, pwr_track_mm, pwr_clr_mm, fallback_planes, compact=True)
 
     bdir = os.path.join(root_dir, proj)
+    if proj == "JP8_Rack_VoiceCard" and rep["violations"] == 0 and rep["unconnected"] == 0 and rep["parity"] == 0:
+        planes_arg = ",".join(primary_planes) if primary_planes else "NONE"
+        rw = subprocess.run([sys.executable, __file__, "--worker-vc-post-widen", root_dir, proj, planes_arg], capture_output=True, text=True)
+        print(rw.stdout.strip(), flush=True)
+        drc_path = os.path.join(bdir, "drc_final.txt")
+        pcb_path = os.path.join(bdir, f"{proj}.kicad_pcb")
+        subprocess.run([KICAD_CLI, "pcb", "drc", "--schematic-parity", "--severity-all", "--output", drc_path, pcb_path], capture_output=True)
+        rep = parse_drc_summary(drc_path)
     bak_path = os.path.join(bdir, f"_pre_route_{proj}.kicad_pcb")
     if rep["violations"] == 0 and rep["unconnected"] == 0 and rep["parity"] == 0 and outside == 0 and os.path.exists(bak_path):
         os.remove(bak_path)
@@ -657,6 +1039,15 @@ if __name__ == "__main__":
             pl = () if sys.argv[4] == "NONE" else tuple(sys.argv[4].split(","))
             compact = len(sys.argv) > 8 and sys.argv[8] == "1"
             worker_export_dsn(sys.argv[2], sys.argv[3], pl, float(sys.argv[5]), float(sys.argv[6]), float(sys.argv[7]), compact=compact)
+        elif cmd == "--worker-export-stage2":
+            pl = () if sys.argv[4] == "NONE" else tuple(sys.argv[4].split(","))
+            compact = len(sys.argv) > 8 and sys.argv[8] == "1"
+            worker_export_from_current_pcb(sys.argv[2], sys.argv[3], pl, float(sys.argv[5]), float(sys.argv[6]), float(sys.argv[7]), compact=compact)
+        elif cmd == "--worker-vc-stage1":
+            worker_vc_widen_and_lock(sys.argv[2], sys.argv[3])
+        elif cmd == "--worker-vc-post-widen":
+            pl = () if sys.argv[4] == "NONE" else tuple(sys.argv[4].split(","))
+            worker_vc_post_widen(sys.argv[2], sys.argv[3], pl)
         elif cmd == "--worker-import":
             pl = () if sys.argv[5] == "NONE" else tuple(sys.argv[5].split(","))
             worker_import_ses(sys.argv[2], sys.argv[3], float(sys.argv[4]), pl)

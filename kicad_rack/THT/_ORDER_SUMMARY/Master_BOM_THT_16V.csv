@@ -1,5 +1,5 @@
 Category,Value,Footprint,Total_Qty_16V,Used_On_Boards,TME_Mouser_Search_Spec,Notes
-Capacitor_Ceramic_THT,100nF,C_Disc_D5.0mm_W2.5mm_P5.00mm,59,"JP8_Rack_Backplane_Bank_A(x1:3), JP8_Rack_Backplane_Bank_B(x1:3), JP8_Rack_Logic_Audio(x1:12), JP8_Rack_Panel_Left(x1:9), JP8_Rack_Panel_Right(x1:12), JP8_Rack_Voice_Reg(x1:8), JP8_Rack_Voice_Sum(x1:12)",100nF 50V Ceramic/Film Radial P5.00mm,Manual hand-solder
+Capacitor_Ceramic_THT,100nF,C_Disc_D5.0mm_W2.5mm_P5.00mm,61,"JP8_Rack_Backplane_Bank_A(x1:3), JP8_Rack_Backplane_Bank_B(x1:3), JP8_Rack_Logic_Audio(x1:12), JP8_Rack_Panel_Left(x1:9), JP8_Rack_Panel_Right(x1:14), JP8_Rack_Voice_Reg(x1:8), JP8_Rack_Voice_Sum(x1:12)",100nF 50V Ceramic/Film Radial P5.00mm,Manual hand-solder
 Capacitor_Ceramic_THT,10uF,C_Disc_D5.0mm_W2.5mm_P5.00mm,2,"JP8_Rack_Backplane_Bank_A(x1:1), JP8_Rack_Backplane_Bank_B(x1:1)",10uF 50V Ceramic/Film Radial P5.00mm,Manual hand-solder
 Capacitor_Ceramic_THT,22uF,C_Disc_D5.0mm_W2.5mm_P5.00mm,2,"JP8_Rack_Backplane_Bank_A(x1:1), JP8_Rack_Backplane_Bank_B(x1:1)",22uF 50V Ceramic/Film Radial P5.00mm,Manual hand-solder
 Capacitor_Elec_THT,100uF_25V,CP_Radial_D6.3mm_P2.50mm,2,JP8_Rack_Voice_Reg(x1:2),100uF_25V Radial Electrolytic Cap,Manual hand-solder

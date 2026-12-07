@@ -139,11 +139,11 @@ def build_rack_voicecard():
             "bus_width": 12, "clearance": 0.15, "diff_pair_gap": 0.25, "diff_pair_via_gap": 0.25, "diff_pair_width": 0.2,
             "line_style": 0, "microvia_diameter": 0.3, "microvia_drill": 0.1, "name": "POWER_ANA",
             "pcb_color": "rgba(0, 0, 0, 0.000)", "priority": 3, "schematic_color": "rgba(0, 0, 0, 0.000)",
-            "track_width": 0.42, "via_diameter": 0.50, "via_drill": 0.30, "wire_width": 6,
+            "track_width": 0.65, "via_diameter": 0.50, "via_drill": 0.30, "wire_width": 6,
         })
     else:
         pana["clearance"] = 0.15
-        pana["track_width"] = 0.42
+        pana["track_width"] = 0.65
         pana["via_diameter"] = 0.50
         pana["via_drill"] = 0.30
     assigns = ns.get("netclass_assignments") or {}
@@ -199,6 +199,46 @@ def build_rack_voicecard():
                 '(global_label "VCO_TUNE_REF" (shape bidirectional) (at 53.34 151.13 180) (effects (font (size 1.016 1.016)) (justify right)) (uuid "71db82ac-d22b-4224-b637-585068d90ede"))',
                 '(no_connect (at 53.34 151.13) (uuid "71db82ac-d22b-4224-b637-585068d90ede"))',
             )
+            # Rev 3.2.6: Add local 100nF bypass caps C42..C54 for uncovered VoiceCard IC groups (U6, U9, U12..U15, U22..U26)
+            pm_root = re.search(r'\(path "([^"]+)" \(reference "C6"\)', txt)
+            root_path_id = pm_root.group(1) if pm_root else "/a5e263bd-4063-4145-bf6f-9fc7add2c1b0"
+            def add_bypass_root(ref, x, y, n1, n2):
+                u1 = uid()
+                return (
+                    f'  (symbol (lib_id "JP8_Voice:C_0603") (at {x:.2f} {y:.2f} 0) (unit 1)\n'
+                    f'    (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)\n'
+                    f'    (uuid "{u1}")\n'
+                    f'    (property "Reference" "{ref}" (at {x-2.54:.2f} {y-2.54:.2f} 0) (effects (font (size 1.143 1.143)) (justify left)))\n'
+                    f'    (property "Value" "100nF" (at {x-2.54:.2f} {y+2.54:.2f} 0) (effects (font (size 1.016 1.016)) (justify left)))\n'
+                    f'    (property "Footprint" "Capacitor_SMD:C_0603_1608Metric" (at {x:.2f} {y:.2f} 0) (effects (font (size 1.016 1.016)) (hide yes)))\n'
+                    f'    (property "Datasheet" "~" (at {x:.2f} {y:.2f} 0) (effects (font (size 1.016 1.016)) (hide yes)))\n'
+                    f'    (instances (project "JP8_Rack_VoiceCard" (path "{root_path_id}" (reference "{ref}") (unit 1))))\n'
+                    f'  )\n'
+                    f'  (wire (pts (xy {x-5.08:.2f} {y:.2f}) (xy {x-10.16:.2f} {y:.2f})) (stroke (width 0) (type default)) (uuid "{uid()}"))\n'
+                    f'  (global_label "{n1}" (shape bidirectional) (at {x-10.16:.2f} {y:.2f} 180) (effects (font (size 1.016 1.016)) (justify right)) (uuid "{uid()}"))\n'
+                    f'  (wire (pts (xy {x+5.08:.2f} {y:.2f}) (xy {x+10.16:.2f} {y:.2f})) (stroke (width 0) (type default)) (uuid "{uid()}"))\n'
+                    f'  (global_label "{n2}" (shape bidirectional) (at {x+10.16:.2f} {y:.2f} 0) (effects (font (size 1.016 1.016)) (justify left)) (uuid "{uid()}"))\n'
+                )
+            extra_bp = "".join([
+                add_bypass_root("C42", 170.18, 205.74, "+3V3_DIG", "DGND"),
+                add_bypass_root("C43", 218.44, 205.74, "+3V3_DIG", "DGND"),
+                add_bypass_root("C44", 266.70, 205.74, "+15V_ANA", "AGND"),
+                add_bypass_root("C45", 314.96, 205.74, "AGND", "-15V_ANA"),
+                add_bypass_root("C46", 363.22, 205.74, "+15V_ANA", "AGND"),
+                add_bypass_root("C47", 170.18, 217.17, "AGND", "-15V_ANA"),
+                add_bypass_root("C48", 218.44, 217.17, "+15V_ANA", "AGND"),
+                add_bypass_root("C49", 266.70, 217.17, "+15V_ANA", "AGND"),
+                add_bypass_root("C50", 314.96, 217.17, "AGND", "-15V_ANA"),
+                add_bypass_root("C51", 363.22, 217.17, "+15V_ANA", "AGND"),
+                add_bypass_root("C52", 363.22, 228.60, "AGND", "-15V_ANA"),
+                add_bypass_root("C53", 363.22, 240.03, "+15V_ANA", "AGND"),
+                add_bypass_root("C54", 363.22, 251.46, "AGND", "-15V_ANA"),
+                add_bypass_root("C55", 314.96, 228.60, "+15V_ANA", "AGND"),
+                add_bypass_root("C56", 314.96, 240.03, "+15V_ANA", "AGND"),
+                add_bypass_root("C57", 314.96, 251.46, "AGND", "-15V_ANA"),
+            ])
+            ins_root = txt.rfind("  (sheet_instances")
+            txt = txt[:ins_root] + extra_bp + txt[ins_root:]
 
         elif dst_fn == "01_digital_dac.kicad_sch":
             # Enforce mandatory Gain=1 Grade A/B DAC8564A (3.3V AVDD) and C8=220nF (>150nF TI ref min)
@@ -327,6 +367,11 @@ def build_rack_voicecard():
                 r'\1"Resistor_SMD:R_1206_3216Metric"',
                 txt,
             )
+            # Rev 3.2.6: Safe AS3310 VCD AbsMax headroom (R145/R151 10k->11.3k_1%, R69/R70 100k->120k_1%; worst-case -5.26V vs -6.0V AbsMax)
+            txt = txt.replace('(property "Value" "10k_1%" (at 347.98 74.93 0)', '(property "Value" "11.3k_1%" (at 347.98 74.93 0)')
+            txt = txt.replace('(property "Value" "10k_1%" (at 347.98 231.14 0)', '(property "Value" "11.3k_1%" (at 347.98 231.14 0)')
+            txt = txt.replace('(property "Value" "100k_1%" (at 347.98 90.17 0)', '(property "Value" "120k_1%" (at 347.98 90.17 0)')
+            txt = txt.replace('(property "Value" "100k_1%" (at 347.98 246.38 0)', '(property "Value" "120k_1%" (at 347.98 246.38 0)')
             # Fix P0 #8: AC-couple AS3310 Pin 5 TRIG via 2.2nF C0G + 10k pulldown to AGND
             txt = txt.replace(
                 '(global_label "VOICE_GATE" (shape bidirectional) (at 97.79 69.85 180) (effects (font (size 1.016 1.016)) (justify right)) (uuid "d48db5d6-2b33-479c-bb5f-8f91f5358e33"))',
@@ -415,7 +460,7 @@ def build_rack_voicecard():
     nc_p.SetViaDrill(mm(0.30))
     ds.m_NetSettings.SetNetclass("POWER_2A", nc_p)
     nc_ana = pcbnew.NETCLASS("POWER_ANA")
-    nc_ana.SetTrackWidth(mm(0.42))
+    nc_ana.SetTrackWidth(mm(0.36))
     nc_ana.SetClearance(mm(0.15))
     nc_ana.SetViaDiameter(mm(0.50))
     nc_ana.SetViaDrill(mm(0.30))
@@ -683,13 +728,31 @@ def build_rack_voicecard():
     while yg <= 50.8:
         xg = 3.0
         while xg <= 206.5:
-            if not (57.5 <= xg <= 64.5 and yg >= 48.0):
+            if not (57.5 <= xg <= 65.5 and yg >= 46.2):
                 grid_pts.append((round(xg, 2), round(yg, 2)))
             xg += 2.6
         yg += 2.1
 
+    vc_bypass_anchors = {
+        "C42": (58.0, 37.0),
+        "C43": (78.0, 37.0),
+        "C44": (78.0, 37.0),
+        "C45": (78.0, 37.0),
+        "C46": (75.5, 9.8),
+        "C47": (75.5, 9.8),
+        "C48": (92.0, 11.5),
+        "C49": (120.5, 11.5),
+        "C50": (120.5, 11.5),
+        "C51": (93.0, 46.0),
+        "C52": (93.0, 46.0),
+        "C53": (157.0, 16.0),
+        "C54": (157.0, 16.0),
+        "C55": (198.5, 37.5),
+        "C56": (178.3, 20.3),
+        "C57": (52.0, 7.3),
+    }
     remaining = [(r, v, fp_s, path, sh) for r, v, fp_s, path, sh in comp_blocks if r not in POS]
-    remaining.sort(key=lambda item: (0 if item[0].startswith(("C_TRIG", "R_TRIG")) else (1 if item[0].startswith("D") else 2), item[4], item[0]))
+    remaining.sort(key=lambda item: (0 if (item[0].startswith(("C_TRIG", "R_TRIG")) or item[0] in vc_bypass_anchors) else (1 if item[0].startswith("D") else 2), item[4], item[0]))
 
     for ref, val, fp_str, full_path, sh_name in remaining:
         fp = load_fp(fp_str)
@@ -698,6 +761,8 @@ def build_rack_voicecard():
             ax, ay = (169.5, 26.0)
         elif ref in ("C_TRIG2", "R_TRIG2"):
             ax, ay = (182.5, 26.0)
+        elif ref in vc_bypass_anchors:
+            ax, ay = vc_bypass_anchors[ref]
         else:
             ax, ay = zone_anchor(sh_name)
         ordered = sorted(grid_pts, key=lambda pt: (pt[0] - ax) ** 2 + (pt[1] - ay) ** 2)
@@ -937,8 +1002,8 @@ def build_rack_backplane_a2(bank="A"):
     b.place("C_0805", "C4", "10uF", 745, 480, {"1": "+5V_DIG", "2": "DGND"}, anchor=pos_w["anc"])
     b.place("C_0805", "C5", "22uF", 745, 500, {"1": "+3V3_DIG", "2": "DGND"}, anchor=pos_w["anc"])
     b.place("C_0603", "C6", "100nF", 745, 520, {"1": "+3V3_DIG", "2": "DGND"}, anchor=pos_w["anc"])
-    b.place("C_0603", "C9", "100nF", 790, 480, {"1": "+3V3_DIG", "2": "DGND"}, anchor=pos_w["anc"])
-    b.place("C_0603", "C10", "100nF", 790, 500, {"1": "+3V3_DIG", "2": "DGND"}, anchor=pos_w["anc"])
+    b.place("C_0603", "C9", "100nF", 790, 480, {"1": "+3V3_DIG", "2": "DGND"}, anchor=(pos_w["U1"][0], pos_w["U1"][1]))
+    b.place("C_0603", "C10", "100nF", 790, 500, {"1": "+3V3_DIG", "2": "DGND"}, anchor=(pos_w["U2"][0], pos_w["U2"][1]))
 
     for idx_t, tn in enumerate(["+15V_A", "-15V_A", "AGND", "+5V_DIG", "+3V3_DIG", "DGND"]):
         b.place("TP_1P", f"TP{idx_t+1}", f"TP_{tn}", 660 + (idx_t % 3) * 55, 555 + (idx_t // 3) * 28, {"1": tn}, anchor=pos_w["anc"])

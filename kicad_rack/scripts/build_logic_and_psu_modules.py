@@ -35,7 +35,7 @@ def build_logic_cpu():
         ("21","VDDA","power_in"),("20","VREF+","input"),("10","VSS_1","power_in"),("19","VSSA","power_in"),
         ("26","VSS_2","passive"),("49","VSS_3","passive"),("74","VSS_4","passive"),("99","VSS_5","passive"),
         ("48","VCAP1","power_out"),("73","VCAP2","power_out"),("12","PH0","bidirectional"),("13","PH1","bidirectional"),
-        ("14","NRST","input"),("94","BOOT0","input"),("72","SWDIO","bidirectional"),("76","SWCLK","bidirectional"),
+        ("14","NRST","input"),("94","BOOT0","input"),("72","PA13_SWDIO","bidirectional"),("76","PA14_SWCLK","bidirectional"),
         ("70","PA11_USB_DM","bidirectional"),("71","PA12_USB_DP","bidirectional"),
         ("68","PA9_MIDI_TX","bidirectional"),("69","PA10_MIDI_RX","bidirectional"),
         ("22","PA0_PED_VCF","bidirectional"),("23","PA1_PED_VCA","bidirectional"),
@@ -268,8 +268,8 @@ def build_logic_io():
         "A5":"USB_CC1","B5":"USB_CC2",
         "A1":"USB_EXT_GND","B1":"USB_EXT_GND","A12":"USB_EXT_GND","B12":"USB_EXT_GND","S1":"USB_EXT_GND",
     }, (169.0, 4.2, 180.0), nc_pins=["A8","B8"])
-    b.place("R_0603", f"R{r_i}", "5k1_Rd1", 320, 260, {"1":"USB_CC1","2":"USB_EXT_GND"}, anchor=(169.0, 20.0)); r_i += 1
-    b.place("R_0603", f"R{r_i}", "5k1_Rd2", 320, 275, {"1":"USB_CC2","2":"USB_EXT_GND"}, anchor=(169.0, 20.0)); r_i += 1
+    b.place("R_0603", f"R{r_i}", "5.1k", 320, 260, {"1":"USB_CC1","2":"USB_EXT_GND"}, anchor=(169.0, 20.0)); r_i += 1
+    b.place("R_0603", f"R{r_i}", "5.1k", 320, 275, {"1":"USB_CC2","2":"USB_EXT_GND"}, anchor=(169.0, 20.0)); r_i += 1
     b.place("USBLC6", "U3", "USBLC6_ESD", 320, 310, {"1":"USB_EXT_DP","3":"USB_EXT_DM","2":"USB_EXT_GND","6":"USB_ESD_DP","4":"USB_ESD_DM","5":"USB_VBUS"}, (171.0, 22.0, 0.0))
     b.place("R_0603", f"R{r_i}", "24R_1%", 380, 290, {"1":"USB_ESD_DP","2":"USB_UD_P"}, anchor=(171.0, 26.0)); r_i += 1
     b.place("R_0603", f"R{r_i}", "24R_1%", 380, 305, {"1":"USB_ESD_DM","2":"USB_UD_N"}, anchor=(171.0, 26.0)); r_i += 1

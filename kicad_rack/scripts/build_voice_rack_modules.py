@@ -195,8 +195,8 @@ def build_voice_ctrl():
         ("21","VDDA","power_in"),("20","VREF+","input"),("10","VSS_1","power_in"),("19","VSSA","power_in"),
         ("26","VSS_2","passive"),("49","VSS_3","passive"),("74","VSS_4","passive"),("99","VSS_5","passive"),
         ("48","VCAP1","power_out"),("73","VCAP2","power_out"),("12","PH0","bidirectional"),("13","PH1","bidirectional"),
-        ("14","NRST","input"),("94","BOOT0","input"),("72","SWDIO","bidirectional"),("76","SWCLK","bidirectional"),
-        ("68","UART1_TX_RS485","bidirectional"),("69","UART1_RX_RS485","bidirectional"),("59","PD12_RS485_DE","bidirectional"),
+        ("14","NRST","input"),("94","BOOT0","input"),("72","PA13_SWDIO","bidirectional"),("76","PA14_SWCLK","bidirectional"),
+        ("68","PA9_UART1_TX","bidirectional"),("69","PA10_UART1_RX","bidirectional"),("59","PD12_RS485_DE","bidirectional"),
         ("67","PA8_AUTOTUNE","bidirectional"),("77","PA15_LFO_SYNC_IN","bidirectional"),
         ("78","PC10_MOD_ID0","bidirectional"),("79","PC11_MOD_ID1","bidirectional"),("80","PC12_MOD_ID2","bidirectional"),("81","PD0_MOD_ID3","bidirectional"),
         ("82","PD1_MASTER_SENSE","bidirectional"),("83","PD2_SLAVE_SENSE","bidirectional"),
@@ -252,7 +252,7 @@ def build_voice_ctrl():
     b.add_box("HDR_2x05", "J", "Connector_IDC:IDC-Header_2x05_P2.54mm_Vertical", "10-pin Shrouded IDC",
               [(str(i*2+1), f"P{i*2+1}", "passive") for i in range(5)], [(str(i*2+2), f"P{i*2+2}", "passive") for i in range(5)], 12.7)
     b.add_box("JMP_2P", "JP", "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical", "RS485 120R Term Jumper", [("1","1","passive"),("2","2","passive")], [], 10.16)
-    b.add_box("Q_NPN", "Q", "Package_TO_SOT_SMD:SOT-23", "BC847B Avalanche Noise", [("1","B","passive"),("2","E","passive")], [("3","C","passive")], 10.16)
+    b.add_box("Q_NPN", "Q", "Package_TO_SOT_SMD:SOT-23", "BC847B Avalanche Noise", [("1","B","passive"),("2","E","passive")], [("3","C","no_connect")], 10.16)
     b.add_box("BAT54S", "D", "Package_TO_SOT_SMD:SOT-23", "BAT54S Dual Series Schottky 3.3V Clamp", [("1","A","passive"),("2","K","passive")], [("3","COM","passive")], 10.16)
     b.add_2pin("C_FILM", "C", "Capacitor_THT:C_Rect_L7.2mm_W3.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2", "470nF LFO Film")
 
@@ -417,7 +417,9 @@ def build_voice_ctrl():
     b.place("HDR_2x08", "J2A", "TO_BANK_A_GATES", 775, 45, ga_nets, (86.0, 85.5, 90.0), nc_pins=["9","11","12"])
     b.place("HDR_2x08", "J2B", "TO_BANK_B_GATES", 775, 115, gb_nets, (117.5, 85.5, 90.0), nc_pins=["9","11","12"])
     b.place("R_0603", f"R{r_i}", "10k_SENSE", 830, 60, {"1":"+3V3_MASTER_SENSE","2":"DGND"}, anchor=(86.0, 76.0)); r_i += 1
+    b.place("C_0603", f"C{c_i}", "100nF", 830, 76, {"1":"+3V3_MASTER_SENSE","2":"DGND"}, anchor=(81.0, 42.5)); c_i += 1
     b.place("R_0603", f"R{r_i}", "10k_SENSE", 830, 115, {"1":"+3V3_SLAVE_SENSE","2":"DGND"}, anchor=(117.5, 76.0)); r_i += 1
+    b.place("C_0603", f"C{c_i}", "100nF", 830, 131, {"1":"+3V3_SLAVE_SENSE","2":"DGND"}, anchor=(81.0, 42.5)); c_i += 1
 
     b.place("HDR_2x05", "J_PWR", "FROM_VOICE_REG_J6", 850, 210, {
         "1":"+15V_A","2":"-15V_A","3":"AGND","4":"AGND","5":"+5V_DIG",

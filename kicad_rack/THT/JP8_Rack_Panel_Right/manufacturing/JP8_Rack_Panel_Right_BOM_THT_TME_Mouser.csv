@@ -1,5 +1,5 @@
 Category,Value,Designators,Qty_Per_Board,Footprint,TME_Mouser_Search_Spec,Notes
-Capacitor_Ceramic_THT,100nF,"C1, C10, C11, C13, C2, C3, C4, C5, C6, C7, C8, C9",12,C_Disc_D5.0mm_W2.5mm_P5.00mm,100nF 50V Ceramic/Film Radial P5.00mm,Manual hand-solder
+Capacitor_Ceramic_THT,100nF,"C1, C10, C11, C13, C14, C15, C2, C3, C4, C5, C6, C7, C8, C9",14,C_Disc_D5.0mm_W2.5mm_P5.00mm,100nF 50V Ceramic/Film Radial P5.00mm,Manual hand-solder
 Capacitor_Elec_THT,10uF,C12,1,CP_Radial_D5.0mm_P2.00mm,10uF Radial Electrolytic Cap,Manual hand-solder
 Connector_Header,TO_PANEL_MCU_R,J1,1,IDC-Header_2x08_P2.54mm_Vertical,TO_PANEL_MCU_R (IDC-Header_2x08_P2.54mm_Vertical),Manual hand-solder
 IC_THT_DIP,74HC00_CS_GATE,U8,1,DIP-14_W7.62mm_Socket,74HC00_CS_GATE (DIP-14 Thru-Hole),Manual hand-solder

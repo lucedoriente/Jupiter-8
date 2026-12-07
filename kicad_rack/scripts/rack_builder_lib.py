@@ -495,7 +495,7 @@ class RackBoardProject:
                             "bus_width": 12, "clearance": min_clr, "diff_pair_gap": 0.25, "diff_pair_via_gap": 0.25,
                             "diff_pair_width": 0.2, "line_style": 0, "microvia_diameter": 0.3, "microvia_drill": 0.1,
                             "name": "POWER_5V", "pcb_color": "rgba(0, 0, 0, 0.000)", "priority": 3,
-                            "schematic_color": "rgba(0, 0, 0, 0.000)", "track_width": 0.45,
+                            "schematic_color": "rgba(0, 0, 0, 0.000)", "track_width": 0.55,
                             "via_diameter": 0.55, "via_drill": 0.3, "wire_width": 6,
                         },
                         {
@@ -599,7 +599,7 @@ class RackBoardProject:
 
         if p5v_nets:
             nc_5v = pcbnew.NETCLASS("POWER_5V")
-            nc_5v.SetTrackWidth(mm(0.45)); nc_5v.SetClearance(mm(min_clr)); nc_5v.SetViaDiameter(mm(0.55)); nc_5v.SetViaDrill(mm(0.30))
+            nc_5v.SetTrackWidth(mm(0.55)); nc_5v.SetClearance(mm(min_clr)); nc_5v.SetViaDiameter(mm(0.55)); nc_5v.SetViaDrill(mm(0.30))
             ds.m_NetSettings.SetNetclass("POWER_5V", nc_5v)
         if hv_nets:
             nc_p = pcbnew.NETCLASS("POWER_2A")

@@ -266,7 +266,7 @@
         "pcb_color": "rgba(0, 0, 0, 0.000)",
         "priority": -1,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
-        "track_width": 0.81,
+        "track_width": 0.85,
         "via_diameter": 0.5,
         "via_drill": 0.3,
         "wire_width": 6
@@ -284,7 +284,7 @@
         "pcb_color": "rgba(0, 0, 0, 0.000)",
         "priority": -1,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
-        "track_width": 0.45,
+        "track_width": 0.55,
         "via_diameter": 0.5,
         "via_drill": 0.3,
         "wire_width": 6
@@ -298,14 +298,14 @@
       "+15V_A": [
         "POWER_2A"
       ],
+      "+3V3_DIG": [
+        "POWER_5V"
+      ],
       "+5V_DIG": [
         "POWER_5V"
       ],
       "-15V_A": [
         "POWER_2A"
-      ],
-      "+3V3_DIG": [
-        "POWER_5V"
       ]
     },
     "netclass_patterns": [

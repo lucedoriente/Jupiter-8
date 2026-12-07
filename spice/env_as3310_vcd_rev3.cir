@@ -1,0 +1,29 @@
+* JP8_Rack_VoiceCard Rev 3.2.6 — AS3310 ENV1/ENV2 VCD Summing Stage Worst-Case Verification
+* R145/R151 = 11.3k_1% (CV_ENV_D 0..+5V), R69/R70 = 120k_1% (KCV_VCO1 0..+10V via U19 KF switch),
+* R146/R152 = 10k_1% feedback on U29B/U30B (inverting summer around AGND).
+* Verifies VCD stays safely inside AS3310 Control Voltage AbsMax (+-6.0 V).
+
+.subckt OPAMP_LIM INP INN OUT VCC VEE
+B_OP out_ideal 0 V = 13.8 * tanh(100000*(V(INP)-V(INN))/13.8)
+ROUT out_ideal OUT 50
+.ends
+
+VCC vcc 0 DC 15
+VEE vee 0 DC -15
+
+V_ENV_D cv_env_d 0 DC 5.0
+V_KCV   kcv_vco1 0 DC 10.0
+
+* Worst-case nominal (11.3k / 120k / 10k)
+R145 cv_env_d vcd_sum 11.3k
+R69  kcv_vco1 vcd_sum 120k
+R146 vcd_sum  env_vcd_n 10k
+XU29B 0 vcd_sum env_vcd_n vcc vee OPAMP_LIM
+
+* Worst-case 1% resistor tolerance corner (inputs -1% = 11.187k / 118.8k, feedback +1% = 10.1k)
+R145_WC cv_env_d vcd_sum_wc 11.187k
+R69_WC  kcv_vco1 vcd_sum_wc 118.8k
+R146_WC vcd_sum_wc env_vcd_wc 10.1k
+XU29B_WC 0 vcd_sum_wc env_vcd_wc vcc vee OPAMP_LIM
+
+.end

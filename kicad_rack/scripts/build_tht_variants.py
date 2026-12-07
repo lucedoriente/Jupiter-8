@@ -152,6 +152,16 @@ def _tht_place(self, sname, ref, val, sx, sy, pin_nets, pcb_xyr=None, anchor=Non
         elif sname in ("R_0603", "R_0805", "C_0603") and pcb_xyr is not None:
             anchor = (pcb_xyr[0], pcb_xyr[1])
             pcb_xyr = None
+        elif anchor is not None:
+            la_anc_map = {
+                (37.0, 28.0): (44.0, 50.0),
+                (54.0, 28.0): (60.0, 50.0),
+                (48.0, 48.0): (48.0, 36.0),
+                (66.0, 48.0): (70.0, 36.0),
+                (84.0, 48.0): (92.0, 36.0),
+                (102.0, 48.0): (114.0, 36.0),
+            }
+            anchor = la_anc_map.get(anchor, anchor)
 
     # Voice_Sum (125x95): wider jack/header spread & flush Y=17.20 NRJ6HF + THT DIP-8/DIP-16 spacing
     elif proj == "JP8_Rack_Voice_Sum":
@@ -219,6 +229,18 @@ def _tht_place(self, sname, ref, val, sx, sy, pin_nets, pcb_xyr=None, anchor=Non
         elif sname in ("R_0603", "C_0603") and pcb_xyr is not None:
             anchor = (pcb_xyr[0], pcb_xyr[1])
             pcb_xyr = None
+        elif anchor is not None:
+            pl_anc_map = {
+                (120.0, 206.0): (96.0, 229.5),
+                (16.0, 206.0): (12.0, 207.0),
+                (32.0, 206.0): (38.0, 207.0),
+                (48.0, 206.0): (64.0, 207.0),
+                (64.0, 206.0): (90.0, 207.0),
+                (144.0, 206.0): (116.0, 207.0),
+                (164.0, 206.0): (142.0, 207.0),
+                (180.0, 206.0): (168.0, 207.0),
+            }
+            anchor = pl_anc_map.get(anchor, anchor)
 
     # Panel_Right (215x290): 2 horizontal DIP rows in Y=195..233 open belt
     elif proj == "JP8_Rack_Panel_Right":
@@ -242,6 +264,23 @@ def _tht_place(self, sname, ref, val, sx, sy, pin_nets, pcb_xyr=None, anchor=Non
         elif sname in ("R_0603", "C_0603", "C_0805", "C_ELEC_5MM") and pcb_xyr is not None:
             anchor = (pcb_xyr[0], pcb_xyr[1])
             pcb_xyr = None
+        elif anchor is not None:
+            pr_anc_map = {
+                (120.0, 206.0): (106.0, 229.5),
+                (16.0, 206.0): (10.0, 207.0),
+                (32.0, 206.0): (34.0, 207.0),
+                (48.0, 206.0): (58.0, 207.0),
+                (64.0, 206.0): (82.0, 207.0),
+                (80.0, 206.0): (106.0, 207.0),
+                (96.0, 206.0): (130.0, 207.0),
+                (144.0, 206.0): (154.0, 207.0),
+                (164.0, 206.0): (178.0, 207.0),
+                (180.0, 206.0): (146.0, 224.0),
+                (196.0, 206.0): (174.0, 224.0),
+                (24.0, 226.0): (12.0, 224.0),
+                (46.0, 226.0): (38.0, 224.0),
+            }
+            anchor = pr_anc_map.get(anchor, anchor)
 
     _ORIG_PLACE(self, sname, ref, val, sx, sy, pin_nets, pcb_xyr=pcb_xyr, anchor=anchor, nc_pins=nc_pins, flip=flip)
 
